@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editor setup</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Helix — course build installation</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-course-distribution">Course distribution</a></li>
+<li class="level-3"><a href="#doc-1-linux">Linux</a></li>
+<li class="level-4"><a href="#doc-1-check-the-architecture">Check the architecture</a></li>
+<li class="level-4"><a href="#doc-1-install">Install</a></li>
+<li class="level-3"><a href="#doc-1-macos">macOS</a></li>
+<li class="level-4"><a href="#doc-1-install-2">Install</a></li>
+<li class="level-3"><a href="#doc-1-windows">Windows</a></li>
+<li class="level-4"><a href="#doc-1-install-3">Install</a></li>
+<li class="level-3"><a href="#doc-1-verify-the-installation">Verify the installation</a></li>
+<li class="level-3"><a href="#doc-1-installation-locations">Installation locations</a></li>
+<li class="level-3"><a href="#doc-1-set-the-default-editor">Set the default editor</a></li>
+<li class="level-4"><a href="#doc-1-linux-and-macos">Linux and macOS</a></li>
+<li class="level-4"><a href="#doc-1-windows-2">Windows</a></li>
+<li class="level-3"><a href="#doc-1-update-the-course-build">Update the course build</a></li>
+<li class="level-3"><a href="#doc-1-if-the-hx-command-is-not-found">If the hx command is not found</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Helix — official release installation</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-linux">Linux</a></li>
+<li class="level-3"><a href="#doc-2-macos">macOS</a></li>
+<li class="level-3"><a href="#doc-2-windows">Windows</a></li>
+<li class="level-3"><a href="#doc-2-verify-the-installation">Verify the installation</a></li>
+<li class="level-3"><a href="#doc-2-apply-the-course-configuration">Apply the course configuration</a></li>
+<li class="level-4"><a href="#doc-2-default-editor">Default editor</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Helix — course configuration</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-editor-configuration">Editor configuration</a></li>
+<li class="level-4"><a href="#doc-3-display-and-editing-settings">Display and editing settings</a></li>
+<li class="level-4"><a href="#doc-3-color-theme">Color theme</a></li>
+<li class="level-3"><a href="#doc-3-language-support">Language support</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Helix basics</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-modal-editing">Modal editing</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Micro installation</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-course-setup">Course setup</a></li>
+<li class="level-3"><a href="#doc-5-linux-debian-ubuntu">Linux (Debian / Ubuntu)</a></li>
+<li class="level-3"><a href="#doc-5-macos">macOS</a></li>
+<li class="level-3"><a href="#doc-5-windows-10-windows-11">Windows 10 / Windows 11</a></li>
+<li class="level-4"><a href="#doc-5-downloaded-script-blocked-by-powershell">Downloaded script blocked by PowerShell</a></li>
+<li class="level-4"><a href="#doc-5-installation-check">Installation check</a></li>
+<li class="level-3"><a href="#doc-5-check-the-editor">Check the editor</a></li>
+<li class="level-3"><a href="#doc-5-course-configuration">Course configuration</a></li>
+<li class="level-4"><a href="#doc-5-configuration-directory">Configuration directory</a></li>
+<li class="level-3"><a href="#doc-5-default-editor">Default editor</a></li>
+<li class="level-4"><a href="#doc-5-linux">Linux</a></li>
+<li class="level-4"><a href="#doc-5-macos-2">macOS</a></li>
+<li class="level-4"><a href="#doc-5-windows">Windows</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-6">Micro installation for all users</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-6-linux-macos">Linux / macOS</a></li>
+<li class="level-3"><a href="#doc-6-windows">Windows</a></li>
+<li class="level-3"><a href="#doc-6-course-accounts">Course accounts</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-7">Micro basics</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-7-open-a-file">Open a file</a></li>
+<li class="level-3"><a href="#doc-7-keyboard-shortcuts">Keyboard shortcuts</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Editor setup</h1>
+        <section id="doc-1">
+<h2 id="doc-1-helix-course-build-installation">Helix — course build installation</h2>
+<p>Install the course distribution of <a href="https://helix-editor.com/">Helix</a> on the course account.</p>
+<ul>
+<li><a href="https://github.com/python-edu/helix-builder">Course distribution and downloads</a></li>
+<li><a href="https://docs.helix-editor.com/">Helix documentation</a></li>
+</ul>
+<hr />
+<h3 id="doc-1-course-distribution">Course distribution</h3>
+<p>The distribution provides the same editor configuration for programming, scientific computing, engineering and geoinformatics on Linux, macOS and Windows.</p>
+<p>The supplied archives contain the editor, runtime, 49 precompiled Tree-sitter grammars, the <code>onedark-science</code> theme, configuration files and an installer.</p>
+<p>Tree-sitter provides syntax highlighting and structural editing without a Python interpreter or language server.</p>
+<p>The original course build was based on Helix <code>25.07.1 (ffcec2ed)</code>, configuration revision 6. The development build provided configurable word completion from open buffers before it was available in the stable release used as its base. Check <code>BUILD_INFO.txt</code> for the version and configuration revision of the downloaded archive.</p>
+<p>Python, Jedi, Ruff, Git, Rust and compilers are not required to install and use the editor.</p>
+<p>Use the installation procedure for your operating system. Install on the course account without administrator rights.</p>
+<hr />
+<h3 id="doc-1-linux">Linux</h3>
+<p>The archive supports x86-64 Linux.</p>
+<h4 id="doc-1-check-the-architecture">Check the architecture</h4>
+<p><code>uname -m</code> displays the processor architecture.</p>
+<pre><code class="language-bash">uname<span class="w"> </span>-m
+</code></pre>
+<pre><code class="language-text">x86_64
+</code></pre>
+<p>For another architecture, contact the instructor.</p>
+<h4 id="doc-1-install">Install</h4>
+<p><code>command -v</code> displays the location of a command available in the shell.</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>hx
+</code></pre>
+<p>No output means that <code>hx</code> is not available. If a path appears, do not install a second copy over an existing installation. Update an existing course build using the procedure below. Contact the instructor before replacing another installation.</p>
+<p>Download <a href="https://github.com/python-edu/helix-builder/raw/refs/heads/main/downloads/helix-linux-x86_64.tar.gz">helix-linux-x86_64.tar.gz</a>.</p>
+<ul>
+<li><code>cd</code> changes the current directory; <code>$HOME</code> is the current user's home directory.</li>
+<li><code>mkdir</code> creates a directory.</li>
+<li><code>tar xfz</code> extracts a gzip-compressed archive; <code>-C</code> specifies the destination directory.</li>
+</ul>
+<p>Open a terminal. Use the actual download directory name and a new extraction directory.</p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Downloads"</span>
+mkdir<span class="w"> </span>helix-install
+tar<span class="w"> </span>xfz<span class="w"> </span>helix-linux-x86_64.tar.gz<span class="w"> </span>-C<span class="w"> </span>helix-install
+<span class="nb">cd</span><span class="w"> </span>helix-install/helix
+</code></pre>
+<p>No output on success.</p>
+<p><code>sh INSTALL.sh</code> runs the installation script. The default installation is for the current user.</p>
+<pre><code class="language-bash">sh<span class="w"> </span>INSTALL.sh
+</code></pre>
+<p>The installer ends with:</p>
+<pre><code class="language-text">Installation complete
+</code></pre>
+<p>Do not use <code>sudo</code>. If the installer detects a global installation or requests administrator authorization, stop and contact the instructor.</p>
+<hr />
+<h3 id="doc-1-macos">macOS</h3>
+<p>The archive supports Intel and Apple Silicon. The installer selects the appropriate architecture.</p>
+<h4 id="doc-1-install-2">Install</h4>
+<p><code>command -v</code> displays the location of a command available in the shell.</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>hx
+</code></pre>
+<p>No output means that <code>hx</code> is not available. If a path appears, update an existing course build using the procedure below. Contact the instructor before replacing another installation.</p>
+<p>Download <a href="https://github.com/python-edu/helix-builder/raw/refs/heads/main/downloads/helix-macos.tar.gz">helix-macos.tar.gz</a>.</p>
+<ul>
+<li><code>cd</code> changes the current directory; <code>$HOME</code> is the current user's home directory.</li>
+<li><code>mkdir</code> creates a directory.</li>
+<li><code>tar xfz</code> extracts a gzip-compressed archive; <code>-C</code> specifies the destination directory.</li>
+</ul>
+<p>If the browser has already extracted the archive, open Terminal in the extracted <code>helix</code> directory. Otherwise, use a new extraction directory:</p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Downloads"</span>
+mkdir<span class="w"> </span>helix-install
+tar<span class="w"> </span>xfz<span class="w"> </span>helix-macos.tar.gz<span class="w"> </span>-C<span class="w"> </span>helix-install
+<span class="nb">cd</span><span class="w"> </span>helix-install/helix
+</code></pre>
+<p>No output on success.</p>
+<p>The extracted directory contains <code>INSTALL.sh</code>, <code>arm64/</code> and <code>x86_64/</code>. Run the top-level installer; do not copy architecture-specific files manually.</p>
+<p><code>sh INSTALL.sh</code> runs the installation script for the current user.</p>
+<pre><code class="language-bash">sh<span class="w"> </span>INSTALL.sh
+</code></pre>
+<p>The installer ends with:</p>
+<pre><code class="language-text">Installation complete
+</code></pre>
+<p>Do not use <code>sudo</code>. If the installer requests administrator authorization, stop and contact the instructor.</p>
+<p>The course executable is not notarized. If macOS blocks it, contact the instructor and follow <a href="https://support.apple.com/en-us/102445">Apple's instructions for opening downloaded software</a>. Do not disable Gatekeeper.</p>
+<hr />
+<h3 id="doc-1-windows">Windows</h3>
+<p>The archive supports x86-64 Windows 10 and Windows 11.</p>
+<h4 id="doc-1-install-3">Install</h4>
+<p>Open PowerShell on the course account.</p>
+<p><code>where.exe</code> searches for executable files in the current directory and directories listed in <code>Path</code>. Use the <code>.exe</code> extension because <code>where</code> is a PowerShell alias for a different command.</p>
+<pre><code class="language-powershell"><span class="n">where</span><span class="p">.</span><span class="n">exe</span> <span class="n">hx</span>
+</code></pre>
+<p>If Helix is not available, Windows reports:</p>
+<pre><code class="language-text">INFO: Could not find files for the given pattern(s).
+</code></pre>
+<p>If a path appears, update an existing course build using the procedure below. Contact the instructor before replacing another installation.</p>
+<p>Download <a href="https://github.com/python-edu/helix-builder/raw/refs/heads/main/downloads/helix-windows-x86_64.zip">helix-windows-x86_64.zip</a>.</p>
+<ol>
+<li>In File Explorer, right-click the ZIP file and select <strong>Extract All</strong>.</li>
+<li>Open the extracted <code>helix</code> directory. It contains <code>hx.exe</code>, <code>INSTALL.cmd</code>, <code>INSTALL.ps1</code> and <code>runtime/</code>.</li>
+<li>Double-click <code>INSTALL.cmd</code>. Keep the two installation scripts together.</li>
+<li>Wait for <code>Installation complete</code>.</li>
+</ol>
+<p>The default installation is for the current user. If administrator authorization is requested, cancel and contact the instructor.</p>
+<hr />
+<h3 id="doc-1-verify-the-installation">Verify the installation</h3>
+<p>Close the terminal application completely and open a new terminal on the course account.</p>
+<p><code>hx --version</code> displays the installed Helix version.</p>
+<pre><code class="language-text">hx --version
+</code></pre>
+<p>Example output (the version depends on the archive):</p>
+<pre><code class="language-text">helix 25.07.1 (ffcec2ed)
+</code></pre>
+<p><code>hx --health python</code> displays the available Python language tools and syntax features.</p>
+<pre><code class="language-text">hx --health python
+</code></pre>
+<p>Check that the Tree-sitter grammar and highlighting are available. Jedi and Ruff may be missing; they are installed separately during the Python course. The output depends on the installed tools and the Helix version.</p>
+<hr />
+<h3 id="doc-1-installation-locations">Installation locations</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Linux and macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editor and runtime</td>
+<td><code>~/.local/share/helix</code></td>
+<td><code>%LOCALAPPDATA%\Programs\Helix</code></td>
+</tr>
+<tr>
+<td>Launcher</td>
+<td><code>~/.local/bin/hx</code></td>
+<td><code>%LOCALAPPDATA%\Programs\Helix\bin\hx.cmd</code></td>
+</tr>
+<tr>
+<td>Personal configuration</td>
+<td><code>~/.config/helix/</code></td>
+<td><code>%APPDATA%\helix\</code></td>
+</tr>
+</tbody>
+</table>
+<p>On Linux and macOS, <code>~</code> represents the home directory. If <code>XDG_CONFIG_HOME</code> is set, the personal configuration is stored in its <code>helix/</code> subdirectory.</p>
+<p>The installer supplies the course configuration. No manual copying is required.</p>
+<hr />
+<h3 id="doc-1-set-the-default-editor">Set the default editor</h3>
+<p>Set <code>EDITOR</code> only for the course account.</p>
+<h4 id="doc-1-linux-and-macos">Linux and macOS</h4>
+<p>Open the following file in Helix:</p>
+<ul>
+<li>Linux (Bash): <code>~/.bashrc</code></li>
+<li>macOS (Zsh): <code>~/.zshrc</code></li>
+</ul>
+<p>Add or replace the <code>EDITOR</code> assignment in the file. The following is <strong>file content, not a command to enter in the terminal</strong>. <code>export</code> makes the variable available to programs started from the shell.</p>
+<pre><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">EDITOR</span><span class="o">=</span>hx
+</code></pre>
+<p>Save the file and open a new terminal.</p>
+<p><code>echo</code> displays a value; <code>$EDITOR</code> accesses the variable.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<pre><code class="language-text">hx
+</code></pre>
+<h4 id="doc-1-windows-2">Windows</h4>
+<ol>
+<li>Open <strong>Edit environment variables for your account</strong> from Start.</li>
+<li>Under <strong>User variables</strong>, create or edit the <code>EDITOR</code> variable.</li>
+<li>Set its value to <code>hx</code> (the launcher available on the user <code>Path</code>).</li>
+<li>Confirm with <strong>OK</strong> and open a new PowerShell window.</li>
+</ol>
+<p><code>echo</code> displays a value. <code>$env:EDITOR</code> accesses the environment variable in PowerShell.</p>
+<pre><code class="language-powershell"><span class="nb">echo </span><span class="nv">$env:EDITOR</span>
+</code></pre>
+<pre><code class="language-text">hx
+</code></pre>
+<p>Do not change system variables.</p>
+<hr />
+<h3 id="doc-1-update-the-course-build">Update the course build</h3>
+<p>Close Helix, download the current archive for your operating system and repeat the installation procedure in a new extraction directory.</p>
+<p>The installer replaces the program and runtime and preserves existing personal <code>config.toml</code> and <code>languages.toml</code>. Back up personal customizations before migrating a legacy installation.</p>
+<p>If the current configuration must be replaced with the supplied defaults, back up personal settings first. The installer option <code>--reset-config</code> replaces <code>config.toml</code> and <code>languages.toml</code>.</p>
+<p>Run from the extracted <code>helix</code> directory:</p>
+<p>Linux and macOS:</p>
+<pre><code class="language-bash">sh<span class="w"> </span>INSTALL.sh<span class="w"> </span>--reset-config
+</code></pre>
+<p>Windows (<code>.\</code> runs a file from the current directory):</p>
+<pre><code class="language-powershell"><span class="p">.\</span><span class="n">INSTALL</span><span class="p">.</span><span class="n">cmd</span> <span class="p">-</span><span class="n">-reset-config</span>
+</code></pre>
+<p>Expected final message:</p>
+<pre><code class="language-text">Installation complete
+</code></pre>
+<hr />
+<h3 id="doc-1-if-the-hx-command-is-not-found">If the hx command is not found</h3>
+<p>Close and reopen the terminal first. Check that the launcher exists at the installation location shown above.</p>
+<ul>
+<li>Linux: if <code>$HOME/.local/bin</code> is missing from <code>PATH</code>, open <code>~/.bashrc</code>.</li>
+<li>macOS: if <code>$HOME/.local/bin</code> is missing from <code>PATH</code>, open <code>~/.zshrc</code>.</li>
+</ul>
+<p>Add the following line to the indicated configuration file, not to the terminal. <code>export</code> makes the new <code>PATH</code> available to programs; <code>$PATH</code> preserves the previous search directories.</p>
+<pre><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre>
+<p>On Windows, open <strong>Edit environment variables for your account</strong>. Under <strong>User variables → Path → Edit → New</strong>, add <code>%LOCALAPPDATA%\Programs\Helix\bin</code> if missing.</p>
+<p>Open a new terminal and repeat <code>hx --version</code>. Do not add duplicate entries. If the launcher is missing, or the installer reports an unrecognized installation, contact the instructor.</p>
+<p>On macOS, use Fn (or Globe) with F5–F8 if the function keys are assigned to system controls. These shortcuts require the Python tools installed later.</p>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-helix-official-release-installation">Helix — official release installation</h2>
+<p><a href="https://docs.helix-editor.com/install.html">Official installation instructions</a> · <a href="https://github.com/helix-editor/helix/releases">Official releases</a></p>
+<p>The official release is a future alternative to the course build. Use it for the course only after the instructor confirms compatibility with the course configuration. Do not mix the development build's runtime or compiled grammars with an official release.</p>
+<hr />
+<h3 id="doc-2-linux">Linux</h3>
+<p>Install the approved stable release for your distribution and processor architecture. Use the official pre-built binaries for a user-local installation; distribution packages may require administrator rights and may provide a different version.</p>
+<p>Download and extract the complete archive from the official releases page. It contains the <code>hx</code> binary and <code>runtime/</code>.</p>
+<p>Create a user-local installation directory, place <code>hx</code> and its matching <code>runtime/</code> together there, and add the directory containing <code>hx</code> to <code>PATH</code> in <code>~/.bashrc</code>.</p>
+<p><code>$HOME</code> is the home directory; <code>$PATH</code> preserves the existing search directories. <code>export</code> makes the variable available to child processes.</p>
+<p>With the binary and runtime in <code>~/.local/share/helix-official/</code>, add this line to <strong><code>~/.bashrc</code></strong>, not to the terminal:</p>
+<pre><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/share/helix-official:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre>
+<p>Do not overwrite an existing course installation. Open a new terminal.</p>
+<hr />
+<h3 id="doc-2-macos">macOS</h3>
+<p>Download the approved official pre-built archive for the Mac's architecture from the releases page.</p>
+<p>Extract the archive into <code>~/.local/share/helix-official/</code>. Keep the <code>hx</code> executable and its matching <code>runtime/</code> together.</p>
+<p><code>$HOME</code> is the home directory; <code>$PATH</code> preserves the existing search directories. <code>export</code> makes the variable available to child processes.</p>
+<p>Add the following line to <strong><code>~/.zshrc</code></strong>, not to the terminal:</p>
+<pre><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/share/helix-official:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre>
+<p>Open a new terminal.</p>
+<p>An existing Homebrew installation should be maintained by the account that manages Homebrew. Do not install Homebrew or a second Helix copy for this procedure.</p>
+<hr />
+<h3 id="doc-2-windows">Windows</h3>
+<p>Open PowerShell on the course account.</p>
+<p>Download the approved official Windows ZIP archive from the releases page and extract the complete archive to a directory in <code>%LOCALAPPDATA%\Programs\HelixOfficial</code>.</p>
+<p>Keep <code>hx.exe</code> and its matching <code>runtime/</code> together.</p>
+<p>Open <strong>Edit environment variables for your account</strong>. Under <strong>User variables → Path → Edit → New</strong>, add the actual directory containing <code>hx.exe</code>. Do not modify system variables.</p>
+<p>Close and reopen PowerShell.</p>
+<hr />
+<h3 id="doc-2-verify-the-installation">Verify the installation</h3>
+<p><code>hx --version</code> displays the installed version.</p>
+<pre><code class="language-text">hx --version
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">helix 25.07.1
+</code></pre>
+<p>Use the version approved by the instructor.</p>
+<p><code>hx --health</code> displays runtime locations and language support.</p>
+<pre><code class="language-text">hx --health
+</code></pre>
+<p>Check that the runtime of the official release is detected. Do not use a runtime left by a different Helix build.</p>
+<hr />
+<h3 id="doc-2-apply-the-course-configuration">Apply the course configuration</h3>
+<p>Use only the configuration files approved by the instructor for the installed official version:</p>
+<ul>
+<li><code>config.toml</code> — editor settings</li>
+<li><code>languages.toml</code> — language settings</li>
+<li><code>onedark-science.toml</code> — color theme</li>
+</ul>
+<p>The compatible files are not included in this documentation. The instructor will provide them after testing.</p>
+<p>Close Helix. Back up existing personal configuration before copying files. On Linux and macOS, use <code>~/.config/helix/</code> (or <code>$XDG_CONFIG_HOME/helix/</code> if set). On Windows, use <code>%APPDATA%\helix\</code>.</p>
+<p>Place <code>config.toml</code> and <code>languages.toml</code> in that directory and <code>onedark-science.toml</code> in its <code>themes/</code> subdirectory. Do not copy the course build's runtime.</p>
+<h4 id="doc-2-default-editor">Default editor</h4>
+<p><code>export</code> makes <code>EDITOR</code> available to programs launched from the shell. <code>hx</code> is the Helix command available on <code>PATH</code>.</p>
+<p>On Linux, open <code>~/.bashrc</code>; on macOS, open <code>~/.zshrc</code>. Add or replace this line <strong>in the file</strong>, not in the terminal:</p>
+<pre><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">EDITOR</span><span class="o">=</span>hx
+</code></pre>
+<p>On Windows, set <code>EDITOR</code> to <code>hx</code> under <strong>User variables</strong> in the environment variables dialog.</p>
+<p>Open a new terminal. <code>echo</code> displays the variable's value.</p>
+<p>Linux and macOS:</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<p>Windows:</p>
+<pre><code class="language-powershell"><span class="nb">echo </span><span class="nv">$env:EDITOR</span>
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">hx
+</code></pre>
+<p><code>hx --health python</code> displays Python language support; <code>hx --tutor</code> opens the interactive tutorial.</p>
+<p>Check the course theme, relative line numbers, rulers and word completion. Jedi and Ruff are installed later.</p>
+<p>Update the official release using its original installation method after compatibility has been confirmed.</p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-helix-course-configuration">Helix — course configuration</h2>
+<p>This document describes configuration revision 6 used in the course build. The intention is to reuse the same settings with a compatible official release after testing. No Python installation is required to use the editor itself.</p>
+<hr />
+<h3 id="doc-3-editor-configuration">Editor configuration</h3>
+<p>The course build supplies the following files. For an official installation, the editor settings, language settings and theme are applied separately after compatibility has been verified.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.toml</code></td>
+<td>Editor behavior, display settings and additional keyboard shortcuts</td>
+</tr>
+<tr>
+<td><code>languages.toml</code></td>
+<td>Language recognition, grammar selection and language tools</td>
+</tr>
+<tr>
+<td><code>onedark-science.toml</code> (course runtime or personal <code>themes/</code>)</td>
+<td>The course color theme</td>
+</tr>
+<tr>
+<td><code>BUILD_INFO.txt</code></td>
+<td>Helix version, source commit, profile and configuration revision</td>
+</tr>
+</tbody>
+</table>
+<p>In the course distribution, the executable and runtime are separate from personal configuration files. A normal course-build update preserves <code>config.toml</code> and <code>languages.toml</code>. The course installer option <code>--reset-config</code> replaces these two files with the supplied defaults. This option is not a feature of the official Helix installer.</p>
+<p>In Normal mode, open the active configuration file with:</p>
+<pre><code class="language-text">:config-open
+</code></pre>
+<p>After saving changes, reload the editor configuration:</p>
+<pre><code class="language-text">:config-reload
+</code></pre>
+<h4 id="doc-3-display-and-editing-settings">Display and editing settings</h4>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Course default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color theme</td>
+<td><code>onedark-science</code></td>
+</tr>
+<tr>
+<td>Line numbers</td>
+<td>Relative; the current line shows its absolute number</td>
+</tr>
+<tr>
+<td>Current line</td>
+<td>Dark background and highlighted line number</td>
+</tr>
+<tr>
+<td>Text length guide</td>
+<td>Dark columns 80 and 81, marking the boundary after 79 characters</td>
+</tr>
+<tr>
+<td>Indentation guides</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Whitespace</td>
+<td>Tab characters visible; spaces and line endings hidden</td>
+</tr>
+<tr>
+<td>Matching brackets</td>
+<td>Highlighted</td>
+</tr>
+<tr>
+<td>Mouse support</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Buffer line</td>
+<td>Shown when multiple files are open</td>
+</tr>
+<tr>
+<td>Mode indicator</td>
+<td>Colored according to the editing mode</td>
+</tr>
+<tr>
+<td>Popup borders</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Word completion</td>
+<td>Starts after three characters</td>
+</tr>
+<tr>
+<td>Automatic formatting on save</td>
+<td>Disabled</td>
+</tr>
+</tbody>
+</table>
+<p>Relative line numbers show the distance from the current line and help with
+keyboard navigation. The vertical guide does not prevent typing beyond the
+recommended line length. It does not wrap or reformat text.</p>
+<p>To switch to absolute line numbers, change the following setting under
+<code>[editor]</code> in <code>config.toml</code>:</p>
+<pre><code class="language-toml"><span class="n">line-number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"absolute"</span>
+</code></pre>
+<p>The course setting is <code>line-number = &quot;relative&quot;</code>.</p>
+<h4 id="doc-3-color-theme">Color theme</h4>
+<p>The <code>onedark-science</code> theme is a dark, low-saturation theme derived from the
+color palette of One Dark and adapted for extended work with source code and
+technical documentation. The palette uses a limited number of syntax colors.
+Ordinary variables, parameters and object attributes use the same neutral text
+color; function and method names use a common blue.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editor background</td>
+<td><code>#20242B</code></td>
+</tr>
+<tr>
+<td>Text, variables, parameters and attributes</td>
+<td><code>#C2C9D4</code></td>
+</tr>
+<tr>
+<td>Comments</td>
+<td><code>#848D88</code></td>
+</tr>
+<tr>
+<td>Keywords</td>
+<td><code>#B694CC</code></td>
+</tr>
+<tr>
+<td>Strings in source code</td>
+<td><code>#90B084</code></td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td><code>#D19A66</code></td>
+</tr>
+<tr>
+<td>Functions and methods</td>
+<td><code>#61AFEF</code></td>
+</tr>
+<tr>
+<td>Types and type annotations</td>
+<td><code>#E5C07B</code></td>
+</tr>
+<tr>
+<td>Modules and namespaces</td>
+<td><code>#80A5B0</code></td>
+</tr>
+<tr>
+<td>Brackets</td>
+<td><code>#C5D4EA</code></td>
+</tr>
+<tr>
+<td>Operators</td>
+<td><code>#A5B4FC</code></td>
+</tr>
+<tr>
+<td>Primary text selection</td>
+<td><code>#2C3846</code></td>
+</tr>
+<tr>
+<td>Current line and vertical guide</td>
+<td><code>#171B20</code></td>
+</tr>
+<tr>
+<td>Block cursor</td>
+<td><code>#8993A3</code></td>
+</tr>
+<tr>
+<td>Error indicators</td>
+<td><code>#FF5252</code></td>
+</tr>
+</tbody>
+</table>
+<p>Actual syntax colors depend on the language grammar and terminal capabilities.
+Use a terminal with true-color (24-bit RGB) support for the intended appearance.</p>
+<hr />
+<h3 id="doc-3-language-support">Language support</h3>
+<p>The course build supplies grammars for programming languages such as Python, R, Julia,
+MATLAB, Fortran, C, C++, Rust, Bash and PowerShell, and formats such as Markdown,
+LaTeX, JSON, YAML, TOML, XML, CSV and SQL.</p>
+<p>The course language configuration also recognizes several file formats used in geoinformatics:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Examples of recognized extensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON</td>
+<td><code>.geojson</code>, <code>.geojsonl</code>, <code>.topojson</code>, <code>.ipynb</code></td>
+</tr>
+<tr>
+<td>XML</td>
+<td><code>.gml</code>, <code>.gpx</code>, <code>.kml</code>, <code>.osm</code>, <code>.qgs</code>, <code>.qlr</code>, <code>.vrt</code>, <code>.sld</code></td>
+</tr>
+</tbody>
+</table>
+<p>Helix edits these formats as text. It does not execute Jupyter notebooks or
+replace GIS software.</p>
+<p>Python support is configured for Jedi (completion, documentation and navigation)
+and Ruff (diagnostics, linting and formatting). The tools themselves are not
+included in the archives. The editor remains usable without them.</p>
+<p><code>hx --health python</code> displays the available Python tools and syntax features:</p>
+<pre><code class="language-text">hx --health python
+</code></pre>
+<p>Check the Tree-sitter grammar and highlighting. Missing Jedi or Ruff tools are expected until they are installed. The extra Python shortcuts <code>F5</code>, <code>F6</code>, <code>F7</code> and <code>F8</code> require Ruff.</p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-helix-basics">Helix basics</h2>
+<p><a href="https://helix-editor.com/">Helix</a> is a terminal-based modal editor. These basic commands apply to both the course build and the official editor. See the <a href="https://docs.helix-editor.com/">Helix documentation</a>.</p>
+<hr />
+<h3 id="doc-4-modal-editing">Modal editing</h3>
+<p>Helix has three main editing modes:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Purpose</th>
+<th>Cursor shape in the course profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>Navigate and execute editing commands</td>
+<td>Block</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td>Enter text</td>
+<td>Vertical bar</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>Extend selections</td>
+<td>Underline</td>
+</tr>
+</tbody>
+</table>
+<p>Helix starts in Normal mode. Press <code>i</code> to enter Insert mode, <code>Esc</code> to return to
+Normal mode and <code>v</code> to enter Select mode. Commands beginning with <code>:</code> are entered
+in Normal mode and confirmed with <strong>Enter</strong>.</p>
+<p><code>hx --tutor</code> opens the built-in interactive tutorial:</p>
+<pre><code class="language-text">hx --tutor
+</code></pre>
+<p><code>hx</code> followed by a file name opens that file in the editor. If the file does not exist, it is created when saved:</p>
+<pre><code class="language-text">hx program.py
+</code></pre>
+<p>The editor opens <code>program.py</code>.</p>
+<p>In Normal mode, use <code>:w</code> to save, <code>:q</code> to quit or <code>:wq</code> to save and quit.
+The standard Helix keymap is preserved in the course configuration.</p>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-micro-installation">Micro installation</h2>
+<p><a href="https://github.com/micro-editor/micro">Micro</a> is a non-modal terminal text editor. The course uses Micro 2.0.15 or a newer compatible version with a common configuration for Linux, macOS and Windows.</p>
+<p>Official documentation: <a href="https://github.com/micro-editor/micro/tree/v2.0.15/runtime/help">Micro help</a>, <a href="https://github.com/micro-editor/micro/releases">Micro releases</a>.</p>
+<hr />
+<h3 id="doc-5-course-setup">Course setup</h3>
+<p>Run the setup script on the <strong>course account</strong>, without administrator privileges.</p>
+<p>The setup retains an existing compatible Micro installation. Otherwise, it downloads and verifies the official release and installs it in the current user's directory. It applies the course configuration and backs up changed configuration files.</p>
+<p>Save the setup script for your operating system, supplied with the course materials, in your Downloads directory.</p>
+<p>Close all running Micro instances.</p>
+<hr />
+<h3 id="doc-5-linux-debian-ubuntu">Linux (Debian / Ubuntu)</h3>
+<p>Script: <code>setup-linux.sh</code></p>
+<p>Open a terminal.</p>
+<p><code>cd</code> changes the current directory. <code>~</code> represents the home directory of the current user.</p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/Downloads
+</code></pre>
+<p>No output.</p>
+<p><code>bash</code> executes the commands stored in the specified script.</p>
+<pre><code class="language-bash">bash<span class="w"> </span>setup-linux.sh
+</code></pre>
+<p>Check the installation path and configuration information printed by the script. If an error appears, resolve it before continuing.</p>
+<p>The default directory for a new installation is <code>~/.local/bin</code>. Downloading a missing executable requires <code>curl</code>, <code>tar</code> and <code>sha256sum</code>.</p>
+<p>Close the terminal and open a new one.</p>
+<p><code>micro -version</code> displays the installed version.</p>
+<pre><code class="language-bash">micro<span class="w"> </span>-version
+</code></pre>
+<p>Example output (version line):</p>
+<pre><code class="language-text">Version: 2.0.15
+</code></pre>
+<p><code>command -v</code> shows how the shell locates a command.</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>micro
+</code></pre>
+<p>Example output for a user-local installation:</p>
+<pre><code class="language-text">/home/coding_lab/.local/bin/micro
+</code></pre>
+<p>An existing compatible installation may have a different path.</p>
+<hr />
+<h3 id="doc-5-macos">macOS</h3>
+<p>Script: <code>setup-macos.sh</code></p>
+<p>Open Terminal.</p>
+<p><code>cd</code> changes the current directory. <code>~</code> represents the home directory of the current user.</p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/Downloads
+</code></pre>
+<p>No output.</p>
+<p><code>bash</code> executes the commands stored in the specified script.</p>
+<pre><code class="language-bash">bash<span class="w"> </span>setup-macos.sh
+</code></pre>
+<p>Check the installation path and configuration information printed by the script. If an error appears, resolve it before continuing.</p>
+<p>The default directory for a new installation is <code>~/.local/bin</code>. Homebrew is not required.</p>
+<p>Close Terminal and open a new window.</p>
+<p><code>micro -version</code> displays the installed version.</p>
+<pre><code class="language-bash">micro<span class="w"> </span>-version
+</code></pre>
+<p>Example output (version line):</p>
+<pre><code class="language-text">Version: 2.0.15
+</code></pre>
+<p><code>command -v</code> shows how the shell locates a command.</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>micro
+</code></pre>
+<p>Example output for a user-local installation:</p>
+<pre><code class="language-text">/Users/coding_lab/.local/bin/micro
+</code></pre>
+<p>An existing compatible installation may have a different path.</p>
+<hr />
+<h3 id="doc-5-windows-10-windows-11">Windows 10 / Windows 11</h3>
+<p>Script: <code>setup-windows.ps1</code></p>
+<p>Open PowerShell 7 on the course account.</p>
+<p><code>cd</code> changes the current directory. <code>$HOME</code> contains the path to the current user's home directory.</p>
+<pre><code class="language-powershell"><span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\</span><span class="n">Downloads</span>
+</code></pre>
+<p>No output.</p>
+<p><code>.\</code> indicates that the script is in the current directory.</p>
+<pre><code class="language-powershell"><span class="p">.\</span><span class="n">setup-windows</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre>
+<p>Check the installation path and configuration information printed by the script. If the script runs successfully, continue to the installation check below.</p>
+<h4 id="doc-5-downloaded-script-blocked-by-powershell">Downloaded script blocked by PowerShell</h4>
+<p>Perform these steps only if PowerShell blocks the downloaded script under the <code>RemoteSigned</code> policy. Verify its origin and review its contents before continuing.</p>
+<p><code>Unblock-File</code> removes the downloaded-file zone marker. <code>-LiteralPath</code> specifies the exact file to unblock. This does not change the execution policy.</p>
+<pre><code class="language-powershell"><span class="nb">Unblock-File</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="n">setup-windows</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre>
+<p>No output on success.</p>
+<p>Run the script again:</p>
+<pre><code class="language-powershell"><span class="p">.\</span><span class="n">setup-windows</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre>
+<p>Check the installation path and configuration information printed by the script. If an error appears, resolve it before continuing.</p>
+<h4 id="doc-5-installation-check">Installation check</h4>
+<p>The default directory for a new installation is <code>%LOCALAPPDATA%\Programs\Micro</code>. WinGet is not required.</p>
+<p>Close PowerShell 7 and open a new window.</p>
+<p><code>micro -version</code> displays the installed version.</p>
+<pre><code class="language-powershell"><span class="n">micro</span> <span class="n">-version</span>
+</code></pre>
+<p>Example output (version line):</p>
+<pre><code class="language-text">Version: 2.0.15
+</code></pre>
+<p><code>where.exe</code> lists matching executable files. Use <code>where.exe</code>, not <code>where</code>, because <code>where</code> is a PowerShell alias for filtering objects.</p>
+<pre><code class="language-powershell"><span class="n">where</span><span class="p">.</span><span class="n">exe</span> <span class="n">micro</span>
+</code></pre>
+<p>Example output for a user-local installation:</p>
+<pre><code class="language-text">C:\Users\coding_lab\AppData\Local\Programs\Micro\micro.exe
+</code></pre>
+<p>An existing compatible installation may have a different path.</p>
+<hr />
+<h3 id="doc-5-check-the-editor">Check the editor</h3>
+<p><code>micro</code> opens the specified file or creates a new buffer if the file does not exist.</p>
+<pre><code class="language-text">micro program.py
+</code></pre>
+<p>Micro opens an editing window. Press <strong>Ctrl+Q</strong> to close it.</p>
+<hr />
+<h3 id="doc-5-course-configuration">Course configuration</h3>
+<p>The setup applies the same scientific and engineering profile on all three systems:</p>
+<ul>
+<li><code>onedark-science</code> — a dark theme based on the Helix course theme.</li>
+<li>Python syntax highlighting, including functions, methods, classes, constants and basic f-string expressions.</li>
+<li>Four spaces per indentation level, automatic indentation and absolute line numbers.</li>
+<li>A line-length marker after 79 characters, matching brackets, highlighted search results and trailing whitespace.</li>
+<li>No automatic saving or formatting on save.</li>
+</ul>
+<p>The setup installs the <a href="https://github.com/AndCake/micro-plugin-lsp">LSP client plugin</a> if it is missing. Python, Jedi Language Server and Ruff are not installed. Micro works without them.</p>
+<h4 id="doc-5-configuration-directory">Configuration directory</h4>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Default directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux / macOS</td>
+<td><code>~/.config/micro</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>$HOME\.config\micro</code></td>
+</tr>
+</tbody>
+</table>
+<p>If <code>MICRO_CONFIG_HOME</code> or <code>XDG_CONFIG_HOME</code> is set, the corresponding configuration location is used.</p>
+<p>The setup replaces <code>settings.json</code>, <code>bindings.json</code>, the course theme and <code>python3.yaml</code>. Changed files are backed up. Other installed plugins are retained.</p>
+<hr />
+<h3 id="doc-5-default-editor">Default editor</h3>
+<p>Set <code>EDITOR</code> only when Micro is the editor selected for the course. Use the actual path returned by the installation check. The setup does not change <code>EDITOR</code>.</p>
+<h4 id="doc-5-linux">Linux</h4>
+<p>Open <code>~/.bashrc</code> in Micro:</p>
+<pre><code class="language-bash">micro<span class="w"> </span>~/.bashrc
+</code></pre>
+<p>Micro opens the configuration file.</p>
+<p><code>export</code> makes the variable available to programs started from the shell. <code>$HOME</code> contains the current user's home directory.</p>
+<p><strong>Add the following line to the file, not to the terminal</strong>, using the actual executable path. Example for the user-local installation:</p>
+<pre><code class="language-text">export EDITOR=&quot;$HOME/.local/bin/micro&quot;
+</code></pre>
+<p>Replace an existing <code>EDITOR</code> assignment. Save with <strong>Ctrl+S</strong> and close with <strong>Ctrl+Q</strong>. Open a new terminal.</p>
+<p><code>echo</code> displays a value. <code>$EDITOR</code> accesses the value of the variable.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">/home/coding_lab/.local/bin/micro
+</code></pre>
+<h4 id="doc-5-macos-2">macOS</h4>
+<p>Open <code>~/.zshrc</code> in Micro:</p>
+<pre><code class="language-bash">micro<span class="w"> </span>~/.zshrc
+</code></pre>
+<p>Micro opens the configuration file.</p>
+<p><code>export</code> makes the variable available to programs started from the shell. <code>$HOME</code> contains the current user's home directory.</p>
+<p><strong>Add the following line to the file, not to the terminal</strong>, using the actual executable path. Example for the user-local installation:</p>
+<pre><code class="language-text">export EDITOR=&quot;$HOME/.local/bin/micro&quot;
+</code></pre>
+<p>Replace an existing <code>EDITOR</code> assignment. Save with <strong>Ctrl+S</strong> and close with <strong>Ctrl+Q</strong>. Open a new Terminal window.</p>
+<p><code>echo</code> displays a value. <code>$EDITOR</code> accesses the value of the variable.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">/Users/coding_lab/.local/bin/micro
+</code></pre>
+<h4 id="doc-5-windows">Windows</h4>
+<ol>
+<li>Open <strong>Edit environment variables for your account</strong> from the Start menu.</li>
+<li>Under <strong>User variables</strong>, create or edit <code>EDITOR</code>.</li>
+<li>Enter the full executable path returned by <code>where.exe micro</code>, for example <code>C:\Users\coding_lab\AppData\Local\Programs\Micro\micro.exe</code>.</li>
+<li>Confirm with <strong>OK</strong>. Do not edit <strong>System variables</strong>.</li>
+<li>Close PowerShell and open a new window.</li>
+</ol>
+<p><code>echo</code> displays a value. <code>$env:EDITOR</code> accesses the environment variable <code>EDITOR</code>.</p>
+<pre><code class="language-powershell"><span class="nb">echo </span><span class="nv">$env:EDITOR</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">C:\Users\coding_lab\AppData\Local\Programs\Micro\micro.exe
+</code></pre>
+</section>
+<section id="doc-6">
+<h2 id="doc-6-micro-installation-for-all-users">Micro installation for all users</h2>
+<p>Install Micro for all users only on a computer managed by an administrator. Configure the editor separately on each course account.</p>
+<p>Use the same setup scripts as for the course installation. Save the appropriate script in Downloads.</p>
+<hr />
+<h3 id="doc-6-linux-macos">Linux / macOS</h3>
+<p>Open a terminal on an account with permission to use <code>sudo</code>.</p>
+<p><code>cd</code> changes the current directory. <code>~</code> represents the user's home directory.</p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/Downloads
+</code></pre>
+<p>No output.</p>
+<p><code>bash</code> executes a shell script. <code>--global</code> selects the shared installation mode. The script uses <code>sudo</code> only for installing a missing compatible executable in <code>/usr/local/bin</code>.</p>
+<p>Linux:</p>
+<pre><code class="language-bash">bash<span class="w"> </span>setup-linux.sh<span class="w"> </span>--global
+</code></pre>
+<p>macOS:</p>
+<pre><code class="language-bash">bash<span class="w"> </span>setup-macos.sh<span class="w"> </span>--global
+</code></pre>
+<p>Check the installation path and configuration information printed by the script.</p>
+<p>Do not run the entire script with <code>sudo</code>.</p>
+<hr />
+<h3 id="doc-6-windows">Windows</h3>
+<p>Open PowerShell 7 as administrator.</p>
+<p><code>cd</code> changes the current directory. <code>$HOME</code> contains the current user's home directory.</p>
+<pre><code class="language-powershell"><span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\</span><span class="n">Downloads</span>
+</code></pre>
+<p>No output.</p>
+<p><code>.\</code> specifies a script in the current directory. <code>-Global</code> selects the shared installation mode.</p>
+<pre><code class="language-powershell"><span class="p">.\</span><span class="n">setup-windows</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Global</span>
+</code></pre>
+<p>Check the installation path and configuration information printed by the script.</p>
+<p>The script uses <code>%ProgramFiles%\Micro</code> when a compatible shared installation is not found. It updates the machine <code>Path</code> only when needed.</p>
+<hr />
+<h3 id="doc-6-course-accounts">Course accounts</h3>
+<p>Run the standard user setup on each course account to apply its own editor configuration.</p>
+</section>
+<section id="doc-7">
+<h2 id="doc-7-micro-basics">Micro basics</h2>
+<p><a href="https://github.com/micro-editor/micro">Micro</a> is a non-modal terminal editor. These shortcuts apply to the supplied course profile on Linux, macOS and Windows.</p>
+<hr />
+<h3 id="doc-7-open-a-file">Open a file</h3>
+<p><code>micro</code> opens the specified file or creates a new buffer if the file does not exist.</p>
+<pre><code class="language-text">micro program.py
+</code></pre>
+<p>Micro opens an editing window.</p>
+<hr />
+<h3 id="doc-7-keyboard-shortcuts">Keyboard shortcuts</h3>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+S</td>
+<td>Save the current file</td>
+</tr>
+<tr>
+<td>Alt+S</td>
+<td>Save As</td>
+</tr>
+<tr>
+<td>Ctrl+Q</td>
+<td>Close the current buffer or quit</td>
+</tr>
+<tr>
+<td>Ctrl+F</td>
+<td>Search</td>
+</tr>
+<tr>
+<td>Ctrl+L</td>
+<td>Go to a line number</td>
+</tr>
+<tr>
+<td>Ctrl+J</td>
+<td>Move by a specified number of lines, e.g. <code>5</code> or <code>-5</code></td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Indent or complete a word from the current document</td>
+</tr>
+<tr>
+<td>Ctrl+E</td>
+<td>Open the command bar</td>
+</tr>
+<tr>
+<td>Ctrl+G</td>
+<td>Open help</td>
+</tr>
+</tbody>
+</table>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

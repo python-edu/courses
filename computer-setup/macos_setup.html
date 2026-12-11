@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MacOs setup</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">macOS — course user account</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-prepare-microsoft-teams">Prepare Microsoft Teams</a></li>
+<li class="level-3"><a href="#doc-1-create-a-standard-user-account">Create a standard user account</a></li>
+<li class="level-3"><a href="#doc-1-remove-the-course-account">Remove the course account</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">macOS — account settings</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-set-english-as-the-account-display-language">Set English as the account display language</a></li>
+<li class="level-3"><a href="#doc-2-show-file-name-extensions">Show file name extensions</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">macOS — environment variables</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-display-environment-variables">Display environment variables</a></li>
+<li class="level-3"><a href="#doc-3-find-the-path-to-a-program">Find the path to a program</a></li>
+<li class="level-3"><a href="#doc-3-configure-environment-variables">Configure environment variables</a></li>
+<li class="level-4"><a href="#doc-3-open-the-configuration-file">Open the configuration file</a></li>
+<li class="level-4"><a href="#doc-3-path">PATH</a></li>
+<li class="level-4"><a href="#doc-3-editor">EDITOR</a></li>
+<li class="level-4"><a href="#doc-3-save-and-apply-the-configuration">Save and apply the configuration</a></li>
+<li class="level-4"><a href="#doc-3-check-the-configuration">Check the configuration</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Git installation on macOS</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-check-git">Check Git</a></li>
+<li class="level-3"><a href="#doc-4-install-git">Install Git</a></li>
+<li class="level-3"><a href="#doc-4-verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Git setup</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-git-configuration">Git configuration</a></li>
+<li class="level-3"><a href="#doc-5-user-identity">User identity</a></li>
+<li class="level-3"><a href="#doc-5-default-branch-name">Default branch name</a></li>
+<li class="level-3"><a href="#doc-5-text-editor">Text editor</a></li>
+<li class="level-3"><a href="#doc-5-check-the-configuration">Check the configuration</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>MacOs setup</h1>
+        <section id="doc-1">
+<h2 id="doc-1-macos-course-user-account">macOS — course user account</h2>
+<p>Create a local standard user account for the course. Install programs and store course files and settings in this account.</p>
+<p><a href="https://support.apple.com/en-gb/guide/mac-help/mchl3e281fc9/mac">Apple documentation — Users &amp; Groups</a></p>
+<hr />
+<h3 id="doc-1-prepare-microsoft-teams">Prepare Microsoft Teams</h3>
+<p>On the <strong>main administrator account</strong>:</p>
+<ol>
+<li>Open <strong>Finder → Applications</strong> and check whether Microsoft Teams is installed and can be opened.</li>
+<li>If Teams is missing, download the macOS installer from <a href="https://www.microsoft.com/en-us/microsoft-teams/download-app">Microsoft Teams</a>.</li>
+<li>Open the downloaded <code>.pkg</code> file and complete the installation.</li>
+<li>Open Microsoft Teams from <strong>Applications</strong>.</li>
+</ol>
+<hr />
+<h3 id="doc-1-create-a-standard-user-account">Create a standard user account</h3>
+<p>On the <strong>main administrator account</strong>:</p>
+<ol>
+<li>
+<p>Choose a name for the course account:</p>
+<p><strong>Account name:</strong> <code>________________</code></p>
+<p>Examples: <code>coding_lab</code>, <code>gis_lab</code>, <code>rs_lab</code>, <code>science_lab</code>.</p>
+</li>
+<li>
+<p>Open <strong>Apple menu → System Settings → Users &amp; Groups → Add User</strong>.</p>
+</li>
+<li>
+<p>Authenticate with the administrator account when prompted.</p>
+</li>
+<li>
+<p>Set the account type to <strong>Standard</strong>.</p>
+</li>
+<li>
+<p>Enter the full name, the chosen account name and a password.</p>
+</li>
+<li>
+<p>Click <strong>Create User</strong>.</p>
+</li>
+<li>
+<p>Sign out and sign in to the new account.</p>
+</li>
+</ol>
+<p>Perform the remaining setup on the course account without administrator rights.</p>
+<hr />
+<h3 id="doc-1-remove-the-course-account">Remove the course account</h3>
+<p>After the course, the account can be removed:</p>
+<ol>
+<li>Copy any files you want to keep to your main account or another safe location.</li>
+<li>Sign out of the course account.</li>
+<li>Sign in to the main administrator account.</li>
+<li>Open <strong>System Settings → Users &amp; Groups</strong>.</li>
+<li>Click the information button next to the course account and select <strong>Delete User</strong>.</li>
+<li>Select <strong>Delete the home folder</strong> and confirm the deletion.</li>
+</ol>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-macos-account-settings">macOS — account settings</h2>
+<p>Perform these settings on the course account.</p>
+<hr />
+<h3 id="doc-2-set-english-as-the-account-display-language">Set English as the account display language</h3>
+<ol>
+<li>Open <strong>Apple menu → System Settings → General → Language &amp; Region</strong>.</li>
+<li>Under <strong>Preferred Languages</strong>, add English using the <code>+</code> button.</li>
+<li>Select English as the primary language. If English is already listed, drag it to the top of the list.</li>
+<li>Sign out and sign in to the course account.</li>
+</ol>
+<p>Do not apply the language to the login window for all users.</p>
+<p><a href="https://support.apple.com/en-gb/guide/mac-help/mh26684/mac">Apple documentation — Change the language</a></p>
+<hr />
+<h3 id="doc-2-show-file-name-extensions">Show file name extensions</h3>
+<ol>
+<li>Open <strong>Finder → Settings → Advanced</strong>.</li>
+<li>Enable <strong>Show all filename extensions</strong>.</li>
+</ol>
+<p><a href="https://support.apple.com/en-gb/guide/mac-help/mchlp2803/mac">Apple documentation — Finder settings</a></p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-macos-environment-variables">macOS — environment variables</h2>
+<p>Environment variables store values used by the shell and programs launched from it. The course uses Zsh.</p>
+<p><a href="https://zsh.sourceforge.io/Doc/Release/Files.html">Zsh — Startup files</a></p>
+<hr />
+<h3 id="doc-3-display-environment-variables">Display environment variables</h3>
+<p>On the course account, press <strong>Command + Space</strong>, type <code>Terminal</code> and press <strong>Enter</strong>.</p>
+<ul>
+<li><code>echo</code> displays a value in the terminal.</li>
+<li><code>$NAME</code> refers to the value of the variable <code>NAME</code>.</li>
+<li>Double quotation marks preserve spaces in the value.</li>
+</ul>
+<p><code>HOME</code> — home directory of the current user.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">"</span>
+</code></pre>
+<pre><code class="language-text">/Users/coding_lab
+</code></pre>
+<p><code>SHELL</code> — path to the user's login shell.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SHELL</span><span class="s2">"</span>
+</code></pre>
+<pre><code class="language-text">/bin/zsh
+</code></pre>
+<p><code>PATH</code> — directories searched for executable programs, separated by a colon (<code>:</code>).</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+</code></pre>
+<p><code>EDITOR</code> — text editor used by command-line programs that read this variable.</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<p>If the variable is not set, the output is an empty line.</p>
+<hr />
+<h3 id="doc-3-find-the-path-to-a-program">Find the path to a program</h3>
+<p><code>command -v</code> displays how the shell resolves a command. For an executable found in <code>PATH</code>, it displays its path.</p>
+<p>Find Zsh:</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>zsh
+</code></pre>
+<pre><code class="language-text">/bin/zsh
+</code></pre>
+<p>If a program is not found, there is no output.</p>
+<hr />
+<h3 id="doc-3-configure-environment-variables">Configure environment variables</h3>
+<p>Permanent settings for the course account are stored in the user's shell configuration file:</p>
+<pre><code class="language-text">~/.zshrc
+</code></pre>
+<ul>
+<li><code>~</code> represents the home directory of the current user.</li>
+<li><code>.zshrc</code> is a hidden plain-text file. Zsh reads this file when an interactive shell starts.</li>
+<li><code>export NAME=value</code> sets a variable and makes it available to programs launched from the shell.</li>
+</ul>
+<p><strong>The following configuration is used during the software installation course. Add the required <code>export</code> lines to <code>~/.zshrc</code>. Do not enter them directly in the terminal.</strong></p>
+<h4 id="doc-3-open-the-configuration-file">Open the configuration file</h4>
+<p><code>nano</code> opens a plain-text file in a terminal editor. If the file does not exist, Nano opens a new file.</p>
+<p>In the terminal, run:</p>
+<pre><code class="language-bash">nano<span class="w"> </span>~/.zshrc
+</code></pre>
+<p>Nano opens the file for editing; there is no normal command output. Keep the existing file contents.</p>
+<h4 id="doc-3-path">PATH</h4>
+<p><code>~/.local/bin</code> is a directory for executable programs installed in the user account.</p>
+<p>If this directory is required and is not already in <code>PATH</code>, add the following line at the end of <code>~/.zshrc</code>:</p>
+<pre><code class="language-text">export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+</code></pre>
+<p>This adds the user's program directory before the existing directories. <code>$PATH</code> preserves the existing search path. Add a directory, not the executable file. Use the actual directory containing the installed program.</p>
+<h4 id="doc-3-editor">EDITOR</h4>
+<p>After installing a text editor, add its full executable path to <code>~/.zshrc</code>. Replace an existing <code>EDITOR</code> assignment rather than adding a second one.</p>
+<p>Example line in <code>~/.zshrc</code> for an executable named <code>editor</code>:</p>
+<pre><code class="language-text">export EDITOR=&quot;$HOME/.local/bin/editor&quot;
+</code></pre>
+<p><code>editor</code> is an example executable name. Use the actual path to the editor installed on the course account.</p>
+<h4 id="doc-3-save-and-apply-the-configuration">Save and apply the configuration</h4>
+<p>In Nano:</p>
+<ul>
+<li>Press <strong>Ctrl + O</strong>, then <strong>Enter</strong>, to save the file.</li>
+<li>Press <strong>Ctrl + X</strong> to exit.</li>
+</ul>
+<p><code>source</code> reads and executes the commands stored in the specified file in the current shell.</p>
+<p>In the terminal, run:</p>
+<pre><code class="language-bash"><span class="nb">source</span><span class="w"> </span>~/.zshrc
+</code></pre>
+<p>Normally no output.</p>
+<h4 id="doc-3-check-the-configuration">Check the configuration</h4>
+<p>Check <code>PATH</code>:</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">/Users/coding_lab/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+</code></pre>
+<p>Check <code>EDITOR</code>:</p>
+<pre><code class="language-bash"><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$EDITOR</span><span class="s2">"</span>
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">/Users/coding_lab/.local/bin/editor
+</code></pre>
+<p>Check that the installed program is found using its actual executable name. Example:</p>
+<pre><code class="language-bash"><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>editor
+</code></pre>
+<pre><code class="language-text">/Users/coding_lab/.local/bin/editor
+</code></pre>
+<p>The first matching executable in <code>PATH</code> takes precedence. The returned path must point to the intended installation.</p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-git-installation-on-macos">Git installation on macOS</h2>
+<p>Git is a version control system. macOS provides Git with the Xcode Command Line Tools.</p>
+<p><a href="https://git-scm.com/downloads/mac">Git — Installation on macOS</a><br />
+<a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">Apple — Installing the command-line tools</a></p>
+<hr />
+<h3 id="doc-4-check-git">Check Git</h3>
+<p>On the <strong>course account</strong>, open Terminal.</p>
+<p><code>git --version</code> displays the installed Git version.</p>
+<pre><code class="language-bash">git<span class="w"> </span>--version
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">git version 2.39.5 (Apple Git-154)
+</code></pre>
+<ul>
+<li>A version is displayed — proceed to Git setup.</li>
+<li>macOS requests installation of Command Line Tools or reports that developer tools are missing — cancel the installation dialog if it appears, then complete the installation from the main administrator account.</li>
+</ul>
+<hr />
+<h3 id="doc-4-install-git">Install Git</h3>
+<p>On the <strong>main administrator account</strong>, open Terminal.</p>
+<p><code>xcode-select --install</code> starts installation of the Apple Command Line Tools, including Git. The tools are installed for the computer, not just for the current account. The full Xcode application is not required.</p>
+<pre><code class="language-bash">xcode-select<span class="w"> </span>--install
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">xcode-select: note: install requested for command line developer tools
+</code></pre>
+<p>Confirm the installation in the dialog and complete it. If the tools are already installed, do not reinstall them.</p>
+<hr />
+<h3 id="doc-4-verify-the-installation">Verify the installation</h3>
+<p>Return to the course account and check the Git version:</p>
+<pre><code class="language-bash">git<span class="w"> </span>--version
+</code></pre>
+<pre><code class="language-text">git version 2.39.5 (Apple Git-154)
+</code></pre>
+<p>Proceed to Git setup on the course account.</p>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-git-setup">Git setup</h2>
+<p>Configure Git on the <strong>course account</strong> after installing Git and the text editor. Use the terminal without administrator privileges.</p>
+<p><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Git — First-time Git setup</a></p>
+<hr />
+<h3 id="doc-5-git-configuration">Git configuration</h3>
+<p><code>git config</code> reads and modifies Git settings.</p>
+<p>The <code>--global</code> option applies the settings to all Git repositories of the current user. It does not configure other user accounts. Git normally saves these settings in the user's <code>~/.gitconfig</code> file (<code>~</code> is the user's home directory).</p>
+<p>General syntax:</p>
+<pre><code class="language-text">git config --global setting value
+</code></pre>
+<hr />
+<h3 id="doc-5-user-identity">User identity</h3>
+<p>Git records the author's name and email address in commits.</p>
+<ul>
+<li><code>user.name</code> — your name and surname.</li>
+<li><code>user.email</code> — your email address.</li>
+</ul>
+<p>Replace the example values with your own. Keep the quotation marks.</p>
+<pre><code class="language-text">git config --global user.name &quot;Name Surname&quot;
+</code></pre>
+<p>No output.</p>
+<pre><code class="language-text">git config --global user.email &quot;your-address@example.com&quot;
+</code></pre>
+<p>No output.</p>
+<hr />
+<h3 id="doc-5-default-branch-name">Default branch name</h3>
+<p><code>init.defaultBranch</code> defines the initial branch name for new Git repositories. Use <code>main</code>.</p>
+<pre><code class="language-text">git config --global init.defaultBranch main
+</code></pre>
+<p>No output.</p>
+<hr />
+<h3 id="doc-5-text-editor">Text editor</h3>
+<p><code>core.editor</code> specifies the editor Git uses, for example when entering a commit message. Use the command name of the editor already installed and available on the course account through <code>PATH</code>. This setting takes precedence over the <code>EDITOR</code> environment variable unless <code>GIT_EDITOR</code> is set.</p>
+<p>Set only one editor. Replace <code>hx</code> in the following example with the actual command name used to start your installed editor:</p>
+<pre><code class="language-text">git config --global core.editor hx
+</code></pre>
+<p>No output.</p>
+<hr />
+<h3 id="doc-5-check-the-configuration">Check the configuration</h3>
+<p>The <code>--list</code> option lists configuration settings. Use it with <code>--global</code> to display the settings for the current user.</p>
+<pre><code class="language-text">git config --global --list
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">user.name=Name Surname
+user.email=your-address@example.com
+init.defaultbranch=main
+core.editor=hx
+</code></pre>
+<p>Check your name, email address, branch name and editor. Other existing user settings may also appear.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>
