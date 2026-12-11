@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Git basics</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Git configuration</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-check-installation">Check installation</a></li>
+<li class="level-3"><a href="#doc-1-check-configuration">Check configuration</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">First Git repository</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-basic-terminology">Basic terminology</a></li>
+<li class="level-3"><a href="#doc-2-create-a-project">Create a project</a></li>
+<li class="level-3"><a href="#doc-2-initialize-git-and-check-the-files">Initialize Git and check the files</a></li>
+<li class="level-3"><a href="#doc-2-save-the-first-version">Save the first version</a></li>
+<li class="level-3"><a href="#doc-2-change-a-file-and-inspect-the-changes">Change a file and inspect the changes</a></li>
+<li class="level-3"><a href="#doc-2-view-saved-versions-git-show">View saved versions — git show</a></li>
+<li class="level-4"><a href="#doc-2-view-the-latest-commit">View the latest commit</a></li>
+<li class="level-4"><a href="#doc-2-view-a-file-from-an-earlier-commit">View a file from an earlier commit</a></li>
+<li class="level-3"><a href="#doc-2-restore-a-file-git-restore">Restore a file — git restore</a></li>
+<li class="level-4"><a href="#doc-2-restore-the-earlier-version">Restore the earlier version</a></li>
+<li class="level-4"><a href="#doc-2-cancel-the-restoration">Cancel the restoration</a></li>
+<li class="level-4"><a href="#doc-2-keep-the-restored-version">Keep the restored version</a></li>
+<li class="level-3"><a href="#doc-2-ignore-files-gitignore">Ignore files — .gitignore</a></li>
+<li class="level-4"><a href="#doc-2-create-a-file-to-ignore">Create a file to ignore</a></li>
+<li class="level-4"><a href="#doc-2-create-gitignore">Create .gitignore</a></li>
+<li class="level-4"><a href="#doc-2-check-and-save-gitignore">Check and save .gitignore</a></li>
+<li class="level-3"><a href="#doc-2-commands-used">Commands used</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Repository information</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-repository-directory">Repository directory</a></li>
+<li class="level-3"><a href="#doc-3-check-file-status">Check file status</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Remote repositories</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-list-remotes">List remotes</a></li>
+<li class="level-3"><a href="#doc-4-show-addresses">Show addresses</a></li>
+<li class="level-3"><a href="#doc-4-clone-a-local-repository">Clone a local repository</a></li>
+<li class="level-3"><a href="#doc-4-exchange-commits-without-github">Exchange commits without GitHub</a></li>
+<li class="level-4"><a href="#doc-4-create-the-shared-repository">Create the shared repository</a></li>
+<li class="level-4"><a href="#doc-4-create-two-working-copies">Create two working copies</a></li>
+<li class="level-4"><a href="#doc-4-send-a-commit">Send a commit</a></li>
+<li class="level-4"><a href="#doc-4-receive-a-commit">Receive a commit</a></li>
+<li class="level-3"><a href="#doc-4-connect-an-existing-repository-to-github">Connect an existing repository to GitHub</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Group work with GitHub</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-create-a-shared-repository">Create a shared repository</a></li>
+<li class="level-3"><a href="#doc-5-authentication">Authentication</a></li>
+<li class="level-3"><a href="#doc-5-student-a-clone-and-push">Student A — clone and push</a></li>
+<li class="level-4"><a href="#doc-5-clone">Clone</a></li>
+<li class="level-4"><a href="#doc-5-create-and-send-a-commit">Create and send a commit</a></li>
+<li class="level-3"><a href="#doc-5-student-b-clone-and-push">Student B — clone and push</a></li>
+<li class="level-3"><a href="#doc-5-student-a-pull">Student A — pull</a></li>
+<li class="level-3"><a href="#doc-5-daily-work">Daily work</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Git basics</h1>
+        <section id="doc-1">
+<h2 id="doc-1-git-configuration">Git configuration</h2>
+<ul>
+<li>Install and configure Git before starting.</li>
+<li>Use the course account and a terminal (PowerShell 7, Bash or Zsh).</li>
+<li>Git works locally. A GitHub account is not required.</li>
+</ul>
+<h3 id="doc-1-check-installation">Check installation</h3>
+<ul>
+<li><code>git --version</code> — display the installed Git version.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>--version
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">git version 2.47.3
+</code></pre>
+<hr />
+<h3 id="doc-1-check-configuration">Check configuration</h3>
+<ul>
+<li><code>git config</code> — read or change Git configuration.</li>
+<li><code>--global</code> — select the settings for the current user account.</li>
+<li><code>--list</code> — display all settings in the selected configuration.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--list
+</code></pre>
+<p>Check the following entries (example values):</p>
+<pre><code class="language-text">user.name=Your Name
+user.email=your.email@example.com
+init.defaultbranch=main
+</code></pre>
+<ul>
+<li><code>user.name</code>, <code>user.email</code> — identity stored in commits; not login credentials.</li>
+<li><code>init.defaultBranch</code> — default branch name for new repositories.</li>
+<li><code>core.editor</code> — optional editor setting; it is not required for these exercises.</li>
+<li><code>git commit -m &quot;Message&quot;</code> — supply a commit message without opening an editor.</li>
+</ul>
+<p>If <code>user.name</code> or <code>user.email</code> is missing, configure your Git identity before creating commits.</p>
+<p>Reference: <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">First-Time Git Setup</a>.</p>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-first-git-repository">First Git repository</h2>
+<ul>
+<li>Required: Git configured for the current account.</li>
+<li>Use any plain-text editor to create and modify files.</li>
+<li>Create a simple project with a text file and track its changes.</li>
+<li>Use <code>main</code> throughout this exercise.</li>
+<li>Commands work in PowerShell 7, Bash and Zsh.</li>
+<li>Output examples use sample commit IDs. Replace them with your own IDs from <code>git log --oneline</code>.</li>
+</ul>
+<hr />
+<h3 id="doc-2-basic-terminology">Basic terminology</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository root</td>
+<td>Top-level directory of a Git working tree</td>
+</tr>
+<tr>
+<td>Working tree</td>
+<td>Files available for editing</td>
+</tr>
+<tr>
+<td>Index (staging area)</td>
+<td>Content selected for the next commit</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Saved snapshot of the tracked files</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>A named line of development. A branch points to its latest commit and moves to each new commit made on that branch.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">working tree  -- git add --&gt;  index  -- git commit --&gt;  history
+</code></pre>
+<p>The diagram below shows how <code>main</code> moves when a new commit is created:</p>
+<pre><code class="language-text">A --- B          (main points to B)
+A --- B --- C    (main points to C)
+</code></pre>
+<p>The commits <code>A</code> and <code>B</code> remain in the history.</p>
+<hr />
+<h3 id="doc-2-create-a-project">Create a project</h3>
+<ul>
+<li><code>cd</code> — change the current directory; <code>~</code> is your home directory.</li>
+<li><code>mkdir</code> — create a directory.</li>
+<li>Create a workspace <code>git-workspace</code> and a project <code>git-demo</code> inside it.</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~
+mkdir<span class="w"> </span>git-workspace
+<span class="nb">cd</span><span class="w"> </span>git-workspace
+mkdir<span class="w"> </span>git-demo
+<span class="nb">cd</span><span class="w"> </span>git-demo
+</code></pre>
+<p>These commands do not normally produce output on Linux or macOS. PowerShell may display the created directories.</p>
+<ul>
+<li>Create a plain-text file <code>notes.txt</code> in the project directory and enter the following text:</li>
+</ul>
+<pre><code class="language-text">Project notes
+Collect data
+Prepare a report
+</code></pre>
+<ul>
+<li>Save the file.</li>
+</ul>
+<p>Project structure:</p>
+<pre><code class="language-text">git-demo/
+└── notes.txt
+</code></pre>
+<hr />
+<h3 id="doc-2-initialize-git-and-check-the-files">Initialize Git and check the files</h3>
+<ul>
+<li><code>git init</code> — create a Git repository in the current directory. Git saves its data in a hidden <code>.git/</code> directory.</li>
+<li><code>-b main</code> — name the initial branch <code>main</code>.</li>
+<li><code>git status</code>: show files that Git does not track and files that have changed.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main
+git<span class="w"> </span>status
+</code></pre>
+<p>Output of <code>git status</code>:</p>
+<pre><code class="language-text">On branch main
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+        notes.txt
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+</code></pre>
+<ul>
+<li><code>main</code>: name of the current branch; we use only this branch in the exercise.</li>
+<li><code>No commits yet</code>: no version has been saved.</li>
+<li><code>Untracked files</code>: <code>notes.txt</code> exists, but Git is not tracking it yet.</li>
+</ul>
+<hr />
+<h3 id="doc-2-save-the-first-version">Save the first version</h3>
+<ul>
+<li><code>git add notes.txt</code>: select <code>notes.txt</code> for the next commit. This step is called <strong>staging</strong>; it does not save a version yet.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>notes.txt
+git<span class="w"> </span>status
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+        new file:   notes.txt
+</code></pre>
+<p><code>Changes to be committed</code> means that <code>notes.txt</code> is ready to be saved.</p>
+<ul>
+<li><code>git commit</code>: save the staged changes as a version in Git history.</li>
+<li><code>-m &quot;Add project notes&quot;</code>: give this version a short message.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add project notes"</span>
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">[main (root-commit) dce9583] Add project notes
+ 1 file changed, 3 insertions(+)
+ create mode 100644 notes.txt
+</code></pre>
+<ul>
+<li><code>git log</code>: show commit history.</li>
+<li><code>--oneline</code>: show one short line for each commit.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">dce9583 Add project notes
+</code></pre>
+<p><code>dce9583</code> is the <strong>commit ID</strong> in this example. Git assigns an ID to each commit.</p>
+<hr />
+<h3 id="doc-2-change-a-file-and-inspect-the-changes">Change a file and inspect the changes</h3>
+<ul>
+<li>Open <code>notes.txt</code>, remove the line <code>Prepare a report</code> and save the file.</li>
+</ul>
+<pre><code class="language-text">Project notes
+Collect data
+</code></pre>
+<ul>
+<li><code>git status</code>: show that the tracked file was modified.</li>
+<li><code>git diff</code>: compare the working tree with the staging area (index). It shows unstaged changes to tracked files.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>status
+git<span class="w"> </span>diff
+</code></pre>
+<p>Output of <code>git status</code>:</p>
+<pre><code class="language-text">On branch main
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+        modified:   notes.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+</code></pre>
+<p>Output of <strong><code>git diff</code></strong> (the lines below are Git output, not commands to type):</p>
+<pre><code class="language-diff"><span class="gh">diff --git a/notes.txt b/notes.txt</span>
+<span class="gh">index 5385230..803f887 100644</span>
+<span class="gd">--- a/notes.txt</span>
+<span class="gi">+++ b/notes.txt</span>
+<span class="gu">@@ -1,3 +1,2 @@</span>
+<span class="w"> </span>Project notes
+<span class="w"> </span>Collect data
+<span class="gd">-Prepare a report</span>
+</code></pre>
+<p>How to read the output:</p>
+<ul>
+<li><code>diff --git ...</code>: heading generated by <code>git diff</code>. It is <strong>not</strong> a separate command.</li>
+<li><code>a/notes.txt</code>: the earlier file version; <code>b/notes.txt</code>: the current file version. <code>a/</code> and <code>b/</code> are labels used by Git, <strong>not</strong> real directories in the project.</li>
+<li><code>-</code>: a removed line; <code>+</code>: an added line; a line without a sign is unchanged.</li>
+<li><code>@@ ... @@</code>: line numbers for the compared parts of the file.</li>
+<li><code>index ...</code>: internal Git information; you can ignore it in this exercise.</li>
+</ul>
+<p>Stage the change. Use <code>git diff --staged</code> to compare the index with <code>HEAD</code>:</p>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>notes.txt
+git<span class="w"> </span>diff<span class="w"> </span>--staged
+</code></pre>
+<pre><code class="language-diff"><span class="gh">diff --git a/notes.txt b/notes.txt</span>
+<span class="gh">index 5385230..803f887 100644</span>
+<span class="gd">--- a/notes.txt</span>
+<span class="gi">+++ b/notes.txt</span>
+<span class="gu">@@ -1,3 +1,2 @@</span>
+<span class="w"> </span>Project notes
+<span class="w"> </span>Collect data
+<span class="gd">-Prepare a report</span>
+</code></pre>
+<p>Save the staged change and check the history:</p>
+<pre><code class="language-bash">git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Remove report task"</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p>Output of <code>git log --oneline</code>:</p>
+<pre><code class="language-text">34da1af Remove report task
+dce9583 Add project notes
+</code></pre>
+<hr />
+<h3 id="doc-2-view-saved-versions-git-show">View saved versions — <code>git show</code></h3>
+<p><code>git show</code> lets you inspect saved versions <strong>without changing any files</strong>.</p>
+<h4 id="doc-2-view-the-latest-commit">View the latest commit</h4>
+<ul>
+<li><code>HEAD</code>: reference to the currently checked-out commit (the tip of <code>main</code> in this example).</li>
+<li><code>git show HEAD</code>: show the commit message and the changes saved in that commit.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>show<span class="w"> </span>HEAD
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">commit 34da1af575aae7c40e9c4d8f6ff0c3d011ee4707
+Author: Course Student &lt;student@example.com&gt;
+Date:   Sat Nov 14 18:00:00 2026 +0100
+
+    Remove report task
+
+diff --git a/notes.txt b/notes.txt
+index 5385230..803f887 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1,3 +1,2 @@
+ Project notes
+ Collect data
+-Prepare a report
+</code></pre>
+<h4 id="doc-2-view-a-file-from-an-earlier-commit">View a file from an earlier commit</h4>
+<p>First, get the commit ID:</p>
+<pre><code class="language-bash">git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">34da1af Remove report task
+dce9583 Add project notes
+</code></pre>
+<p>To display a file stored in a selected commit, use <code>git show</code> with the format <code>COMMIT_ID:FILE</code>:</p>
+<ul>
+<li><code>dce9583</code>: the commit ID selected from the log (use your own ID).</li>
+<li><code>:</code>: separates the commit ID from the file path <strong>inside that commit</strong>.</li>
+<li><code>notes.txt</code>: the file to display.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>show<span class="w"> </span>dce9583:notes.txt
+</code></pre>
+<p>Output (the old file content):</p>
+<pre><code class="language-text">Project notes
+Collect data
+Prepare a report
+</code></pre>
+<ul>
+<li>The current <code>notes.txt</code> has <strong>not</strong> changed.</li>
+<li><code>git show</code> only displays information.</li>
+</ul>
+<p>To list commits affecting a specific file, use <code>git log --oneline -- notes.txt</code>:</p>
+<pre><code class="language-bash">git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>notes.txt
+</code></pre>
+<pre><code class="language-text">34da1af Remove report task
+dce9583 Add project notes
+</code></pre>
+<hr />
+<h3 id="doc-2-restore-a-file-git-restore">Restore a file — <code>git restore</code></h3>
+<p><code>git restore</code> changes a file in your working directory. Unlike <code>git show</code>, it can <strong>replace the current file content</strong>.</p>
+<h4 id="doc-2-restore-the-earlier-version">Restore the earlier version</h4>
+<ul>
+<li><code>--source=dce9583</code>: select the version from this commit (use your own ID from <code>git log</code>).</li>
+<li><code>notes.txt</code>: file to restore.</li>
+<li>The commit history does not change.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>restore<span class="w"> </span>--source<span class="o">=</span>dce9583<span class="w"> </span>notes.txt
+git<span class="w"> </span>status
+git<span class="w"> </span>diff
+</code></pre>
+<p>Output of <code>git status</code>:</p>
+<pre><code class="language-text">On branch main
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+        modified:   notes.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+</code></pre>
+<p>Output of <code>git diff</code>:</p>
+<pre><code class="language-diff"><span class="gh">diff --git a/notes.txt b/notes.txt</span>
+<span class="gh">index 803f887..5385230 100644</span>
+<span class="gd">--- a/notes.txt</span>
+<span class="gi">+++ b/notes.txt</span>
+<span class="gu">@@ -1,2 +1,3 @@</span>
+<span class="w"> </span>Project notes
+<span class="w"> </span>Collect data
+<span class="gi">+Prepare a report</span>
+</code></pre>
+<p><code>+</code> shows that <code>Prepare a report</code> is present again in the working file. Git still considers this a change because the latest commit contains only the first two lines.</p>
+<h4 id="doc-2-cancel-the-restoration">Cancel the restoration</h4>
+<ul>
+<li><code>git restore notes.txt</code>: replace the working file with its version in the index. In this example, no changes are staged, so that version matches <code>HEAD</code>.</li>
+<li><strong>Warning:</strong> this discards your unstaged edits to <code>notes.txt</code>.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>restore<span class="w"> </span>notes.txt
+git<span class="w"> </span>status
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">On branch main
+nothing to commit, working tree clean
+</code></pre>
+<p>The working file again contains only the first two lines.</p>
+<h4 id="doc-2-keep-the-restored-version">Keep the restored version</h4>
+<p>Restore the old file again. Then stage and commit it as a <strong>new</strong> version:</p>
+<pre><code class="language-bash">git<span class="w"> </span>restore<span class="w"> </span>--source<span class="o">=</span>dce9583<span class="w"> </span>notes.txt
+git<span class="w"> </span>add<span class="w"> </span>notes.txt
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Restore report task"</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p>Output of <code>git log --oneline</code>:</p>
+<pre><code class="language-text">89d2c37 Restore report task
+34da1af Remove report task
+dce9583 Add project notes
+</code></pre>
+<ul>
+<li>The earlier commits remain in Git history.</li>
+<li>Repeat restoration from any available commit as needed.</li>
+<li>Only committing the restored file creates a new commit.</li>
+</ul>
+<hr />
+<h3 id="doc-2-ignore-files-gitignore">Ignore files — <code>.gitignore</code></h3>
+<p>Some project files should not be saved in Git history, for example temporary files and generated results.</p>
+<p>A <code>.gitignore</code> file contains patterns for untracked files and directories that Git should ignore.</p>
+<h4 id="doc-2-create-a-file-to-ignore">Create a file to ignore</h4>
+<ul>
+<li>Create an <code>output</code> directory inside the project directory.</li>
+</ul>
+<pre><code class="language-bash">mkdir<span class="w"> </span>output
+</code></pre>
+<ul>
+<li>Create a file <code>output/result.txt</code> and enter the following text:</li>
+</ul>
+<pre><code class="language-text">Example result
+</code></pre>
+<ul>
+<li>Save the file.</li>
+<li>Check the repository status:</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>status
+</code></pre>
+<pre><code class="language-text">On branch main
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+        output/
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+</code></pre>
+<h4 id="doc-2-create-gitignore">Create <code>.gitignore</code></h4>
+<ul>
+<li>Create a plain-text file named <code>.gitignore</code> in the project root directory. Use exactly this name, without a <code>.txt</code> extension.</li>
+<li>Enter the following content and save the file:</li>
+</ul>
+<pre><code class="language-gitignore"># Generated results
+output/
+
+# Temporary files
+*.tmp
+</code></pre>
+<p>Basic rules:</p>
+<ul>
+<li>One pattern per line.</li>
+<li><code>#</code> starts a comment.</li>
+<li><code>output/</code> — ignore directories named <code>output</code> and their contents.</li>
+<li><code>*.tmp</code> — ignore files ending in <code>.tmp</code>; <code>*</code> matches any number of characters.</li>
+</ul>
+<h4 id="doc-2-check-and-save-gitignore">Check and save <code>.gitignore</code></h4>
+<pre><code class="language-bash">git<span class="w"> </span>status
+</code></pre>
+<pre><code class="language-text">On branch main
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+        .gitignore
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+</code></pre>
+<p><code>output/</code> is no longer listed. Git sees <code>.gitignore</code>, but not the ignored directory.</p>
+<p>Stage and commit <code>.gitignore</code>:</p>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>.gitignore
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add gitignore"</span>
+git<span class="w"> </span>status
+</code></pre>
+<p>Final status:</p>
+<pre><code class="language-text">On branch main
+nothing to commit, working tree clean
+</code></pre>
+<p><strong>Important:</strong> <code>.gitignore</code> affects untracked files. Adding a pattern does not stop Git from tracking files that are already tracked.</p>
+<hr />
+<h3 id="doc-2-commands-used">Commands used</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init -b main</code></td>
+<td>Initialize a local repository</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Check changes and new files</td>
+</tr>
+<tr>
+<td><code>git add notes.txt</code></td>
+<td>Stage a file</td>
+</tr>
+<tr>
+<td><code>git commit -m &quot;Message&quot;</code></td>
+<td>Save a commit</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>Show commit IDs and messages</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Compare working tree with index</td>
+</tr>
+<tr>
+<td><code>git diff --staged</code></td>
+<td>Compare index with HEAD</td>
+</tr>
+<tr>
+<td><code>git log --oneline -- notes.txt</code></td>
+<td>Show commits affecting a file</td>
+</tr>
+<tr>
+<td><code>git show HEAD</code></td>
+<td>View the latest commit</td>
+</tr>
+<tr>
+<td><code>git show ID:notes.txt</code></td>
+<td>View <code>notes.txt</code> saved in commit <code>ID</code></td>
+</tr>
+<tr>
+<td><code>git restore --source=ID notes.txt</code></td>
+<td>Restore <code>notes.txt</code> from commit <code>ID</code></td>
+</tr>
+<tr>
+<td><code>git restore notes.txt</code></td>
+<td>Discard unstaged edits in <code>notes.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Git basics</a>, <a href="https://git-scm.com/docs/git-show">git show</a>, <a href="https://git-scm.com/docs/git-restore">git restore</a>, and <a href="https://git-scm.com/docs/gitignore">gitignore</a>.</p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-repository-information">Repository information</h2>
+<h3 id="doc-3-repository-directory">Repository directory</h3>
+<p>A standard Git working tree contains a hidden <code>.git/</code> directory with repository history and settings. Some working trees use a <code>.git</code> file instead.</p>
+<p>A project can also contain ordinary subdirectories:</p>
+<pre><code class="language-text">project/
+├── .git/
+├── notes.txt
+└── data/
+    └── details.txt
+</code></pre>
+<p>The <strong>repository root</strong> is <code>project/</code>, not <code>.git/</code> or <code>data/</code>. In this example it is also the project root directory.</p>
+<ul>
+<li><code>git rev-parse --show-toplevel</code> — display the absolute path to the repository root.</li>
+<li>The result is the same from <code>project/</code> and <code>project/data/</code>.</li>
+<li>Outside a Git working tree, the command fails.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
+</code></pre>
+<p>Example output on Linux:</p>
+<pre><code class="language-text">/home/student/projects/project
+</code></pre>
+<p>On Windows, the result is a Windows path, for example <code>C:/Users/student/projects/project</code>.</p>
+<hr />
+<h3 id="doc-3-check-file-status">Check file status</h3>
+<p><code>git status</code> shows changed, new and staged files in a readable form:</p>
+<pre><code class="language-bash">git<span class="w"> </span>status
+</code></pre>
+<p>Example output for a clean working tree:</p>
+<pre><code class="language-text">On branch main
+nothing to commit, working tree clean
+</code></pre>
+<p>For programs, use a stable output format:</p>
+<ul>
+<li><code>--porcelain</code> — output intended for programs.</li>
+<li>No output — no reported changes (ignored files are not reported).</li>
+<li>Non-empty output — changes to report.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>status<span class="w"> </span>--porcelain
+</code></pre>
+<p>Example: <code>README.md</code> has been edited, and <code>notes.txt</code> is a new file.</p>
+<pre><code class="language-text"> M README.md
+?? notes.txt
+</code></pre>
+<p>Each line starts with two status characters:</p>
+<table>
+<thead>
+<tr>
+<th>Characters</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code> M</code></td>
+<td>A tracked file has changes that have <strong>not</strong> been staged</td>
+</tr>
+<tr>
+<td><code>M </code></td>
+<td>Changes have been staged with <code>git add</code></td>
+</tr>
+<tr>
+<td><code>??</code></td>
+<td>A new file is not tracked by Git</td>
+</tr>
+</tbody>
+</table>
+<p>For ordinary tracked-file entries:</p>
+<ul>
+<li>First character: index status.</li>
+<li>Second character: working tree status.</li>
+<li>A space: no change in that position.</li>
+<li><code>??</code> marks an untracked file; conflict entries have additional meanings.</li>
+</ul>
+<p><code>git add README.md</code> stages the modified file. Check the status again:</p>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>README.md
+git<span class="w"> </span>status<span class="w"> </span>--porcelain
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">M  README.md
+?? notes.txt
+</code></pre>
+<ul>
+<li>For programs: check that the command succeeded before interpreting its output.</li>
+<li>If successful, empty output means no changes reported by this command; non-empty output means changes.</li>
+<li>These commands can be used in programs that inspect Git repositories.</li>
+</ul>
+<p>References: <a href="https://git-scm.com/docs/git-rev-parse">git rev-parse</a>, <a href="https://git-scm.com/docs/git-status">git status</a>.</p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-remote-repositories">Remote repositories</h2>
+<ul>
+<li>A remote is another Git repository referenced by a name and an address.</li>
+<li>The address may be a local path or a URL on another computer or server.</li>
+<li>GitHub is one hosting service, not a requirement for Git.</li>
+</ul>
+<h3 id="doc-4-list-remotes">List remotes</h3>
+<ul>
+<li><code>git remote</code> — list configured remote names.</li>
+<li>No output — no remote is configured.</li>
+<li><code>origin</code> — conventional name of the source repository after cloning.</li>
+<li>A configured name does not prove that the repository is reachable.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>remote
+</code></pre>
+<p>Example output:</p>
+<pre><code class="language-text">origin
+</code></pre>
+<h3 id="doc-4-show-addresses">Show addresses</h3>
+<ul>
+<li><code>git remote -v</code> — list remote names and addresses.</li>
+<li><code>(fetch)</code> — address used to receive data.</li>
+<li><code>(push)</code> — address used to send data; does not guarantee write permission.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre>
+<p>Example output (replace the example address with your own):</p>
+<pre><code class="language-text">origin  https://github.com/ACCOUNT/team-project.git (fetch)
+origin  https://github.com/ACCOUNT/team-project.git (push)
+</code></pre>
+<hr />
+<h3 id="doc-4-clone-a-local-repository">Clone a local repository</h3>
+<ul>
+<li>Required: a local <code>git-demo</code> repository with commits on the <code>main</code> branch.</li>
+<li>Start in the <code>~/git-workspace/</code> directory.</li>
+<li><code>git clone SOURCE DESTINATION</code> — copy an existing repository, including its history, into a new working directory.</li>
+<li>Git automatically configures the source as <code>origin</code>.</li>
+<li>Use a new destination directory (<code>git-demo-copy</code>).</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/git-workspace
+git<span class="w"> </span>clone<span class="w"> </span>git-demo<span class="w"> </span>git-demo-copy
+<span class="nb">cd</span><span class="w"> </span>git-demo-copy
+</code></pre>
+<p>Check the remote address, history and working tree:</p>
+<pre><code class="language-bash">git<span class="w"> </span>remote<span class="w"> </span>-v
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+git<span class="w"> </span>status
+</code></pre>
+<ul>
+<li><code>git-demo</code> and <code>git-demo-copy</code> are separate working trees.</li>
+<li>Edits and local commits in one do not automatically change the other.</li>
+<li>Cloning from a server follows the same pattern, using its URL instead of the local path.</li>
+</ul>
+<hr />
+<h3 id="doc-4-exchange-commits-without-github">Exchange commits without GitHub</h3>
+<p>Use a separate shared repository for exchanging commits. A bare repository stores Git history and has no working tree.</p>
+<h4 id="doc-4-create-the-shared-repository">Create the shared repository</h4>
+<ul>
+<li>Start in the <code>~/git-workspace/</code> directory.</li>
+<li><code>git clone --bare SOURCE DESTINATION</code> — create a bare copy of an existing repository.</li>
+<li>Use fresh directory names in this example.</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/git-workspace
+git<span class="w"> </span>clone<span class="w"> </span>--bare<span class="w"> </span>git-demo<span class="w"> </span>team-local.git
+</code></pre>
+<h4 id="doc-4-create-two-working-copies">Create two working copies</h4>
+<p>Clone the shared repository twice:</p>
+<pre><code class="language-bash">git<span class="w"> </span>clone<span class="w"> </span>team-local.git<span class="w"> </span>team-a
+git<span class="w"> </span>clone<span class="w"> </span>team-local.git<span class="w"> </span>team-b
+</code></pre>
+<pre><code class="language-text">git-workspace/
+├── team-local.git/     # shared bare repository
+├── team-a/             # first working copy
+└── team-b/             # second working copy
+</code></pre>
+<h4 id="doc-4-send-a-commit">Send a commit</h4>
+<ul>
+<li>Enter the first working copy:</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>team-a
+</code></pre>
+<ul>
+<li>Create <code>notes_a.txt</code> in this directory, write the following line and save the file:</li>
+</ul>
+<pre><code class="language-text">Notes from working copy A
+</code></pre>
+<ul>
+<li>Stage and commit the file.</li>
+<li><code>git push origin main</code> — send the commit to the shared repository.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>notes_a.txt
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add notes A"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+<h4 id="doc-4-receive-a-commit">Receive a commit</h4>
+<ul>
+<li>Enter the second working copy.</li>
+<li><code>git pull --ff-only origin main</code> — receive commits and integrate them only if the branch can advance directly (fast-forward).</li>
+<li>Check the file list and history.</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>../team-b
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>main
+ls
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p><code>notes_a.txt</code> should now be present in both working copies.</p>
+<p>This example needs no server, account or network connection.</p>
+<hr />
+<h3 id="doc-4-connect-an-existing-repository-to-github">Connect an existing repository to GitHub</h3>
+<ul>
+<li>Required: an existing local repository with commits and branch <code>main</code>.</li>
+<li>Create an empty GitHub repository (no initial README, license or gitignore).</li>
+<li>Use a GitHub account with write access.</li>
+<li>Replace <code>ACCOUNT</code> and <code>PROJECT</code> with the real names.</li>
+<li>Run the commands from the local repository root.</li>
+</ul>
+<p><code>git remote add origin URL</code> — save a remote address under the name <code>origin</code>.</p>
+<pre><code class="language-bash">git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/ACCOUNT/PROJECT.git
+git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre>
+<p>Do not add <code>origin</code> again if it already exists. Cloning creates it automatically.</p>
+<p><code>git push origin main</code> — send the local branch and its commits to GitHub:</p>
+<pre><code class="language-bash">git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+<p>References: <a href="https://git-scm.com/docs/git-remote">git remote</a>, <a href="https://git-scm.com/docs/git-clone">git clone</a>, <a href="https://git-scm.com/docs/git-push">git push</a>, <a href="https://git-scm.com/docs/git-pull">git pull</a>.</p>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-group-work-with-github">Group work with GitHub</h2>
+<ul>
+<li>Required: basic knowledge of remote repositories, GitHub accounts and write access.</li>
+<li>One shared repository on GitHub.</li>
+<li>Each student works in a separate local repository on their computer.</li>
+<li>Use the existing <code>main</code> branch; no branch operations in this exercise.</li>
+<li>Edit different files and send commits one student at a time.</li>
+</ul>
+<pre><code class="language-text">       GitHub: team-project
+           /          \
+     Student A       Student B
+     local copy      local copy
+</code></pre>
+<hr />
+<h3 id="doc-5-create-a-shared-repository">Create a shared repository</h3>
+<p>One student (repository owner):</p>
+<ol>
+<li>Create a new repository named <code>team-project</code>.</li>
+<li>Initialize it with a README file (first commit).</li>
+<li>Open repository settings and invite the other student as a collaborator.</li>
+<li>Wait for the invitation to be accepted.</li>
+<li>Copy the HTTPS repository URL from the Code menu.</li>
+</ol>
+<p>Reference: <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">Invite collaborators</a>.</p>
+<hr />
+<h3 id="doc-5-authentication">Authentication</h3>
+<ul>
+<li>HTTPS operations requiring authentication may open a browser sign-in through Git Credential Manager (if installed).</li>
+<li>GitHub account passwords cannot authenticate Git HTTPS operations directly.</li>
+<li>Configure an approved authentication method before pushing commits.</li>
+<li>Do not store credentials or access tokens in project files or commits.</li>
+</ul>
+<p>Reference: <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github">GitHub authentication</a>.</p>
+<hr />
+<h3 id="doc-5-student-a-clone-and-push">Student A — clone and push</h3>
+<h4 id="doc-5-clone">Clone</h4>
+<ul>
+<li>Replace <code>ACCOUNT</code> with the repository owner's GitHub username.</li>
+<li>Start in the <code>~/git-workspace/</code> directory created for Git exercises.</li>
+<li><code>git clone URL</code> — create <code>team-project/</code> and configure <code>origin</code>.</li>
+</ul>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/git-workspace
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ACCOUNT/team-project.git
+<span class="nb">cd</span><span class="w"> </span>team-project
+</code></pre>
+<p>Check the remote and file status:</p>
+<pre><code class="language-bash">git<span class="w"> </span>remote<span class="w"> </span>-v
+git<span class="w"> </span>status
+</code></pre>
+<h4 id="doc-5-create-and-send-a-commit">Create and send a commit</h4>
+<ul>
+<li>Create <code>notes_a.txt</code> in the project root directory, write the following line and save the file:</li>
+</ul>
+<pre><code class="language-text">Notes from Student A
+</code></pre>
+<ul>
+<li>Check, stage and commit the file locally.</li>
+<li>Send the commit with <code>git push origin main</code>.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>notes_a.txt
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add Student A notes"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+<ul>
+<li><code>git commit</code> saves changes locally.</li>
+<li><code>git push</code> makes the commit available in the shared repository.</li>
+</ul>
+<hr />
+<h3 id="doc-5-student-b-clone-and-push">Student B — clone and push</h3>
+<p>After Student A has pushed the commit:</p>
+<ol>
+<li>Clone the same repository on another computer.</li>
+<li>Enter its project root directory.</li>
+<li>Check that <code>notes_a.txt</code> is present.</li>
+</ol>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~/git-workspace
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ACCOUNT/team-project.git
+<span class="nb">cd</span><span class="w"> </span>team-project
+ls
+</code></pre>
+<ul>
+<li>Create <code>notes_b.txt</code> in the project root directory, write the following line and save the file:</li>
+</ul>
+<pre><code class="language-text">Notes from Student B
+</code></pre>
+<ul>
+<li>Stage, commit and send the file:</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>notes_b.txt
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add Student B notes"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+<hr />
+<h3 id="doc-5-student-a-pull">Student A — pull</h3>
+<p>From the existing local <code>team-project</code> repository:</p>
+<ul>
+<li><code>git pull --ff-only origin main</code> — receive and integrate the new commit without creating a merge commit.</li>
+<li><code>--ff-only</code> — stop if the local branch cannot advance directly.</li>
+</ul>
+<pre><code class="language-bash">git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+<p>Check files and history:</p>
+<pre><code class="language-bash">ls
+git<span class="w"> </span>status
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre>
+<p>Expected files in both working copies:</p>
+<pre><code class="language-text">team-project/
+├── README.md
+├── notes_a.txt
+└── notes_b.txt
+</code></pre>
+<hr />
+<h3 id="doc-5-daily-work">Daily work</h3>
+<ol>
+<li>
+<p>Check that the working tree is clean and get the latest commits:</p>
+<pre><code class="language-bash">git<span class="w"> </span>status
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+</li>
+<li>
+<p>Edit the assigned files. Check the changes:</p>
+<pre><code class="language-bash">git<span class="w"> </span>status
+git<span class="w"> </span>diff
+</code></pre>
+</li>
+<li>
+<p>Replace <code>FILE</code> with the file name. Stage and commit the changes:</p>
+<pre><code class="language-bash">git<span class="w"> </span>add<span class="w"> </span>FILE
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Describe the change"</span>
+</code></pre>
+</li>
+<li>
+<p>Send the commit:</p>
+<pre><code class="language-bash">git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre>
+</li>
+</ol>
+<ul>
+<li>If the working tree is not clean before pulling, check the changes first.</li>
+<li>If push or pull fails, inspect the message with the instructor.</li>
+<li>Do not force a push to overwrite another student's commits.</li>
+<li>Merge conflicts and diverging histories are outside this introductory exercise.</li>
+</ul>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(".toc-document-title");
+    const topics = item.querySelector(".toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>
