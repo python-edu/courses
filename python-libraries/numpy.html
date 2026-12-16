@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NumPy</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">NumPy</a>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">NumPy arrays</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-creating-arrays-from-python-lists">Creating arrays from Python lists</a></li>
+<li class="level-3"><a href="#doc-2-axes-and-dimensions">Axes and dimensions</a></li>
+<li class="level-3"><a href="#doc-2-array-attributes">Array attributes</a></li>
+<li class="level-3"><a href="#doc-2-creating-arrays-using-numpy-functions">Creating arrays using NumPy functions</a></li>
+<li class="level-3"><a href="#doc-2-data-types">Data types</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Indexing and slicing</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-one-dimensional-arrays">One-dimensional arrays</a></li>
+<li class="level-3"><a href="#doc-3-two-dimensional-arrays">Two-dimensional arrays</a></li>
+<li class="level-3"><a href="#doc-3-three-dimensional-arrays">Three-dimensional arrays</a></li>
+<li class="level-3"><a href="#doc-3-indexing-using-integer-arrays">Indexing using integer arrays</a></li>
+<li class="level-3"><a href="#doc-3-conditional-selection">Conditional selection</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Basic array operations</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-arithmetic-operations">Arithmetic operations</a></li>
+<li class="level-3"><a href="#doc-4-matrix-multiplication">Matrix multiplication</a></li>
+<li class="level-3"><a href="#doc-4-comparison-and-logical-operations">Comparison and logical operations</a></li>
+<li class="level-3"><a href="#doc-4-broadcasting">Broadcasting</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Basic methods and functions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-numerical-functions">Numerical functions</a></li>
+<li class="level-3"><a href="#doc-5-statistics-and-aggregation">Statistics and aggregation</a></li>
+<li class="level-3"><a href="#doc-5-aggregation-along-an-axis">Aggregation along an axis</a></li>
+<li class="level-3"><a href="#doc-5-sorting-and-unique-values">Sorting and unique values</a></li>
+<li class="level-3"><a href="#doc-5-boolean-aggregations">Boolean aggregations</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-6">Random numbers</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-6-uniform-floating-point-values">Uniform floating-point values</a></li>
+<li class="level-3"><a href="#doc-6-random-integers">Random integers</a></li>
+<li class="level-3"><a href="#doc-6-uniform-distribution-over-a-specified-interval">Uniform distribution over a specified interval</a></li>
+<li class="level-3"><a href="#doc-6-normal-distribution">Normal distribution</a></li>
+<li class="level-3"><a href="#doc-6-random-selection-and-rearrangement">Random selection and rearrangement</a></li>
+<li class="level-3"><a href="#doc-6-reproducibility">Reproducibility</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-7">Changing array shape and structure</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-7-reshaping-and-transposing">Reshaping and transposing</a></li>
+<li class="level-3"><a href="#doc-7-joining-arrays-and-adding-rows-or-columns">Joining arrays and adding rows or columns</a></li>
+<li class="level-3"><a href="#doc-7-splitting-arrays">Splitting arrays</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-8">Copies and views</a>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-9">Masks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-9-boolean-masks-and-conditional-modification">Boolean masks and conditional modification</a></li>
+<li class="level-3"><a href="#doc-9-missing-values">Missing values</a></li>
+<li class="level-3"><a href="#doc-9-masked-arrays">Masked arrays</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>NumPy</h1>
+        <section id="doc-1">
+<h2 id="doc-1-numpy">NumPy</h2>
+<p><a href="https://numpy.org/doc/stable/">NumPy documentation</a> | <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">User guide</a></p>
+<ul>
+<li>Python library for numerical computing,</li>
+<li>main data structure: multidimensional array (<code>ndarray</code>),</li>
+<li>applications: numerical calculations, statistics, array manipulation.</li>
+</ul>
+<p>Compared with Python lists, NumPy arrays are particularly useful for:</p>
+<ul>
+<li>storing large collections of numerical data in a compact form,</li>
+<li>performing operations on entire arrays without explicit Python loops,</li>
+<li>working with vectors, matrices, images and other multidimensional data.</li>
+</ul>
+<p>NumPy is not part of the Python standard library. Install it in the active Python environment if necessary:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy
+</code></pre>
+<p>Import NumPy using the conventional alias <code>np</code>. Run this import before executing the examples.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</code></pre>
+<p>Examples use the Python REPL or IPython:</p>
+<ul>
+<li>a bare expression (e.g. <code>ar1</code> or <code>ar1 + ar2</code>) displays its value automatically,</li>
+<li>NumPy's interactive representation includes <code>array(...)</code> for arrays and may include the scalar type,</li>
+<li><code>print()</code> displays values without the array representation and is useful for labeled results,</li>
+<li>in a Python script, use <code>print(expression)</code> to display a value explicitly,</li>
+<li>run successive code blocks within an example in order,</li>
+<li>outputs were obtained with NumPy 2.3.5; default integer types and scalar representations may differ in other environments.</li>
+</ul>
+<hr />
+</section>
+<section id="doc-2">
+<h2 id="doc-2-numpy-arrays">NumPy arrays</h2>
+<ul>
+<li>collection: yes,</li>
+<li>ordered: yes,</li>
+<li>mutable: yes,</li>
+<li>iterable: yes for arrays with at least one dimension; no for a 0D array,</li>
+<li>hashable: no,</li>
+<li>1D array: sequence-like, indexed using one integer index,</li>
+<li>multidimensional array: indexed using one index per dimension,</li>
+<li>mapping: no,</li>
+<li>data type (<code>dtype</code>): one common type for all elements,</li>
+<li>size: normally fixed; changing the number of elements generally creates a new array.</li>
+</ul>
+<h3 id="doc-2-creating-arrays-from-python-lists">Creating arrays from Python lists</h3>
+<p>Dimension (axis) — one independent index position in an array. A 1D array uses one index; a 2D array uses two indices.</p>
+<p><code>np.array()</code> — create an array from a scalar, a sequence or nested sequences.</p>
+<p>A one-dimensional array (vector):</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3, 4])
+</code></pre>
+<pre><code class="language-python"><span class="nb">type</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;class &#x27;numpy.ndarray&#x27;&gt;
+</code></pre>
+<p>A two-dimensional array (rows and columns):</p>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<p>A three-dimensional array (two layers, two rows and three columns):</p>
+<pre><code class="language-python"><span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                 <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span>
+                <span class="p">[[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+                 <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]]])</span>
+<span class="n">ar3</span>
+</code></pre>
+<pre><code class="language-text">array([[[ 1,  2,  3],
+        [ 4,  5,  6]],
+
+       [[ 7,  8,  9],
+        [10, 11, 12]]])
+</code></pre>
+<h3 id="doc-2-axes-and-dimensions">Axes and dimensions</h3>
+<p>An axis is one dimension of an array. Its number identifies the position of that dimension in <code>shape</code>.</p>
+<ul>
+<li>axes are numbered from <code>0</code>,</li>
+<li><code>ndim</code> — number of axes,</li>
+<li><code>shape</code> — lengths of the axes in their order,</li>
+<li>an axis number is not an element index: <code>axis=0</code> identifies the first dimension, while index <code>0</code> identifies its first position,</li>
+<li>negative axis numbers count from the end (<code>-1</code> is the last axis).</li>
+</ul>
+<p>One-dimensional array — shape <code>(4,)</code>:</p>
+<pre><code class="language-text">[10 20 30 40]
+  0  1  2  3   indices along axis 0
+</code></pre>
+<p>Two-dimensional array — shape <code>(2, 3)</code>:</p>
+<ul>
+<li>axis 0 — rows (length 2),</li>
+<li>axis 1 — columns (length 3).</li>
+</ul>
+<pre><code class="language-text">                 axis 1 (columns)
+                  0   1   2
+axis 0 (rows)  0 [1   2   3]
+               1 [4   5   6]
+</code></pre>
+<p>Three-dimensional array — shape <code>(2, 2, 3)</code>:</p>
+<ul>
+<li>axis 0 — layers (length 2),</li>
+<li>axis 1 — rows (length 2),</li>
+<li>axis 2 — columns (length 3).</li>
+</ul>
+<pre><code class="language-text">layer 0             layer 1
+[[1  2  3]          [[ 7  8  9]
+ [4  5  6]]          [10 11 12]]
+</code></pre>
+<ul>
+<li>meaning of an axis depends on the data organization (e.g. bands, time, rows, columns),</li>
+<li>a 0D array has no axes and has shape <code>()</code>.</li>
+</ul>
+<h3 id="doc-2-array-attributes">Array attributes</h3>
+<ul>
+<li><code>ndim</code> — number of dimensions (axes),</li>
+<li><code>shape</code> — tuple containing the length of each axis,</li>
+<li><code>size</code> — total number of elements,</li>
+<li><code>dtype</code> — data type of the elements,</li>
+<li><code>itemsize</code> — number of bytes per element,</li>
+<li><code>nbytes</code> — total number of bytes occupied by the array elements.</li>
+</ul>
+<p>Use <code>dtype=np.int64</code> to create arrays with 64-bit integer elements, so each element occupies 8 bytes.</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span>
+                <span class="p">[[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ar</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar2</span><span class="p">,</span> <span class="n">ar3</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ar</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ndim: </span><span class="si">{</span><span class="n">ar</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">, shape: </span><span class="si">{</span><span class="n">ar</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"size: </span><span class="si">{</span><span class="n">ar</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">, dtype: </span><span class="si">{</span><span class="n">ar</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bytes per element in ar2: </span><span class="si">{</span><span class="n">ar2</span><span class="o">.</span><span class="n">itemsize</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total bytes in ar2: </span><span class="si">{</span><span class="n">ar2</span><span class="o">.</span><span class="n">nbytes</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[1 2 3 4]
+ndim: 1, shape: (4,), size: 4, dtype: int64
+[[1 2 3]
+ [4 5 6]]
+ndim: 2, shape: (2, 3), size: 6, dtype: int64
+[[[ 1  2  3]
+  [ 4  5  6]]
+
+ [[ 7  8  9]
+  [10 11 12]]]
+ndim: 3, shape: (2, 2, 3), size: 12, dtype: int64
+Bytes per element in ar2: 8
+Total bytes in ar2: 48
+</code></pre>
+<h3 id="doc-2-creating-arrays-using-numpy-functions">Creating arrays using NumPy functions</h3>
+<ul>
+<li><code>np.arange(start, stop, step)</code> — values separated by a given step; <code>stop</code> is excluded; default <code>start=0</code>, <code>step=1</code>,</li>
+<li><code>np.linspace(start, stop, num)</code> — a specified number of evenly spaced values; both endpoints are included by default.</li>
+</ul>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([0, 1, 2, 3, 4])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([2, 4, 6, 8])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+</code></pre>
+<ul>
+<li>
+<p><code>linspace()</code> — preferable when the number of values is known,</p>
+</li>
+<li>
+<p>floating-point steps in <code>arange()</code> — may produce unexpected endpoints due to rounding.</p>
+</li>
+<li>
+<p><code>np.zeros(shape)</code> — array filled with zeros,</p>
+</li>
+<li>
+<p><code>np.ones(shape)</code> — array filled with ones,</p>
+</li>
+<li>
+<p><code>np.full(shape, fill_value)</code> — array filled with a specified value.</p>
+</li>
+</ul>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[0, 0, 0],
+       [0, 0, 0]])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 1, 1],
+       [1, 1, 1]])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">9</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[9, 9, 9],
+       [9, 9, 9]])
+</code></pre>
+<h3 id="doc-2-data-types">Data types</h3>
+<p>Common data types:</p>
+<ul>
+<li><code>int32</code>, <code>int64</code> — signed integers (32 and 64 bits),</li>
+<li><code>uint8</code> — unsigned 8-bit integers (0–255),</li>
+<li><code>float32</code>, <code>float64</code> — floating-point numbers (32 and 64 bits),</li>
+<li><code>bool</code> — Boolean values (<code>True</code>, <code>False</code>).</li>
+</ul>
+<p>Type selection:</p>
+<ul>
+<li>without <code>dtype</code> — NumPy infers a common type from the input values,</li>
+<li>with <code>dtype</code> — the type is specified explicitly,</li>
+<li>mixed integer and floating-point values — usually a floating-point array.</li>
+</ul>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[1, 2.5, 3]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Inferred dtype: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">, array: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Specified dtype: </span><span class="si">{</span><span class="n">ar2</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">, array: </span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Inferred dtype: float64, array: [1.  2.5 3. ]
+Specified dtype: float32, array: [1.  2.5 3. ]
+</code></pre>
+<ul>
+<li><code>astype(dtype)</code> — convert to another data type,</li>
+<li>float-to-integer conversion — truncate towards zero, not round.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([ 1.8, -2.7,  3.2])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([ 1, -2,  3], dtype=int32)
+</code></pre>
+<hr />
+</section>
+<section id="doc-3">
+<h2 id="doc-3-indexing-and-slicing">Indexing and slicing</h2>
+<ul>
+<li>indexing starts at <code>0</code>,</li>
+<li>negative indices count from the end of the selected axis (<code>-1</code> is the last element).</li>
+</ul>
+<p>Slice syntax: <code>start:stop:step</code></p>
+<ul>
+<li>
+<p><code>start</code> — first selected index,</p>
+</li>
+<li>
+<p><code>stop</code> — excluded end index,</p>
+</li>
+<li>
+<p><code>step</code> — interval between selected indices (default <code>1</code>),</p>
+</li>
+<li>
+<p>omitted <code>start</code> or <code>stop</code> — use the corresponding boundary for the step direction,</p>
+</li>
+<li>
+<p><code>:</code> — select all elements along an axis,</p>
+</li>
+<li>
+<p><code>[::-1]</code> — reverse the order.</p>
+</li>
+<li>
+<p>multidimensional indexing — separate indices or slices for individual axes with commas.</p>
+</li>
+</ul>
+<h3 id="doc-3-one-dimensional-arrays">One-dimensional arrays</h3>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50, 60])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">np.int64(10)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">np.int64(60)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([20, 30, 40])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[::</span><span class="mi">2</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([10, 30, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([60, 50, 40, 30, 20, 10])
+</code></pre>
+<h3 id="doc-3-two-dimensional-arrays">Two-dimensional arrays</h3>
+<p>Use <code>ar2[row, column]</code>.</p>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+                <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span>
+                <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[ 1,  2,  3,  4],
+       [ 5,  6,  7,  8],
+       [ 9, 10, 11, 12]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">np.int64(7)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+</code></pre>
+<pre><code class="language-text">array([5, 6, 7, 8])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([ 3,  7, 11])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([[2, 3],
+       [6, 7]])
+</code></pre>
+<ul>
+<li>integer index — removes the corresponding axis,</li>
+<li>slice — preserves the axis.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Integer indexing: </span><span class="si">{</span><span class="n">ar2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, shape: </span><span class="si">{</span><span class="n">ar2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Slicing: </span><span class="si">{</span><span class="n">ar2</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">, shape: </span><span class="si">{</span><span class="n">ar2</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Integer indexing: [1 2 3], shape: (3,)
+Slicing: [[1 2 3]], shape: (1, 3)
+</code></pre>
+<h3 id="doc-3-three-dimensional-arrays">Three-dimensional arrays</h3>
+<p>For an array representing layers of data, use <code>ar3[layer, row, column]</code>.</p>
+<pre><code class="language-python"><span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                 <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span>
+                <span class="p">[[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+                 <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]]])</span>
+<span class="n">ar3</span>
+</code></pre>
+<pre><code class="language-text">array([[[ 1,  2,  3],
+        [ 4,  5,  6]],
+
+       [[ 7,  8,  9],
+        [10, 11, 12]]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">np.int64(9)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([ 4, 10])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span>
+</code></pre>
+<pre><code class="language-text">array([[[ 2,  3],
+        [ 5,  6]],
+
+       [[ 8,  9],
+        [11, 12]]])
+</code></pre>
+<h3 id="doc-3-indexing-using-integer-arrays">Indexing using integer arrays</h3>
+<ul>
+<li>select elements in the specified order using an array or list of integer indices,</li>
+<li>indices may be repeated.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">indices</span>
+</code></pre>
+<pre><code class="language-text">array([3, 0, 3])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="n">indices</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([40, 10, 40])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+</code></pre>
+<pre><code class="language-text">array([40, 10, 40])
+</code></pre>
+<h3 id="doc-3-conditional-selection">Conditional selection</h3>
+<ul>
+<li>comparison — creates a Boolean array,</li>
+<li>Boolean indexing — selects elements with mask value <code>True</code>.</li>
+</ul>
+<p>First create the Boolean index (<code>mask</code>):</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">mask</span> <span class="o">=</span> <span class="n">ar1</span> <span class="o">&gt;</span> <span class="mi">25</span>
+<span class="n">mask</span>
+</code></pre>
+<pre><code class="language-text">array([False, False,  True,  True,  True])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([30, 40, 50])
+</code></pre>
+<p>Alternatively, place the condition directly inside the square brackets:</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="n">ar1</span> <span class="o">&gt;</span> <span class="mi">25</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([30, 40, 50])
+</code></pre>
+<ul>
+<li>Boolean mask with the same shape as the array — selects matching elements into a 1D array,</li>
+<li><code>np.nonzero(mask)</code> — returns one array of indices per axis.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 6, 3],
+       [8, 2, 9]])
+</code></pre>
+<pre><code class="language-python"><span class="n">mask</span> <span class="o">=</span> <span class="n">ar2</span> <span class="o">&gt;</span> <span class="mi">5</span>
+<span class="n">mask</span>
+</code></pre>
+<pre><code class="language-text">array([[False,  True, False],
+       [ True, False,  True]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">array([6, 8, 9])
+</code></pre>
+<pre><code class="language-python"><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Row indices: </span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Column indices: </span><span class="si">{</span><span class="n">cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Row indices: [0 1 1]
+Column indices: [1 0 2]
+</code></pre>
+<hr />
+</section>
+<section id="doc-4">
+<h2 id="doc-4-basic-array-operations">Basic array operations</h2>
+<h3 id="doc-4-arithmetic-operations">Arithmetic operations</h3>
+<ul>
+<li>arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>) — element-wise operations on compatible arrays,</li>
+<li>vectorization — express operations on entire arrays instead of using explicit Python loops.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2: </span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1: [2 4 6]
+ar2: [1 2 3]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">+</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([3, 6, 9])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">-</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">*</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([ 2,  8, 18])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">/</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([2., 2., 2.])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">**</span> <span class="mi">2</span>
+</code></pre>
+<pre><code class="language-text">array([ 4, 16, 36])
+</code></pre>
+<ul>
+<li>scalar — a single numerical value,</li>
+<li>operation with a scalar — apply it to every element of the array.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([2, 4, 6])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">+</span> <span class="mi">10</span>
+</code></pre>
+<pre><code class="language-text">array([12, 14, 16])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">*</span> <span class="mf">0.5</span>
+</code></pre>
+<pre><code class="language-text">array([1., 2., 3.])
+</code></pre>
+<ul>
+<li>list multiplied by an integer — repeats elements,</li>
+<li>array multiplied by an integer — multiplies each element.</li>
+</ul>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[1, 2, 3]
+[1 2 3]
+</code></pre>
+<pre><code class="language-python"><span class="n">values</span> <span class="o">*</span> <span class="mi">2</span>
+</code></pre>
+<pre><code class="language-text">[1, 2, 3, 1, 2, 3]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">*</span> <span class="mi">2</span>
+</code></pre>
+<pre><code class="language-text">array([2, 4, 6])
+</code></pre>
+<h3 id="doc-4-matrix-multiplication">Matrix multiplication</h3>
+<ul>
+<li><code>*</code> — element-wise multiplication,</li>
+<li><code>@</code> — matrix multiplication,</li>
+<li>matrix multiplication of 2D arrays — the number of columns in the first array must equal the number of rows in the second.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1:
+[[1 2]
+ [3 4]]
+ar2:
+[[2 0]
+ [1 2]]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">*</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[2, 0],
+       [3, 8]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">@</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[ 4,  4],
+       [10,  8]])
+</code></pre>
+<h3 id="doc-4-comparison-and-logical-operations">Comparison and logical operations</h3>
+<p>Comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) return Boolean arrays.</p>
+<ul>
+<li><code>&amp;</code> — element-wise AND,</li>
+<li><code>|</code> — element-wise OR,</li>
+<li><code>~</code> — element-wise NOT,</li>
+<li>enclose individual comparisons in parentheses,</li>
+<li>Python's <code>and</code>, <code>or</code>, <code>not</code> — not element-wise array operators.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3, 4, 5])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">&gt;=</span> <span class="mi">3</span>
+</code></pre>
+<pre><code class="language-text">array([False, False,  True,  True,  True])
+</code></pre>
+<pre><code class="language-python"><span class="p">(</span><span class="n">ar1</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ar1</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([False,  True,  True,  True, False])
+</code></pre>
+<pre><code class="language-python"><span class="p">(</span><span class="n">ar1</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">ar1</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([ True, False, False, False,  True])
+</code></pre>
+<pre><code class="language-python"><span class="o">~</span><span class="p">(</span><span class="n">ar1</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([ True,  True, False,  True,  True])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[(</span><span class="n">ar1</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ar1</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">)]</span>
+</code></pre>
+<pre><code class="language-text">array([2, 3, 4])
+</code></pre>
+<h3 id="doc-4-broadcasting">Broadcasting</h3>
+<p>Broadcasting — element-wise operations on arrays with different but compatible shapes.</p>
+<p>Compatibility rules:</p>
+<ul>
+<li>compare axis lengths from the last axis towards the first,</li>
+<li>lengths must be equal, or one must be <code>1</code>,</li>
+<li>missing leading axes are treated as axes of length <code>1</code>,</li>
+<li>incompatible shapes cause an error.</li>
+</ul>
+<p>Add a different value to each column of a two-dimensional array:</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1, shape </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2, shape </span><span class="si">{</span><span class="n">ar2</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1, shape (2, 3):
+[[1 2 3]
+ [4 5 6]]
+ar2, shape (3,):
+[10 20 30]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">+</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[11, 22, 33],
+       [14, 25, 36]])
+</code></pre>
+<p>Add a different value to each row using a column-shaped array:</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">10</span><span class="p">],</span> <span class="p">[</span><span class="mi">20</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1, shape </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2, shape </span><span class="si">{</span><span class="n">ar2</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1, shape (2, 3):
+[[1 2 3]
+ [4 5 6]]
+ar2, shape (2, 1):
+[[10]
+ [20]]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">+</span> <span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[11, 12, 13],
+       [24, 25, 26]])
+</code></pre>
+<hr />
+</section>
+<section id="doc-5">
+<h2 id="doc-5-basic-methods-and-functions">Basic methods and functions</h2>
+<h3 id="doc-5-numerical-functions">Numerical functions</h3>
+<ul>
+<li><code>np.abs()</code> — absolute values,</li>
+<li><code>np.sqrt()</code> — square roots,</li>
+<li><code>np.exp()</code> — exponential function,</li>
+<li><code>np.log()</code> — natural logarithm,</li>
+<li><code>np.round()</code> — round to a specified number of decimal places.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([-4, -2,  0,  2,  4])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([4, 2, 0, 2, 4])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ar1</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">array([2.        , 1.41421356, 0.        , 1.41421356, 2.        ])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ar1</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([2.  , 1.41, 0.  , 1.41, 2.  ])
+</code></pre>
+<h3 id="doc-5-statistics-and-aggregation">Statistics and aggregation</h3>
+<p>Common aggregation methods:</p>
+<ul>
+<li>
+<p><code>min()</code>, <code>max()</code> — minimum and maximum,</p>
+</li>
+<li>
+<p><code>sum()</code> — sum,</p>
+</li>
+<li>
+<p><code>mean()</code> — arithmetic mean,</p>
+</li>
+<li>
+<p><code>std()</code>, <code>var()</code> — standard deviation and variance,</p>
+</li>
+<li>
+<p><code>argmin()</code>, <code>argmax()</code> — index of the minimum or maximum (first occurrence if tied).</p>
+</li>
+<li>
+<p><code>np.median()</code> — median,</p>
+</li>
+<li>
+<p><code>np.percentile()</code> — values at specified percentiles.</p>
+</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">, maximum: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sum: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">, mean: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Median: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Standard deviation: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ar1</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Variance: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">var</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum index: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span><span class="si">}</span><span class="s2">, maximum index: </span><span class="si">{</span><span class="n">ar1</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"25th and 75th percentiles: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[ 2  4  6  8 10]
+Minimum: 2, maximum: 10
+Sum: 30, mean: 6.0
+Median: 6.0
+Standard deviation: 2.83
+Variance: 8.0
+Minimum index: 0, maximum index: 4
+25th and 75th percentiles: [4. 8.]
+</code></pre>
+<p>For variance and standard deviation (<code>N</code> — number of values):</p>
+<ul>
+<li><code>ddof=0</code> (default) — divide the sum of squared deviations by <code>N</code>,</li>
+<li><code>ddof=1</code> — divide by <code>N - 1</code> for the usual sample variance and corresponding standard deviation.</li>
+</ul>
+<h3 id="doc-5-aggregation-along-an-axis">Aggregation along an axis</h3>
+<ul>
+<li>no <code>axis</code> argument — aggregate all elements,</li>
+<li><code>axis</code> — reduce the specified axis; other axes remain in the result.</li>
+</ul>
+<p>For a two-dimensional array:</p>
+<ul>
+<li><code>axis=0</code> — vary the row index, reduce the row axis; one result per column,</li>
+<li><code>axis=1</code> — vary the column index, reduce the column axis; one result per row.</li>
+</ul>
+<pre><code class="language-text">Input:          sum(axis=0):   sum(axis=1):
+[[1 2 3]        [5 7 9]        [6 15]
+ [4 5 6]]
+shape (2, 3)    shape (3,)     shape (2,)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</code></pre>
+<pre><code class="language-text">np.int64(21)
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([5, 7, 9])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([ 6, 15])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([2.5, 3.5, 4.5])
+</code></pre>
+<p>For a three-dimensional array with shape <code>(layers, rows, columns)</code>:</p>
+<ul>
+<li><code>axis=0</code> — reduce layers; result shape <code>(rows, columns)</code>,</li>
+<li><code>axis=1</code> — reduce rows; result shape <code>(layers, columns)</code>,</li>
+<li><code>axis=2</code> — reduce columns; result shape <code>(layers, rows)</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]],</span>
+                <span class="p">[[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]]])</span>
+<span class="n">ar3</span>
+</code></pre>
+<pre><code class="language-text">array([[[ 1,  2,  3],
+        [ 4,  5,  6]],
+
+       [[ 7,  8,  9],
+        [10, 11, 12]]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[ 8, 10, 12],
+       [14, 16, 18]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[ 5,  7,  9],
+       [17, 19, 21]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[ 6, 15],
+       [24, 33]])
+</code></pre>
+<h3 id="doc-5-sorting-and-unique-values">Sorting and unique values</h3>
+<ul>
+<li><code>np.sort()</code> — return a sorted array,</li>
+<li><code>sort()</code> — sort the array in place,</li>
+<li><code>np.unique()</code> — return sorted distinct values,</li>
+<li><code>return_counts=True</code> — additionally return the frequency of each distinct value.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([3, 1, 2, 3, 1, 3])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([1, 1, 2, 3, 3, 3])
+</code></pre>
+<pre><code class="language-python"><span class="n">values</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unique values: </span><span class="si">{</span><span class="n">values</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Frequencies: </span><span class="si">{</span><span class="n">counts</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Unique values: [1 2 3]
+Frequencies: [2 1 3]
+</code></pre>
+<h3 id="doc-5-boolean-aggregations">Boolean aggregations</h3>
+<ul>
+<li><code>any()</code> — at least one element is true,</li>
+<li><code>all()</code> — all elements are true,</li>
+<li><code>np.count_nonzero()</code> — count nonzero elements (including <code>True</code>).</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([2, 4, 6, 8])
+</code></pre>
+<pre><code class="language-python"><span class="n">mask</span> <span class="o">=</span> <span class="n">ar1</span> <span class="o">&gt;</span> <span class="mi">5</span>
+<span class="n">mask</span>
+</code></pre>
+<pre><code class="language-text">array([False, False,  True,  True])
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"At least one True: </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"All True: </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of True elements: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">At least one True: True
+All True: False
+Number of True elements: 2
+</code></pre>
+<hr />
+</section>
+<section id="doc-6">
+<h2 id="doc-6-random-numbers">Random numbers</h2>
+<p><a href="https://numpy.org/doc/stable/reference/random/index.html">Random sampling documentation</a></p>
+<ul>
+<li>pseudorandom numbers — generated by an algorithm,</li>
+<li>seed — initializes the generator; use the same seed and the same sequence of calls for reproducible examples,</li>
+<li>distribution — describes how values are generated (e.g. uniform or normal),</li>
+<li><code>size</code> — number of values or shape of the output array.</li>
+</ul>
+<p>Two interfaces:</p>
+<ul>
+<li>legacy: <code>np.random</code> functions, using a shared global random state,</li>
+<li>modern: <code>np.random.default_rng()</code> creates a <code>Generator</code> object with its own state; recommended for new code,</li>
+<li>same seed in the two interfaces does not generally produce identical values (different generators),</li>
+<li>examples below use the same parameters for both interfaces.</li>
+</ul>
+<h3 id="doc-6-uniform-floating-point-values">Uniform floating-point values</h3>
+<ul>
+<li>range: <code>[0, 1)</code> (0 included, 1 excluded),</li>
+<li>shape: <code>(2, 3)</code>.</li>
+</ul>
+<p>Legacy interface:</p>
+<ul>
+<li><code>np.random.seed(seed)</code> — initialize the global state,</li>
+<li><code>np.random.rand(d0, d1, ...)</code> — uniform values; shape specified as separate arguments,</li>
+<li><code>np.random.random(size)</code> — alternative with shape specified as a tuple.</li>
+</ul>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[0.375, 0.951, 0.732],
+       [0.599, 0.156, 0.156]])
+</code></pre>
+<p>Modern interface:</p>
+<ul>
+<li><code>np.random.default_rng(seed)</code> — create a generator,</li>
+<li><code>rng.random(size)</code> — uniform values; shape specified as a tuple.</li>
+</ul>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[0.774, 0.439, 0.859],
+       [0.697, 0.094, 0.976]])
+</code></pre>
+<h3 id="doc-6-random-integers">Random integers</h3>
+<ul>
+<li><code>low</code> — inclusive lower bound,</li>
+<li><code>high</code> — exclusive upper bound,</li>
+<li><code>size</code> — output shape.</li>
+</ul>
+<p>Legacy: <code>np.random.randint(low, high, size)</code>.</p>
+<p>Modern: <code>rng.integers(low, high, size)</code>.</p>
+<p>Generate six integers from 1 to 6, arranged in two rows and three columns.</p>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">array([[4, 5, 3],
+       [5, 5, 2]])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 5, 4],
+       [3, 3, 6]])
+</code></pre>
+<h3 id="doc-6-uniform-distribution-over-a-specified-interval">Uniform distribution over a specified interval</h3>
+<ul>
+<li><code>uniform(low, high, size)</code> — floating-point values over the interval from <code>low</code> to <code>high</code> (normally upper bound excluded),</li>
+<li>legacy: <code>np.random.uniform()</code>; modern: <code>rng.uniform()</code>.</li>
+</ul>
+<p>Generate five values between 10 and 20.</p>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([13.75, 19.51, 17.32, 15.99, 11.56])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([17.74, 14.39, 18.59, 16.97, 10.94])
+</code></pre>
+<h3 id="doc-6-normal-distribution">Normal distribution</h3>
+<ul>
+<li><code>loc</code> — distribution mean,</li>
+<li><code>scale</code> — distribution standard deviation (non-negative),</li>
+<li><code>normal(loc, scale, size)</code> — samples from the specified normal distribution,</li>
+<li>legacy: <code>np.random.normal()</code>; modern: <code>rng.normal()</code>.</li>
+</ul>
+<p>Generate five values with mean parameter 100 and standard deviation parameter 5.</p>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([102.48,  99.31, 103.24, 107.62,  98.83])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([101.52,  94.8 , 103.75, 104.7 ,  90.24])
+</code></pre>
+<p>The parameters describe the distribution; the mean and standard deviation of a small sample usually differ from these values.</p>
+<ul>
+<li><code>np.random.randn(d0, d1, ...)</code> — legacy shorthand for standard normal values (mean 0, standard deviation 1),</li>
+<li><code>rng.standard_normal(size)</code> — modern equivalent.</li>
+</ul>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[ 0.497, -0.138,  0.648],
+       [ 1.523, -0.234, -0.234]])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[ 0.305, -1.04 ,  0.75 ],
+       [ 0.941, -1.951, -1.302]])
+</code></pre>
+<h3 id="doc-6-random-selection-and-rearrangement">Random selection and rearrangement</h3>
+<ul>
+<li><code>choice(a, size, replace)</code> — select values from a collection,</li>
+<li><code>replace=True</code> (default) — values may be selected more than once,</li>
+<li><code>replace=False</code> — select without replacement,</li>
+<li><code>permutation(a)</code> — return a shuffled copy,</li>
+<li><code>shuffle(a)</code> — shuffle in place.</li>
+</ul>
+<p>Select three values without replacement, using the same input array in both interfaces.</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([20, 50, 30])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([50, 10, 40])
+</code></pre>
+<p>Compare permutation and in-place shuffling using the same initial array and a fresh generator with the same seed.</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40, 50])
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Original: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Permutation: </span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Original: [10 20 30 40 50]
+Permutation: [50 30 40 20 10]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([50, 30, 40, 20, 10])
+</code></pre>
+<h3 id="doc-6-reproducibility">Reproducibility</h3>
+<ul>
+<li>initialize a generator once, then reuse it for successive calls,</li>
+<li>the generator state advances after each call,</li>
+<li>creating a new generator with the same seed restarts its sequence,</li>
+<li>without a seed, results normally differ between runs,</li>
+<li>exact random streams are not guaranteed across all NumPy versions or generator implementations.</li>
+</ul>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"First draw: </span><span class="si">{</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Second draw: </span><span class="si">{</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">First draw: [0 7 6 4]
+Second draw: [4 8 0 6]
+</code></pre>
+<pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([0, 7, 6, 4])
+</code></pre>
+<hr />
+</section>
+<section id="doc-7">
+<h2 id="doc-7-changing-array-shape-and-structure">Changing array shape and structure</h2>
+<h3 id="doc-7-reshaping-and-transposing">Reshaping and transposing</h3>
+<ul>
+<li><code>reshape()</code> — change the shape without changing the number or order of elements (in default C order),</li>
+<li><code>ravel()</code> — return a one-dimensional array, using a view when possible,</li>
+<li><code>T</code> — transpose a two-dimensional array, swapping rows and columns.</li>
+</ul>
+<p>Use <code>-1</code> for one dimension of <code>reshape()</code> to let NumPy calculate its length.</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3, 4, 5, 6])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">ar1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">T</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 4],
+       [2, 5],
+       [3, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3, 4, 5, 6])
+</code></pre>
+<h3 id="doc-7-joining-arrays-and-adding-rows-or-columns">Joining arrays and adding rows or columns</h3>
+<ul>
+<li><code>np.concatenate()</code> — join arrays along an existing axis,</li>
+<li>lengths along the other axes must match.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar3:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar3</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1:
+[[1 2]
+ [3 4]]
+ar2:
+[[5 6]]
+ar3:
+[[7]
+ [8]]
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2],
+       [3, 4],
+       [5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar3</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 7],
+       [3, 4, 8]])
+</code></pre>
+<p>For 2D arrays:</p>
+<ul>
+<li><code>np.vstack()</code> — join along axis 0 (add rows),</li>
+<li><code>np.hstack()</code> — join along axis 1 (add columns).</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar3:</span><span class="se">\n</span><span class="si">{</span><span class="n">ar3</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1:
+[[1 2]
+ [3 4]]
+ar2:
+[[5 6]]
+ar3:
+[[7]
+ [8]]
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar2</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2],
+       [3, 4],
+       [5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar3</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 7],
+       [3, 4, 8]])
+</code></pre>
+<ul>
+<li><code>np.stack()</code> — join arrays of the same shape along a new axis,</li>
+<li><code>axis=0</code> — new first axis,</li>
+<li><code>axis=1</code> — new second axis.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar1: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ar2: </span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">ar1: [1 2 3]
+ar2: [4 5 6]
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">ar1</span><span class="p">,</span> <span class="n">ar2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 4],
+       [2, 5],
+       [3, 6]])
+</code></pre>
+<h3 id="doc-7-splitting-arrays">Splitting arrays</h3>
+<ul>
+<li><code>np.split()</code> — split into equal parts when given the number of sections,</li>
+<li><code>np.array_split()</code> — also supports unequal parts,</li>
+<li><code>axis</code> — axis along which to split,</li>
+<li><code>enumerate(..., start=1)</code> — number the parts from 1.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([1, 2, 3, 4, 5, 6])
+</code></pre>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Part </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Part 1: [1 2]
+Part 2: [3 4]
+Part 3: [5 6]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 2, 3],
+       [4, 5, 6]])
+</code></pre>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">ar2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Column block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Column block 1:
+[[1 2]
+ [4 5]]
+Column block 2:
+[[3]
+ [6]]
+</code></pre>
+<hr />
+</section>
+<section id="doc-8">
+<h2 id="doc-8-copies-and-views">Copies and views</h2>
+<ul>
+<li>
+<p>view — shares data with the original array,</p>
+</li>
+<li>
+<p>copy — stores independent data.</p>
+</li>
+<li>
+<p>assignment (<code>ar2 = ar1</code>) creates another reference to the same array,</p>
+</li>
+<li>
+<p>basic slicing normally creates a view,</p>
+</li>
+<li>
+<p>indexing with integer arrays or Boolean arrays creates a copy,</p>
+</li>
+<li>
+<p><code>copy()</code> explicitly creates an independent copy of a numerical array.</p>
+</li>
+</ul>
+<p>Compare a view and a copy using the same initial array, slice and replacement value.</p>
+<p>View:</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">ar1</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">ar2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Original: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"View: </span><span class="si">{</span><span class="n">ar2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Original: [10 99 30 40]
+View: [99 30]
+</code></pre>
+<p>Copy:</p>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([10, 20, 30, 40])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar3</span> <span class="o">=</span> <span class="n">ar1</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">ar3</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Original: </span><span class="si">{</span><span class="n">ar1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Copy: </span><span class="si">{</span><span class="n">ar3</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Original: [10 20 30 40]
+Copy: [99 30]
+</code></pre>
+<hr />
+</section>
+<section id="doc-9">
+<h2 id="doc-9-masks">Masks</h2>
+<h3 id="doc-9-boolean-masks-and-conditional-modification">Boolean masks and conditional modification</h3>
+<ul>
+<li>Boolean indexing — selects matching elements,</li>
+<li>indexed assignment — modifies matching elements and preserves the original array shape.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([-3,  2, -1,  5])
+</code></pre>
+<pre><code class="language-python"><span class="n">mask</span> <span class="o">=</span> <span class="n">ar1</span> <span class="o">&lt;</span> <span class="mi">0</span>
+<span class="n">mask</span>
+</code></pre>
+<pre><code class="language-text">array([ True, False,  True, False])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([0, 2, 0, 5])
+</code></pre>
+<ul>
+<li><code>np.where(condition, value_if_true, value_if_false)</code> — create a new array,</li>
+<li><code>condition</code> — Boolean array,</li>
+<li><code>value_if_true</code> — result where the condition is true,</li>
+<li><code>value_if_false</code> — result where the condition is false,</li>
+<li>result shape — common broadcasted shape of the arguments.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([[1, 5, 8],
+       [2, 9, 3]])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ar1</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">ar2</span>
+</code></pre>
+<pre><code class="language-text">array([[0, 1, 1],
+       [0, 1, 0]])
+</code></pre>
+<h3 id="doc-9-missing-values">Missing values</h3>
+<ul>
+<li>
+<p><code>np.nan</code> — undefined or missing floating-point value (not an ordinary number),</p>
+</li>
+<li>
+<p><code>np.isnan()</code> — detect NaN values,</p>
+</li>
+<li>
+<p><code>np.isfinite()</code> — detect values that are neither NaN nor infinite,</p>
+</li>
+<li>
+<p>integer arrays cannot store NaN.</p>
+</li>
+<li>
+<p>ordinary aggregations — may return NaN,</p>
+</li>
+<li>
+<p><code>np.nanmean()</code>, <code>np.nansum()</code> — ignore NaN values.</p>
+</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([ 2., nan,  6.])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([False,  True, False])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">array([ True, False,  True])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre>
+<pre><code class="language-text">np.float64(nan)
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">ar1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">np.float64(4.0)
+</code></pre>
+<h3 id="doc-9-masked-arrays">Masked arrays</h3>
+<ul>
+<li>masked array (<code>np.ma</code>) — stores data and a mask,</li>
+<li>masked array: <code>True</code> means excluded,</li>
+<li>Boolean selection mask: <code>True</code> means selected.</li>
+</ul>
+<pre><code class="language-python"><span class="n">ar1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">9999</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+<span class="n">ar1</span>
+</code></pre>
+<pre><code class="language-text">array([    2, -9999,     6,     8])
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_equal</span><span class="p">(</span><span class="n">ar1</span><span class="p">,</span> <span class="o">-</span><span class="mi">9999</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ar2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[2 -- 6 8]
+</code></pre>
+<pre><code class="language-python"><span class="n">ar2</span><span class="o">.</span><span class="n">mask</span>
+</code></pre>
+<pre><code class="language-text">array([False,  True, False, False])
+</code></pre>
+<pre><code class="language-python"><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ar2</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">np.float64(5.33)
+</code></pre>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

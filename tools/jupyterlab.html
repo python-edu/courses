@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JupyterLab</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">JupyterLab — installation and kernels</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-about">About</a></li>
+<li class="level-3"><a href="#doc-1-install-jupyter">Install Jupyter</a></li>
+<li class="level-3"><a href="#doc-1-course-workspace">Course workspace</a></li>
+<li class="level-3"><a href="#doc-1-activate-edc">Activate edc</a></li>
+<li class="level-3"><a href="#doc-1-install-and-register-the-kernel">Install and register the kernel</a></li>
+<li class="level-3"><a href="#doc-1-install-libraries-for-analysis">Install libraries for analysis</a></li>
+<li class="level-3"><a href="#doc-1-jupyter-and-the-working-environment">Jupyter and the working environment</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Starting JupyterLab and working with notebooks</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-start-and-stop-jupyterlab">Start and stop JupyterLab</a></li>
+<li class="level-3"><a href="#doc-2-interface">Interface</a></li>
+<li class="level-3"><a href="#doc-2-cell-types">Cell types</a></li>
+<li class="level-3"><a href="#doc-2-editing-modes-and-shortcuts">Editing modes and shortcuts</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Interactive analysis</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-kernel-state-and-execution-order">Kernel state and execution order</a></li>
+<li class="level-3"><a href="#doc-3-kernel-commands">Kernel commands</a></li>
+<li class="level-3"><a href="#doc-3-working-with-plots-and-images">Working with plots and images</a></li>
+<li class="level-3"><a href="#doc-3-useful-ipython-commands">Useful IPython commands</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">JupyterLab extensions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-built-in-features">Built-in features</a></li>
+<li class="level-3"><a href="#doc-4-extension-manager">Extension Manager</a></li>
+<li class="level-3"><a href="#doc-4-useful-optional-extensions">Useful optional extensions</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>JupyterLab</h1>
+        <section id="doc-1">
+<h2 id="doc-1-jupyterlab-installation-and-kernels">JupyterLab — installation and kernels</h2>
+<ul>
+<li><a href="https://jupyter.org/">Project Jupyter</a></li>
+<li><a href="https://jupyterlab.readthedocs.io/en/stable/">JupyterLab documentation</a></li>
+<li><a href="https://pipx.pypa.io/stable/reference/examples.html">pipx installation examples</a></li>
+<li><a href="https://ipython.readthedocs.io/en/stable/install/kernel_install.html">Installing IPython kernels</a></li>
+</ul>
+<h3 id="doc-1-about">About</h3>
+<ul>
+<li>JupyterLab: an open-source, browser-based environment for interactive computing.</li>
+<li>Notebook (<code>.ipynb</code>): a document containing code, formatted text and results (tables, plots and images).</li>
+<li>Kernel: a separate process that executes code and stores variables.</li>
+<li>With a local installation, Python runs on your computer, not in the browser.</li>
+</ul>
+<hr />
+<h3 id="doc-1-install-jupyter">Install Jupyter</h3>
+<p>Prerequisites: Python and <code>pipx</code> installed and available in the terminal.</p>
+<p>Install Jupyter once on your course account, outside the working virtual environment.</p>
+<pre><code class="language-text">pipx install --include-deps jupyter
+</code></pre>
+<ul>
+<li><code>jupyter</code> installs the standard set of Jupyter packages, including JupyterLab, Notebook, ipykernel and ipywidgets.</li>
+<li><code>pipx</code> installs the application in its own isolated environment.</li>
+<li><code>--include-deps</code> makes commands from the installed dependencies available in the terminal, including Jupyter commands. Use this option for the course installation.</li>
+<li>The application is available from different working directories and virtual environments of the current user. Do not use administrator rights or <code>sudo</code>.</li>
+</ul>
+<p>Check the installation:</p>
+<pre><code class="language-text">jupyter lab --version
+</code></pre>
+<hr />
+<h3 id="doc-1-course-workspace">Course workspace</h3>
+<p>Use the course account (for example, <code>rs_lab</code>). The following directories are inside its home directory:</p>
+<pre><code class="language-text">python-course/
+└── jupyter_work/
+    ├── envs/
+    │   └── edc/
+    └── notebooks/
+</code></pre>
+<ul>
+<li><code>envs/edc</code>: the working Python virtual environment (including its interpreter and libraries).</li>
+<li><code>notebooks</code>: the directory for notebooks and their working data.</li>
+<li>Jupyter itself is installed separately by <code>pipx</code>.</li>
+</ul>
+<p>Example absolute locations for the account <code>rs_lab</code>:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Jupyter workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>C:\Users\rs_lab\python-course\jupyter_work</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Users/rs_lab/python-course/jupyter_work</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>/home/rs_lab/python-course/jupyter_work</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use your actual course account. The commands below start from its home directory (<code>$HOME</code>). They assume that the course workspace and <code>edc</code> have already been created.</p>
+<hr />
+<h3 id="doc-1-activate-edc">Activate edc</h3>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell"><span class="nb">cd </span><span class="s2">"$HOME\python-course\jupyter_work"</span>
+<span class="p">.\</span><span class="n">envs</span><span class="p">\</span><span class="n">edc</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre>
+<p>Example terminal prompt after activation:</p>
+<pre><code class="language-text">(edc) PS C:\Users\rs_lab\python-course\jupyter_work&gt;
+</code></pre>
+<p><strong>macOS / Linux (Zsh or Bash)</strong></p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/python-course/jupyter_work"</span>
+<span class="nb">source</span><span class="w"> </span>envs/edc/bin/activate
+</code></pre>
+<p>Example terminal prompt on Linux:</p>
+<pre><code class="language-text">(edc) rs_lab@computer:~/python-course/jupyter_work$
+</code></pre>
+<ul>
+<li><code>(edc)</code> in the prompt normally indicates that the environment is active.</li>
+<li>To verify which Python is being used, run:</li>
+</ul>
+<pre><code class="language-text">python -c &quot;import sys; print(sys.executable)&quot;
+</code></pre>
+<p>Example output on Linux:</p>
+<pre><code class="language-text">/home/rs_lab/python-course/jupyter_work/envs/edc/bin/python
+</code></pre>
+<p>On Windows the interpreter is in <code>envs\edc\Scripts\python.exe</code>; on macOS and Linux it is in <code>envs/edc/bin/python</code>. Check that the displayed path points to your <code>edc</code> environment.</p>
+<hr />
+<h3 id="doc-1-install-and-register-the-kernel">Install and register the kernel</h3>
+<p>Keep <code>edc</code> active for the following commands. If it is already registered and works, skip this step.</p>
+<p>Install <code>ipykernel</code> in <code>edc</code>. This package allows Jupyter to execute code in this environment.</p>
+<pre><code class="language-text">pip install ipykernel
+</code></pre>
+<p>Register the active environment as a kernel:</p>
+<pre><code class="language-text">python -m ipykernel install --user --name edc --display-name edc
+</code></pre>
+<ul>
+<li><code>--user</code>: register the kernel for the current account.</li>
+<li><code>--name edc</code>: internal kernel identifier.</li>
+<li><code>--display-name edc</code>: name displayed in JupyterLab.</li>
+</ul>
+<p>Registration records the location of the Python interpreter in <code>edc</code>. It does not install another copy of JupyterLab or copy the environment.</p>
+<p>List the registered kernels:</p>
+<pre><code class="language-text">jupyter kernelspec list
+</code></pre>
+<p>Example of the entry on Linux:</p>
+<pre><code class="language-text">edc    /home/rs_lab/.local/share/jupyter/kernels/edc
+</code></pre>
+<p>The full list and paths depend on your installation.</p>
+<hr />
+<h3 id="doc-1-install-libraries-for-analysis">Install libraries for analysis</h3>
+<p>Install the libraries required for your work in the active <code>edc</code> environment, for example:</p>
+<pre><code class="language-text">pip install numpy matplotlib ipywidgets
+</code></pre>
+<ul>
+<li>NumPy and Matplotlib: numerical analysis and visualization.</li>
+<li>ipywidgets: interactive controls in notebooks.</li>
+<li>Do not install project libraries in the pipx environment of Jupyter.</li>
+</ul>
+<p><strong>Widget support in JupyterLab</strong></p>
+<p>The normal installation with <code>pipx install --include-deps jupyter</code> already includes ipywidgets and its JupyterLab frontend dependency, <code>jupyterlab_widgets</code>. No additional installation in the Jupyter environment is normally needed.</p>
+<p>If widgets do not display after selecting <code>edc</code> and restarting JupyterLab, check the packages in the Jupyter environment:</p>
+<pre><code class="language-text">pipx runpip jupyter show jupyterlab_widgets
+</code></pre>
+<p>Only if the package is missing, add it to the Jupyter environment:</p>
+<pre><code class="language-text">pipx inject jupyter jupyterlab_widgets
+</code></pre>
+<p>Restart JupyterLab afterwards. See <a href="https://ipywidgets.readthedocs.io/en/stable/user_install.html">ipywidgets installation</a>.</p>
+<hr />
+<h3 id="doc-1-jupyter-and-the-working-environment">Jupyter and the working environment</h3>
+<pre><code class="language-text">Jupyter (pipx environment)
+    JupyterLab, server, widget frontend
+                 |
+                 v
+edc (working environment / kernel)
+    ipykernel, numpy, matplotlib, ipywidgets, ...
+</code></pre>
+<ul>
+<li>Jupyter is installed once for the course account.</li>
+<li>The registered <code>edc</code> kernel runs the notebook code.</li>
+<li>Additional libraries for analysis are installed in <code>edc</code>.</li>
+<li>The registered kernel can be used without activating <code>edc</code> in the terminal that starts JupyterLab.</li>
+</ul>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-starting-jupyterlab-and-working-with-notebooks">Starting JupyterLab and working with notebooks</h2>
+<h3 id="doc-2-start-and-stop-jupyterlab">Start and stop JupyterLab</h3>
+<p>Open a terminal and change to the notebook directory on your course account.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell"><span class="nb">cd </span><span class="s2">"$HOME\python-course\jupyter_work\notebooks"</span>
+<span class="n">jupyter</span> <span class="n">lab</span>
+</code></pre>
+<p><strong>macOS / Linux</strong></p>
+<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/python-course/jupyter_work/notebooks"</span>
+jupyter<span class="w"> </span>lab
+</code></pre>
+<p>The <code>notebooks</code> directory becomes the starting directory in JupyterLab.</p>
+<ul>
+<li>The server starts and normally opens JupyterLab in the default browser.</li>
+<li>If the browser does not open, use the local URL displayed in the terminal.</li>
+<li>Keep the terminal running while you work. Do not share a URL containing an access token.</li>
+<li>JupyterLab can start without activating <code>edc</code> because the registered kernel points to its interpreter.</li>
+</ul>
+<p>To stop JupyterLab, save your work and press <code>Ctrl+C</code> in the terminal running the server; confirm shutdown if requested. Closing the browser alone does not stop the server or kernels.</p>
+<hr />
+<h3 id="doc-2-interface">Interface</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File Browser</td>
+<td>Open, create, rename and organize files</td>
+</tr>
+<tr>
+<td>Launcher</td>
+<td>Create notebooks, consoles and terminals</td>
+</tr>
+<tr>
+<td>Main work area</td>
+<td>Open notebooks, editors, plots and other documents</td>
+</tr>
+<tr>
+<td>Table of Contents</td>
+<td>Navigate notebook Markdown headings</td>
+</tr>
+<tr>
+<td>Running Terminals and Kernels</td>
+<td>Inspect and stop running sessions</td>
+</tr>
+<tr>
+<td>Command Palette</td>
+<td>Search for JupyterLab commands</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use the <code>+</code> button in the File Browser to open the Launcher.</li>
+<li>Select <strong>edc</strong> in the Notebook section to create a Python notebook.</li>
+<li>Rename the new notebook, for example to <code>measurements.ipynb</code>.</li>
+<li>The kernel name is displayed near the top of the notebook. Use the kernel selector or the Kernel menu to change it when necessary.</li>
+</ul>
+<p>Check the actual Python interpreter in a code cell:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
+</code></pre>
+<p>Example output on Linux for the course account <code>rs_lab</code>:</p>
+<pre><code class="language-text">/home/rs_lab/python-course/jupyter_work/envs/edc/bin/python
+</code></pre>
+<p>The displayed path should point to <code>edc</code>, not to the pipx environment of Jupyter.</p>
+<hr />
+<h3 id="doc-2-cell-types">Cell types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>Python code executed by the kernel</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>Headings, explanations, lists, equations and other formatted text</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td>Unprocessed text, mainly useful for document conversion</td>
+</tr>
+</tbody>
+</table>
+<p>Select a cell and use the cell-type menu in the notebook toolbar to change its type.</p>
+<p><strong>Markdown cell</strong></p>
+<p>Enter the following text in a Markdown cell:</p>
+<pre><code class="language-markdown"><span class="gh"># Measurement analysis</span>
+
+<span class="k">-</span><span class="w"> </span>Input: three measurements in meters.
+<span class="k">-</span><span class="w"> </span>Result: mean elevation.
+</code></pre>
+<p>Execute the cell to render it as formatted text.</p>
+<p><strong>Code cell</strong></p>
+<p>Enter and execute the following Python code in a code cell:</p>
+<pre><code class="language-python"><span class="n">measurements</span> <span class="o">=</span> <span class="p">[</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">16.5</span><span class="p">]</span>
+<span class="n">mean_elevation</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">measurements</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">measurements</span><span class="p">)</span>
+<span class="n">mean_elevation</span>
+</code></pre>
+<pre><code class="language-text">14.333333333333334
+</code></pre>
+<p>A notebook automatically displays the result of the last expression in a code cell. Use <code>print()</code> when displaying several results or when an explanation is useful.</p>
+<p>In the next code cell:</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum: </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">measurements</span><span class="p">)</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Maximum: </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">measurements</span><span class="p">)</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean: </span><span class="si">{</span><span class="n">mean_elevation</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Minimum: 12.5 m
+Maximum: 16.5 m
+Mean: 14.33 m
+</code></pre>
+<p>The second cell can use the variables defined by the first because the kernel retains them in memory.</p>
+<hr />
+<h3 id="doc-2-editing-modes-and-shortcuts">Editing modes and shortcuts</h3>
+<p>JupyterLab notebooks have two editing modes:</p>
+<ul>
+<li><strong>Edit mode</strong> — edit the contents of a cell; enter with <code>Enter</code> or click inside the cell.</li>
+<li><strong>Command mode</strong> — operate on entire cells; enter with <code>Esc</code>.</li>
+</ul>
+<p><strong>Execute cells (both modes)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+Enter</code></td>
+<td>Run the selected cell and stay there</td>
+</tr>
+<tr>
+<td><code>Shift+Enter</code></td>
+<td>Run the cell and select the next one (create it if needed)</td>
+</tr>
+<tr>
+<td><code>Alt+Enter</code></td>
+<td>Run the cell and insert a new cell below</td>
+</tr>
+<tr>
+<td><code>Ctrl+S</code> / <code>Cmd+S</code> on macOS</td>
+<td>Save the notebook</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command mode</strong></p>
+<p>Press <code>Esc</code> first. The following letters are commands, not text to type in a cell.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>Insert a cell above</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Insert a cell below</td>
+</tr>
+<tr>
+<td><code>D</code>, <code>D</code></td>
+<td>Delete the selected cell(s) (press twice)</td>
+</tr>
+<tr>
+<td><code>X</code> / <code>C</code> / <code>V</code></td>
+<td>Cut / copy / paste cells (paste below)</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>Undo a cell deletion</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td>Change the cell to Code</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Change the cell to Markdown</td>
+</tr>
+<tr>
+<td><code>Up</code> / <code>Down</code></td>
+<td>Select the previous / next cell</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edit mode</strong></p>
+<ul>
+<li><code>Tab</code> — request code completion where available or indent text.</li>
+<li><code>Shift+Tab</code> — request function signature or documentation where available (or unindent, depending on context).</li>
+</ul>
+<p>See <strong>Settings → Keyboard Shortcuts</strong> to inspect or customize bindings. Browser and system shortcuts may conflict with some key combinations; menu commands remain available.</p>
+<p><a href="https://jupyterlab.readthedocs.io/en/stable/user/notebook.html">Notebook documentation</a> | <a href="https://jupyterlab.readthedocs.io/en/stable/user/commands_list.html">Command reference</a></p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-interactive-analysis">Interactive analysis</h2>
+<h3 id="doc-3-kernel-state-and-execution-order">Kernel state and execution order</h3>
+<ul>
+<li>Cells may be executed in any order.</li>
+<li>The kernel stores the current values of variables, not necessarily the values suggested by the order of cells in the notebook.</li>
+<li>Editing a cell does not execute it or update the results of other cells automatically.</li>
+<li>An execution counter such as <code>[3]</code> identifies the order in which the kernel executed a code cell, not its position in the notebook.</li>
+<li><code>[*]</code> indicates a cell that is busy or waiting to finish execution.</li>
+</ul>
+<p>For example, execute these three cells in order.</p>
+<p>Cell 1:</p>
+<pre><code class="language-python"><span class="n">threshold</span> <span class="o">=</span> <span class="mi">50</span>
+</code></pre>
+<p>Cell 2:</p>
+<pre><code class="language-python"><span class="n">measurements</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+<span class="n">selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">measurements</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">]</span>
+<span class="n">selected</span>
+</code></pre>
+<pre><code class="language-text">[50, 70]
+</code></pre>
+<p>Cell 3:</p>
+<pre><code class="language-python"><span class="n">threshold</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="n">selected</span>
+</code></pre>
+<pre><code class="language-text">[50, 70]
+</code></pre>
+<p>Changing <code>threshold</code> does not recompute <code>selected</code>. Execute cell 2 again:</p>
+<pre><code class="language-python"><span class="n">selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">measurements</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">]</span>
+<span class="n">selected</span>
+</code></pre>
+<pre><code class="language-text">[70]
+</code></pre>
+<hr />
+<h3 id="doc-3-kernel-commands">Kernel commands</h3>
+<p>Use the Kernel menu:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interrupt Kernel</td>
+<td>Attempt to stop the current computation without clearing variables</td>
+</tr>
+<tr>
+<td>Restart Kernel</td>
+<td>Start with a fresh Python process; all variables are lost</td>
+</tr>
+<tr>
+<td>Restart Kernel and Run All Cells</td>
+<td>Recompute the notebook in document order</td>
+</tr>
+<tr>
+<td>Shut Down Kernel</td>
+<td>Stop the Python process and release its resources</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Restart and run all cells before considering an analysis complete. Check that results are reproducible without hidden state from previous executions.</li>
+<li>Save the notebook after checking the results.</li>
+<li>Saving a notebook stores its code, text and saved outputs, not the live Python variables in the kernel.</li>
+<li>Restarting a kernel does not automatically delete the previously displayed outputs. Use the notebook's clear-output command when you need to remove them.</li>
+</ul>
+<hr />
+<h3 id="doc-3-working-with-plots-and-images">Working with plots and images</h3>
+<p>Use the selected <code>edc</code> kernel with NumPy and Matplotlib installed.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">measurements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">16.5</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">])</span>
+<span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">measurements</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Distance [m]"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Elevation [m]"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+<p><img src="data:image/png;base64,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1FNPiY6OjqJCoRB9fHzEmTNnirm5udIGl8CECRNELy8v0cLCQmzYsKHYu3dvTfMjitIfU4IoimLNnGsiIiIiMg6cA0REREQmhw0QERERmRw2QERERGRy2AARERGRyWEDRERERCaHDRARERGZHDZAREREZHLYABEREZHJYQNERDVKEARERERIHUPvxo8fD0EQ9PL55s+frxlryZIleslHROWxASKix/bvv/zlcjlcXFzQt29f/PDDD1Cr1eX2TU9PR3BwsFbj1rZmKSgoSKfPV5kZM2YgPT39kXcZJ6LqYwNERHrx4C//lJQU7Nq1C7169cK0adPw3HPPoaysTLOfq6srFAqFhEkNR6FQ6OXz2djYwNXVFWZmZnpKRkT/xQaIiPTiwV/+jRo1QseOHfHee+9h+/bt2LVrF9asWaPZ799ndUpLSzF16lS4ubnB0tISXl5eWLhwIQCgSZMmAIChQ4dCEATN46SkJAwePBguLi6wsbFB586d8ffff5fL0qRJE3z88ceYMGECbG1t4enpidWrV5fb58aNGwgJCYGjoyOsra0REBCAkydPap7fvn07OnbsCEtLSzRt2hTh4eHlGjltpKSkQBAEbNq0CU8++STq1auHzp0748qVKzh9+jQCAgJgY2OD4OBg3Lp1S6exiejxsAEiIoN55pln4Ofnh61bt1b4/LJly7Bjxw5s2rQJ8fHx+PXXXzWNzunTpwEAP/74I9LT0zWPCwoKMGDAAOzduxdnz55FUFAQBg4ciNTU1HJjf/HFFwgICMDZs2fx+uuv47XXXkN8fLxmjKeffhppaWnYsWMHzp07h1mzZmku1x0+fBjjxo3DtGnTcPHiRXzzzTdYs2YNPvroo2rVYd68efjf//6HM2fOwNzcHKNHj8asWbOwdOlSHD58GImJiZg7d261xiai6jGXOgAR1W2+vr6IjY2t8LnU1FQ0b94cPXr0gCAI8PLy0jzXsGFDAICDgwNcXV012/38/ODn56d5/OGHH2Lbtm3YsWMHpk6dqtk+YMAAvP766wCAd955B19++SX279+Pli1bYt26dbh16xZOnz4NR0dHAICPj4/mteHh4Xj33XcRGhoKAGjatCk+/PBDzJo1C/PmzdO5BjNmzED//v0BANOmTUNISAj27t2L7t27AwAmTpxY7iwZERkeGyAiMihRFCEIQoXPjR8/Hn379kXLli0RFBSE5557Dv369atyvIKCAsyfPx9//PEH0tPTUVZWhnv37j10Bqh9+/aa/xcEAa6ursjKygIAxMTEwN/fX9P8/Ne5c+dw9OjRcmd8VCoViouLUVRUBCsrK60+e0VZXFxcAADt2rUrt+1BNiKqGWyAiMigLl26BG9v7wqf69ixI5KTk7Fr1y78/fffeOGFF9CnTx9s2bKl0vFmzJiByMhIfP755/Dx8UG9evUwfPhwlJaWlttPLpeXeywIguYSV7169arMXFBQgPDwcDz//PMPPWdpaVnlayvy7ywPmsH/bvvvajkiMiw2QERkMPv27cP58+cxffr0Svexs7PDyJEjMXLkSAwfPhxBQUHIycmBo6Mj5HI5VCpVuf2PHj2K8ePHY+jQoQDuNyspKSk65Wrfvj2+++47zfv8V8eOHREfH1/ushgR1S1sgIhIL0pKSpCRkQGVSoXMzEzs3r0bCxcuxHPPPYdx48ZV+JrFixfDzc0N/v7+kMlk2Lx5M1xdXeHg4ADg/mquB3NlFAoF6tevj+bNm2Pr1q0YOHAgBEHAnDlzdD57EhISgo8//hhDhgzBwoUL4ebmhrNnz8Ld3R2BgYGYO3cunnvuOXh6emL48OGQyWQ4d+4c4uLisGDBgsctFREZAa4CIyK92L17N9zc3NCkSRMEBQVh//79WLZsGbZv317p99nY2tpi0aJFCAgIQOfOnZGSkoI///wTMtn9P5q++OILREZGwsPDA/7+/gDuN03169dHt27dMHDgQPTv3x8dO3bUKauFhQX27NkDZ2dnDBgwAO3atcMnn3yiydm/f3/8/vvv2LNnDzp37ownnngCX375ZblJ2kRUuwmiKIpShyAiqu3Gjx+Pu3fv6vWbq5s0aYK33noLb731lt7GJKL7eAaIiEhPfv/9d9jY2OD3339/rHE+/vhj2NjYPLSyjYj0h2eAiIj0ICsrC3l5eQAANzc3WFtbV3usnJwc5OTkALj/fUj29vZ6yUhE/48NEBEREZkcXgIjIiIik8MGiIiIiEwOGyAiIiIyOWyAiIiIyOSwASIiIiKTwwaIiIiITA4bICIiIjI5bICIiIjI5PwfpS23iInpB/MAAAAASUVORK5CYII=" alt="Elevation profile displayed in a notebook output" /></p>
+<ul>
+<li>The default inline Matplotlib backend normally displays plots below code cells.</li>
+<li>Use Markdown cells to describe input data, methods and observations.</li>
+<li>Use separate code cells for loading data, processing it and visualizing the result.</li>
+<li>Keep related calculations together; use ordinary Python functions and modules for code you intend to reuse.</li>
+<li>The Table of Contents sidebar uses Markdown headings to navigate longer notebooks.</li>
+<li>Right-click an output and use <strong>Create New View for Cell Output</strong>, if available, to view it separately alongside your notebook.</li>
+</ul>
+<hr />
+<h3 id="doc-3-useful-ipython-commands">Useful IPython commands</h3>
+<p>A Python notebook using <code>ipykernel</code> also supports IPython magic commands. A line magic starts with <code>%</code>; it is not ordinary Python syntax and does not belong in a normal Python script.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%pwd</code></td>
+<td>Show the kernel's current working directory</td>
+</tr>
+<tr>
+<td><code>%whos</code></td>
+<td>List interactive variables with type and summary</td>
+</tr>
+<tr>
+<td><code>%matplotlib inline</code></td>
+<td>Display Matplotlib figures as inline outputs</td>
+</tr>
+</tbody>
+</table>
+<p>Install libraries in the active <code>edc</code> environment in a terminal. Restart the notebook kernel after updating a library that is already imported.</p>
+<p><a href="https://ipython.readthedocs.io/en/stable/interactive/magics.html">IPython magic commands</a></p>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-jupyterlab-extensions">JupyterLab extensions</h2>
+<p><a href="https://jupyterlab.readthedocs.io/en/stable/user/extensions.html">Official extension documentation</a></p>
+<h3 id="doc-4-built-in-features">Built-in features</h3>
+<p>No additional extensions are required for basic notebook work.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table of Contents</td>
+<td>Navigate Markdown sections</td>
+</tr>
+<tr>
+<td>Debugger</td>
+<td>Inspect variables and step through code with a compatible kernel</td>
+</tr>
+<tr>
+<td>File Browser</td>
+<td>Manage project files</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Run shell commands</td>
+</tr>
+<tr>
+<td>Code Console</td>
+<td>Interactive work with a kernel</td>
+</tr>
+<tr>
+<td>Themes and Settings</td>
+<td>Adjust appearance and keyboard shortcuts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="doc-4-extension-manager">Extension Manager</h3>
+<p>Open the puzzle-piece icon in the left sidebar of JupyterLab.</p>
+<ul>
+<li><strong>Installed</strong>: view installed extensions and their status.</li>
+<li><strong>Discover</strong>: find additional extensions.</li>
+<li><strong>Search</strong>: search for an extension by name.</li>
+<li><strong>Enable / Disable</strong>: control whether an installed extension is active, where permitted.</li>
+</ul>
+<p>In JupyterLab 4, the Extension Manager normally searches PyPI for available extensions.</p>
+<p><strong>Why are some controls unavailable?</strong></p>
+<ul>
+<li>By default, the manager requires acknowledgement of a security disclaimer before enabling installation controls.</li>
+<li>Read the disclaimer. Only acknowledge it if you intend to use trusted extensions.</li>
+<li>Extensions may also be restricted by a read-only manager or by an administrator. Do not bypass these restrictions on the course account.</li>
+<li>There is no need to change these settings for ordinary notebook work.</li>
+</ul>
+<hr />
+<h3 id="doc-4-useful-optional-extensions">Useful optional extensions</h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://jupytext.readthedocs.io/">Jupytext</a></td>
+<td>Pair notebooks with Python scripts or Markdown</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jupyterlab/jupyterlab-git">JupyterLab Git</a></td>
+<td>Git integration in JupyterLab</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jupyter-lsp/jupyterlab-lsp">JupyterLab LSP</a></td>
+<td>Additional code assistance with a language server</td>
+</tr>
+</tbody>
+</table>
+<p>These extensions are optional. Start with the built-in features; additional extensions can require further configuration and must be compatible with the installed version of JupyterLab.</p>
+<p>For interactive analysis, use the libraries installed in <code>edc</code>, such as NumPy, Matplotlib and ipywidgets. They are separate from extensions that change the JupyterLab interface.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filesystem paths (pathlib)</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Filesystem paths (pathlib)</a>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Paths and operating systems</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-path-terminology">Path terminology</a></li>
+<li class="level-3"><a href="#doc-2-path-objects">Path objects</a></li>
+<li class="level-3"><a href="#doc-2-constructing-paths">Constructing paths</a></li>
+<li class="level-3"><a href="#doc-2-working-and-home-directories">Working and home directories</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Path components</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-deriving-new-paths">Deriving new paths</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Working with the filesystem</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-creating-a-practice-directory">Creating a practice directory</a></li>
+<li class="level-3"><a href="#doc-4-checking-paths">Checking paths</a></li>
+<li class="level-3"><a href="#doc-4-listing-directory-contents">Listing directory contents</a></li>
+<li class="level-3"><a href="#doc-4-finding-files">Finding files</a></li>
+<li class="level-3"><a href="#doc-4-file-information">File information</a></li>
+<li class="level-3"><a href="#doc-4-copying-and-renaming-files">Copying and renaming files</a></li>
+<li class="level-3"><a href="#doc-4-removing-files-and-directories">Removing files and directories</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Cross-platform workflows</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-preparing-output-paths">Preparing output paths</a></li>
+<li class="level-3"><a href="#doc-5-working-with-paths-from-another-system">Working with paths from another system</a></li>
+<li class="level-3"><a href="#doc-5-portability-rules">Portability rules</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Filesystem paths (pathlib)</h1>
+        <section id="doc-1">
+<h2 id="doc-1-filesystem-paths-pathlib">Filesystem paths (<code>pathlib</code>)</h2>
+<p><a href="https://docs.python.org/3/library/pathlib.html">Python documentation</a> | <a href="https://peps.python.org/pep-0428/">PEP 428</a> | <a href="https://peps.python.org/pep-0519/">PEP 519</a></p>
+<ul>
+<li>module: <code>pathlib</code> (Python standard library),</li>
+<li>main class: <code>Path</code>,</li>
+<li>installation: not required,</li>
+<li>applications:
+<ul>
+<li>constructing paths independently of the operating system,</li>
+<li>inspecting file and directory names,</li>
+<li>creating and organizing directories,</li>
+<li>finding input files and preparing output paths.</li>
+</ul>
+</li>
+<li>supported systems: Windows, macOS and Linux.</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li>execute the code blocks in order in the same Python session,</li>
+<li>use a writable working directory,</li>
+<li>all filesystem changes are limited to a new practice directory,</li>
+<li>displayed paths use <code>/</code> for readability unless native separators are being demonstrated.</li>
+</ul>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</code></pre>
+<hr />
+</section>
+<section id="doc-2">
+<h2 id="doc-2-paths-and-operating-systems">Paths and operating systems</h2>
+<h3 id="doc-2-path-terminology">Path terminology</h3>
+<ul>
+<li>path: a description of a location in a filesystem,</li>
+<li>directory: a container for files and other directories,</li>
+<li>absolute path: a complete location, including the filesystem root (and drive where applicable),</li>
+<li>relative path: a location interpreted relative to a base directory, normally the current working directory,</li>
+<li>current working directory (CWD): the directory used to resolve relative paths during execution,</li>
+<li>home directory: the personal directory of the current user,</li>
+<li><code>.</code>: current directory,</li>
+<li><code>..</code>: parent directory.</li>
+</ul>
+<p>Examples of absolute paths (illustrative, not necessarily present on your system):</p>
+<table>
+<thead>
+<tr>
+<th>Windows</th>
+<th>macOS</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:\Users\student\data\image.tif</code></td>
+<td><code>/Users/student/data/image.tif</code></td>
+<td><code>/home/student/data/image.tif</code></td>
+</tr>
+</tbody>
+</table>
+<p>A relative path such as <code>data/image.tif</code> has no drive or root.</p>
+<h3 id="doc-2-path-objects">Path objects</h3>
+<ul>
+<li><code>Path(...)</code> constructs a path object; it does not create a file or directory,</li>
+<li><code>Path</code> selects the native path class automatically:
+<ul>
+<li>Windows: <code>WindowsPath</code>,</li>
+<li>macOS and Linux: <code>PosixPath</code>,</li>
+</ul>
+</li>
+<li>a <code>Path</code> object is not a string,</li>
+<li><code>str(path)</code> returns the native path as a string,</li>
+<li><code>path.as_posix()</code> returns a string using <code>/</code> separators; it does not make a foreign path accessible.</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"image.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Path object: </span><span class="si">{</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">Path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Absolute: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">data/image.tif
+Path object: True
+Absolute: False
+</code></pre>
+<h3 id="doc-2-constructing-paths">Constructing paths</h3>
+<ul>
+<li><code>Path(part1, part2, ...)</code>: join path components,</li>
+<li><code>/</code>: join path components using the native path rules,</li>
+<li><code>joinpath(...)</code>: method equivalent to joining with <code>/</code>,</li>
+<li>use relative components when extending a base path,</li>
+<li>an absolute component can replace the preceding base path.</li>
+</ul>
+<p>Three equivalent constructions:</p>
+<pre><code class="language-python"><span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>
+<span class="n">path1</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"raw"</span><span class="p">,</span> <span class="s2">"image.tif"</span><span class="p">)</span>
+<span class="n">path2</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="s2">"raw"</span> <span class="o">/</span> <span class="s2">"image.tif"</span>
+<span class="n">path3</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"raw"</span><span class="p">,</span> <span class="s2">"image.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path1</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path2</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path3</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Equal paths: </span><span class="si">{</span><span class="n">path1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">path2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">path3</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">data/raw/image.tif
+data/raw/image.tif
+data/raw/image.tif
+Equal paths: True
+</code></pre>
+<p>Avoid hard-coded separators and personal absolute paths in reusable programs:</p>
+<ul>
+<li>prefer <code>Path(&quot;data&quot;) / &quot;raw&quot; / &quot;image.tif&quot;</code> to concatenating strings,</li>
+<li>a Windows backslash is an ordinary filename character on POSIX systems,</li>
+<li>a raw string such as <code>r&quot;C:\Users\student\data&quot;</code> avoids Python escape processing but remains a Windows path,</li>
+<li>do not use <code>C:</code> without a root separator to represent an absolute Windows path.</li>
+</ul>
+<h3 id="doc-2-working-and-home-directories">Working and home directories</h3>
+<ul>
+<li><code>Path.cwd()</code>: absolute path to the current working directory,</li>
+<li><code>Path.home()</code>: absolute path to the current user's home directory,</li>
+<li><code>expanduser()</code>: expand a leading <code>~</code> to the home directory,</li>
+<li><code>resolve()</code>: produce an absolute path, eliminate <code>..</code> and resolve symbolic links where possible,</li>
+<li><code>resolve()</code> does not guarantee that the target exists; use <code>resolve(strict=True)</code> when existence is required.</li>
+</ul>
+<pre><code class="language-python"><span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="n">home</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CWD is absolute: </span><span class="si">{</span><span class="n">cwd</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Home is absolute: </span><span class="si">{</span><span class="n">home</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"~ matches home: </span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="s1">'~'</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">home</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">CWD is absolute: True
+Home is absolute: True
+~ matches home: True
+</code></pre>
+<p>To see your own directories, execute <code>print(Path.cwd())</code> and <code>print(Path.home())</code>. The values depend on your computer.</p>
+<ul>
+<li>in a script, the CWD depends on where and how the script was launched,</li>
+<li>in JupyterLab, inspect <code>Path.cwd()</code> in the selected kernel; do not assume it is the project directory,</li>
+<li>to locate resources next to a Python script, use <code>Path(__file__).resolve().parent</code> inside the script,</li>
+<li><code>__file__</code> is normally unavailable in notebooks and the interactive interpreter.</li>
+</ul>
+<hr />
+</section>
+<section id="doc-3">
+<h2 id="doc-3-path-components">Path components</h2>
+<p>Use a single path to compare attributes:</p>
+<ul>
+<li><code>name</code>: final component, including the extension,</li>
+<li><code>stem</code>: final component without the last suffix,</li>
+<li><code>suffix</code>: last extension, including the dot,</li>
+<li><code>suffixes</code>: list of extensions,</li>
+<li><code>parent</code>: immediate parent path,</li>
+<li><code>parts</code>: tuple of path components.</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"raw"</span><span class="p">,</span> <span class="s2">"scene_2026_B04.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"name: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stem: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"suffix: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parent: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parts: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">parts</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">data/raw/scene_2026_B04.tif
+name: scene_2026_B04.tif
+stem: scene_2026_B04
+suffix: .tif
+parent: data/raw
+parts: (&#x27;data&#x27;, &#x27;raw&#x27;, &#x27;scene_2026_B04.tif&#x27;)
+</code></pre>
+<pre><code class="language-python"><span class="n">archive</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"scene.tar.gz"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stem: </span><span class="si">{</span><span class="n">archive</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">, suffix: </span><span class="si">{</span><span class="n">archive</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"suffixes: </span><span class="si">{</span><span class="n">archive</span><span class="o">.</span><span class="n">suffixes</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">stem: scene.tar, suffix: .gz
+suffixes: [&#x27;.tar&#x27;, &#x27;.gz&#x27;]
+</code></pre>
+<h3 id="doc-3-deriving-new-paths">Deriving new paths</h3>
+<ul>
+<li><code>with_name(name)</code>: replace the final component,</li>
+<li><code>with_stem(stem)</code>: replace the stem and retain the last suffix,</li>
+<li><code>with_suffix(suffix)</code>: replace or remove the last suffix,</li>
+<li>these methods return new paths; they do not rename actual files.</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"raw"</span><span class="p">,</span> <span class="s2">"scene_2026_B04.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Original: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"scene_2026_B08.tif"</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">with_stem</span><span class="p">(</span><span class="s2">"scene_2026_red"</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".png"</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+</code></pre>
+<pre><code class="language-text">Original: data/raw/scene_2026_B04.tif
+data/raw/scene_2026_B08.tif
+data/raw/scene_2026_red.tif
+data/raw/scene_2026_B04.png
+</code></pre>
+<p><code>relative_to(base)</code> returns a path relative to the specified base. The path must be under that base according to its path components; otherwise a <code>ValueError</code> is raised.</p>
+<pre><code class="language-python"><span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="s2">"raw"</span> <span class="o">/</span> <span class="s2">"scene_2026_B04.tif"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+</code></pre>
+<pre><code class="language-text">raw/scene_2026_B04.tif
+</code></pre>
+<hr />
+</section>
+<section id="doc-4">
+<h2 id="doc-4-working-with-the-filesystem">Working with the filesystem</h2>
+<h3 id="doc-4-creating-a-practice-directory">Creating a practice directory</h3>
+<ul>
+<li><code>mkdir()</code>: create a directory,</li>
+<li><code>parents=True</code>: also create missing parent directories,</li>
+<li><code>exist_ok=True</code>: accept an existing directory, but not a file at that location,</li>
+<li>default <code>exist_ok=False</code>: report an error if the directory already exists.</li>
+</ul>
+<p>Create a new practice directory. If <code>pathlib_practice</code> already exists, choose another name and use the new <code>root</code> in subsequent examples. Do not reuse a directory containing real data.</p>
+<pre><code class="language-python"><span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pathlib_practice"</span><span class="p">)</span>
+<span class="n">root</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+
+<span class="n">raw</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"raw"</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"results"</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">results</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</code></pre>
+<p><code>touch()</code> creates an empty file if it does not exist. With <code>exist_ok=False</code>, it raises an error if the file is already present. The default may update the modification time of an existing file.</p>
+<p>Create empty placeholder files for path exercises (these are not valid TIFF images):</p>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"scene_B04.tif"</span><span class="p">,</span> <span class="s2">"scene_B08.tif"</span><span class="p">,</span> <span class="s2">"notes.txt"</span><span class="p">]:</span>
+    <span class="p">(</span><span class="n">raw</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">touch</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="p">(</span><span class="n">results</span> <span class="o">/</span> <span class="s2">"summary.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">touch</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+<p>Directory structure:</p>
+<pre><code class="language-text">pathlib_practice/
+├── data/
+│   └── raw/
+│       ├── notes.txt
+│       ├── scene_B04.tif
+│       └── scene_B08.tif
+└── results/
+    └── summary.txt
+</code></pre>
+<h3 id="doc-4-checking-paths">Checking paths</h3>
+<ul>
+<li><code>exists()</code>: check whether a path exists,</li>
+<li><code>is_file()</code>: check whether a path refers to a regular file,</li>
+<li><code>is_dir()</code>: check whether a path refers to a directory,</li>
+<li>these methods normally follow symbolic links (references to another location),</li>
+<li>a check does not guarantee that a later operation will succeed; permissions and filesystem contents can change.</li>
+</ul>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">[</span><span class="n">raw</span><span class="p">,</span> <span class="n">raw</span> <span class="o">/</span> <span class="s2">"scene_B04.tif"</span><span class="p">,</span> <span class="n">raw</span> <span class="o">/</span> <span class="s2">"missing.tif"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: exists=</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"file=</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span><span class="si">}</span><span class="s2">, directory=</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">raw: exists=True, file=False, directory=True
+scene_B04.tif: exists=True, file=True, directory=False
+missing.tif: exists=False, file=False, directory=False
+</code></pre>
+<h3 id="doc-4-listing-directory-contents">Listing directory contents</h3>
+<ul>
+<li><code>iterdir()</code>: iterate over immediate directory entries, including files and directories,</li>
+<li>returned objects: <code>Path</code>,</li>
+<li>order: not guaranteed; use <code>sorted()</code> for predictable examples.</li>
+</ul>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">notes.txt
+scene_B04.tif
+scene_B08.tif
+</code></pre>
+<h3 id="doc-4-finding-files">Finding files</h3>
+<ul>
+<li><code>glob(pattern)</code>: find paths matching a glob pattern relative to the directory,</li>
+<li><code>rglob(pattern)</code>: search recursively, including nested directories,</li>
+<li><code>*</code>: zero or more characters within a path component,</li>
+<li><code>?</code>: one character,</li>
+<li><code>[48]</code>: one character from the specified set,</li>
+<li><code>**</code>: zero or more directory levels when used as a complete path component,</li>
+<li>glob patterns are not regular expressions,</li>
+<li>glob matching can be case-sensitive or case-insensitive depending on the platform; use consistent filename case,</li>
+<li>filter with <code>is_file()</code> if only regular files are required.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"*.tif:"</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.tif"</span><span class="p">))])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"scene_B0[48].tif:"</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"scene_B0[48].tif"</span><span class="p">))])</span>
+</code></pre>
+<pre><code class="language-text">*.tif: [&#x27;scene_B04.tif&#x27;, &#x27;scene_B08.tif&#x27;]
+scene_B0[48].tif: [&#x27;scene_B04.tif&#x27;, &#x27;scene_B08.tif&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"glob:"</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.txt"</span><span class="p">))])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rglob:"</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.txt"</span><span class="p">))])</span>
+</code></pre>
+<pre><code class="language-text">glob: []
+rglob: [&#x27;notes.txt&#x27;, &#x27;summary.txt&#x27;]
+</code></pre>
+<p>To inspect all matching paths relative to <code>root</code>:</p>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+</code></pre>
+<pre><code class="language-text">data/raw/notes.txt
+data/raw/scene_B04.tif
+data/raw/scene_B08.tif
+results/summary.txt
+</code></pre>
+<h3 id="doc-4-file-information">File information</h3>
+<ul>
+<li><code>stat()</code>: obtain filesystem metadata,</li>
+<li><code>st_size</code>: size in bytes,</li>
+<li><code>st_mtime</code>: modification time as a timestamp (seconds since the Unix epoch).</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="n">raw</span> <span class="o">/</span> <span class="s2">"scene_B04.tif"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">scene_B04.tif: 0 bytes
+</code></pre>
+<h3 id="doc-4-copying-and-renaming-files">Copying and renaming files</h3>
+<ul>
+<li><code>shutil.copy2(source, destination)</code>: copy contents and preserve metadata where supported,</li>
+<li><code>path.rename(target)</code>: rename or move a file within the same filesystem,</li>
+<li><code>path.replace(target)</code>: replace an existing target file when permitted,</li>
+<li><code>shutil.move(source, destination)</code>: move a file, also across filesystems where supported.</li>
+</ul>
+<p>Destination handling matters: <code>rename()</code> behaves differently if the destination already exists on Windows and POSIX. Do not rely on implicit overwriting. <code>copy2()</code> and <code>replace()</code> may overwrite existing files.</p>
+<p>Copy a placeholder file to a new destination in the practice directory:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="n">source</span> <span class="o">=</span> <span class="n">raw</span> <span class="o">/</span> <span class="s2">"scene_B04.tif"</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">results</span> <span class="o">/</span> <span class="s2">"scene_B04_copy.tif"</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Source exists: </span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Copy exists: </span><span class="si">{</span><span class="n">target</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Source exists: True
+Copy exists: True
+</code></pre>
+<pre><code class="language-python"><span class="n">renamed</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">results</span> <span class="o">/</span> <span class="s2">"red_copy.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Old name exists: </span><span class="si">{</span><span class="n">target</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"New name: </span><span class="si">{</span><span class="n">renamed</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Old name exists: False
+New name: red_copy.tif
+</code></pre>
+<h3 id="doc-4-removing-files-and-directories">Removing files and directories</h3>
+<ul>
+<li><code>unlink()</code>: remove a file or symbolic link,</li>
+<li><code>unlink(missing_ok=True)</code>: ignore a missing file,</li>
+<li><code>rmdir()</code>: remove an empty directory only,</li>
+<li><code>shutil.rmtree()</code>: recursively remove a directory and its contents; not used in these examples.</li>
+</ul>
+<p>Deletion through Python normally bypasses the recycle bin. Use explicit, verified paths.</p>
+<pre><code class="language-python"><span class="n">renamed</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+<span class="n">empty</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"temporary"</span>
+<span class="n">empty</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+<span class="n">empty</span><span class="o">.</span><span class="n">rmdir</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Copy exists: </span><span class="si">{</span><span class="n">renamed</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Temporary directory exists: </span><span class="si">{</span><span class="n">empty</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Copy exists: False
+Temporary directory exists: False
+</code></pre>
+<hr />
+</section>
+<section id="doc-5">
+<h2 id="doc-5-cross-platform-workflows">Cross-platform workflows</h2>
+<h3 id="doc-5-preparing-output-paths">Preparing output paths</h3>
+<p>A typical data-processing workflow:</p>
+<ul>
+<li>input and output directories are separate,</li>
+<li>input files are found automatically,</li>
+<li>output names are derived from input names,</li>
+<li>paths are passed as <code>Path</code> objects to functions that support the path protocol (PEP 519),</li>
+<li>use <code>str(path)</code> only when an older or third-party API requires a string.</li>
+</ul>
+<pre><code class="language-python"><span class="n">input_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"raw"</span>
+<span class="n">output_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"results"</span> <span class="o">/</span> <span class="s2">"processed"</span>
+<span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">input_path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">input_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.tif"</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">input_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">input_path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_processed.tif"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">input_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">output_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">scene_B04.tif -&gt; scene_B04_processed.tif
+scene_B08.tif -&gt; scene_B08_processed.tif
+</code></pre>
+<p>This example prepares output paths only; it does not process or create raster images.</p>
+<h3 id="doc-5-working-with-paths-from-another-system">Working with paths from another system</h3>
+<p><code>PureWindowsPath</code> and <code>PurePosixPath</code> inspect path syntax without accessing a filesystem. Use them, for example, to extract a filename from metadata produced on a different operating system.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">PureWindowsPath</span><span class="p">,</span> <span class="n">PurePosixPath</span>
+
+<span class="n">windows_path</span> <span class="o">=</span> <span class="n">PureWindowsPath</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Users\student\data\scene.tif"</span><span class="p">)</span>
+<span class="n">posix_path</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="s2">"/home/student/data/scene.tif"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Windows: name=</span><span class="si">{</span><span class="n">windows_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, drive=</span><span class="si">{</span><span class="n">windows_path</span><span class="o">.</span><span class="n">drive</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"POSIX: name=</span><span class="si">{</span><span class="n">posix_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, root=</span><span class="si">{</span><span class="n">posix_path</span><span class="o">.</span><span class="n">root</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Windows: name=scene.tif, drive=C:
+POSIX: name=scene.tif, root=/
+</code></pre>
+<p><code>PureWindowsPath</code> on Linux does not provide access to a Windows drive. A real accessible location must be provided separately.</p>
+<h3 id="doc-5-portability-rules">Portability rules</h3>
+<ul>
+<li>use <code>Path</code>, not <code>WindowsPath</code> or <code>PosixPath</code>, for local filesystem access,</li>
+<li>build paths from components instead of manually adding separators,</li>
+<li>keep project paths relative to an explicit project directory,</li>
+<li>do not assume that home directory names, drives or mount points are identical,</li>
+<li>use consistent lowercase extensions and filename case; files differing only by case may conflict,</li>
+<li>avoid Windows-reserved names (e.g. <code>CON</code>, <code>NUL</code>) and characters (<code>&lt; &gt; : &quot; / \ | ? *</code>) within filename components,</li>
+<li>avoid trailing spaces or dots in filenames,</li>
+<li>sort directory entries when order matters,</li>
+<li>use <code>encoding=&quot;utf-8&quot;</code> when reading or writing UTF-8 text files; encoding concerns file contents, not path separators.</li>
+</ul>
+<p>The content of files is covered separately in <strong>File input and output</strong>.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exceptions and error handling</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Exceptions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-common-built-in-exceptions">Common built-in exceptions</a></li>
+<li class="level-3"><a href="#doc-1-finding-exception-names">Finding exception names</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">If or try/except?</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-comparing-both-approaches">Comparing both approaches</a></li>
+<li class="level-3"><a href="#doc-2-choosing-an-approach">Choosing an approach</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Handling exceptions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-choosing-the-exception-type">Choosing the exception type</a></li>
+<li class="level-3"><a href="#doc-3-handling-common-exceptions">Handling common exceptions</a></li>
+<li class="level-3"><a href="#doc-3-accessing-the-exception-message">Accessing the exception message</a></li>
+<li class="level-3"><a href="#doc-3-handling-more-than-one-exception">Handling more than one exception</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Else and finally</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-using-else-and-finally">Using else and finally</a></li>
+<li class="level-3"><a href="#doc-4-requirements-and-recommendations">Requirements and recommendations</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">Raising exceptions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-why-raise-an-exception">Why raise an exception?</a></li>
+<li class="level-3"><a href="#doc-5-validating-function-arguments">Validating function arguments</a></li>
+<li class="level-3"><a href="#doc-5-handling-the-same-invalid-arguments-in-the-caller">Handling the same invalid arguments in the caller</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Exceptions and error handling</h1>
+        <section id="doc-1">
+<h2 id="doc-1-exceptions">Exceptions</h2>
+<p>Official documentation:</p>
+<ul>
+<li>
+<p><a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a></p>
+</li>
+<li>
+<p><a href="https://docs.python.org/3/library/exceptions.html">Built-in Exceptions</a></p>
+</li>
+<li>
+<p><a href="https://peps.python.org/pep-0008/#programming-recommendations">PEP 8 – Programming Recommendations</a></p>
+</li>
+<li>
+<p><strong>Syntax error</strong> — invalid Python syntax, e.g. a missing colon after <code>if</code>.</p>
+</li>
+<li>
+<p><strong>Exception</strong> — an object signalling a condition that interrupts normal execution, often an error.</p>
+</li>
+<li>
+<p><strong>Traceback</strong> — information about the location and sequence of calls leading to an unhandled exception.</p>
+</li>
+<li>
+<p><strong>Exception handler</strong> — code that responds to an exception.</p>
+</li>
+</ul>
+<p>An incorrect result does not necessarily raise an exception.</p>
+<p><strong>Example: converting a measurement read as text</strong></p>
+<p>Run this example separately. It intentionally raises an exception.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"missing"</span>
+<span class="n">measurement</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">measurement</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Traceback (most recent call last):
+  File &quot;&lt;string&gt;&quot;, line 2, in &lt;module&gt;
+    measurement = float(text)
+ValueError: could not convert string to float: &#x27;missing&#x27;
+</code></pre>
+<ul>
+<li><code>float(text)</code> cannot convert this text to a number.</li>
+<li>Python raises <code>ValueError</code> and skips <code>print(measurement)</code>.</li>
+<li>The last line of the traceback gives the exception name and message.</li>
+<li>An unhandled exception stops a script; in an interactive session, another command can still be entered.</li>
+</ul>
+<h3 id="doc-1-common-built-in-exceptions">Common built-in exceptions</h3>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Typical cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ValueError</code></td>
+<td>Invalid value: <code>float(&quot;missing&quot;)</code></td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td>Division by zero: <code>100 / 0</code></td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>Incompatible types: <code>12.5 + &quot;3.0&quot;</code></td>
+</tr>
+<tr>
+<td><code>KeyError</code></td>
+<td>Missing dictionary key: <code>{&quot;red&quot;: 0.25}[&quot;nir&quot;]</code></td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td>Index outside a sequence: <code>[12.5, 14.0][2]</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>Opening a file that does not exist</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Using an undefined variable, e.g. a misspelled name</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>These names are available without imports.</li>
+<li>This is a practical selection, not a complete list or a ranking by frequency.</li>
+<li>Syntax errors in the current script must normally be corrected before it can run.</li>
+<li>Libraries can define their own exceptions.</li>
+</ul>
+<h3 id="doc-1-finding-exception-names">Finding exception names</h3>
+<p>The <code>builtins</code> module contains Python's built-in objects. <code>dir()</code> returns their names; <code>endswith()</code> selects names with a particular ending.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
+
+<span class="n">error_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">builtins</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Error"</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">error_names</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;ArithmeticError&#x27;, &#x27;AssertionError&#x27;, &#x27;AttributeError&#x27;, &#x27;BlockingIOError&#x27;, &#x27;BrokenPipeError&#x27;, &#x27;BufferError&#x27;, &#x27;ChildProcessError&#x27;, &#x27;ConnectionAbortedError&#x27;, &#x27;ConnectionError&#x27;, &#x27;ConnectionRefusedError&#x27;]
+</code></pre>
+<ul>
+<li>The example displays the first ten names. Remove <code>[:10]</code> to display the entire list.</li>
+<li>This is a simple name-based search, not a complete list of exception classes.</li>
+<li>Some exceptions do not end in <code>Error</code>, e.g. <code>KeyboardInterrupt</code> and <code>StopIteration</code>.</li>
+<li>The <a href="https://docs.python.org/3/library/exceptions.html">Built-in Exceptions documentation</a> gives the full hierarchy of built-in exception classes.</li>
+<li>Use <code>help(ValueError)</code> to read about a specific exception in the interpreter.</li>
+</ul>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-if-or-tryexcept">If or try/except?</h2>
+<h3 id="doc-2-comparing-both-approaches">Comparing both approaches</h3>
+<p><strong>Example: calculating an average from a total and a count</strong></p>
+<p>The count may be zero. Both approaches below protect against division by zero for these numeric inputs.</p>
+<p><strong>Using if</strong></p>
+<pre><code class="language-python"><span class="n">total</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot calculate the average: count is zero"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Cannot calculate the average: count is zero
+</code></pre>
+<p><strong>Using try/except</strong></p>
+<ul>
+<li><code>try</code> — attempt the operation.</li>
+<li><code>except</code> — handle an exception raised by the operation.</li>
+</ul>
+<p>The simplest syntax does not specify an exception name. It works here, but it is not recommended for ordinary error handling.</p>
+<pre><code class="language-python"><span class="n">total</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot calculate the average: count is zero"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Cannot calculate the average: count is zero
+</code></pre>
+<p>Change <code>count</code> to <code>4</code> in both examples. Both should display <code>25.0</code>.</p>
+<ul>
+<li><code>if</code> checks the condition before attempting the division.</li>
+<li><code>try/except</code> attempts the division and reacts to a failure.</li>
+<li>The <code>if</code> version is clear here because the condition is simple and already known.</li>
+<li>The bare <code>except:</code> version can display the same message even if a different error occurs. A specific handler is introduced next.</li>
+</ul>
+<h3 id="doc-2-choosing-an-approach">Choosing an approach</h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Suitable approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check a known condition or permitted range</td>
+<td><code>if</code></td>
+</tr>
+<tr>
+<td>Convert external text to a number</td>
+<td><code>try/except ValueError</code></td>
+</tr>
+<tr>
+<td>Handle a failed file operation</td>
+<td><code>try/except</code> with a relevant exception</td>
+</tr>
+<tr>
+<td>Missing dictionary key with a default</td>
+<td><code>dict.get()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://docs.python.org/3/glossary.html">Python Glossary</a> describes two common styles:</p>
+<ul>
+<li><strong>LBYL</strong> (Look Before You Leap) — check before attempting an operation.</li>
+<li><strong>EAFP</strong> (Easier to Ask for Forgiveness than Permission) — attempt the operation and handle a possible exception.</li>
+</ul>
+<p>Neither is always better. An existence check, for example, cannot guarantee that a file will still be accessible when opened.</p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-handling-exceptions">Handling exceptions</h2>
+<h3 id="doc-3-choosing-the-exception-type">Choosing the exception type</h3>
+<p><strong>Bare except</strong></p>
+<p>The preceding <code>try/except</code> example uses a bare <code>except:</code> clause.</p>
+<ul>
+<li><code>except:</code> catches all exceptions, including <code>KeyboardInterrupt</code> (usually Ctrl+C) and <code>SystemExit</code> (a request to terminate the program).</li>
+<li>It may hide programming errors and interfere with stopping a program.</li>
+<li>Avoid it for ordinary error handling.</li>
+</ul>
+<p><strong>General exception: Exception</strong></p>
+<pre><code class="language-python"><span class="n">total</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Calculation failed"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Calculation failed
+</code></pre>
+<ul>
+<li><code>Exception</code> is the base class of ordinary program exceptions.</li>
+<li>It does not catch <code>KeyboardInterrupt</code> or <code>SystemExit</code>.</li>
+<li>Use it when a general handler is justified, e.g. at the boundary of an application to report unexpected failures. Do not silently hide these failures.</li>
+<li>Even this handler is too broad when the expected error is known.</li>
+</ul>
+<p><strong>Specific exception: ZeroDivisionError</strong></p>
+<pre><code class="language-python"><span class="n">total</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">average</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="n">count</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot calculate the average: count is zero"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Cannot calculate the average: count is zero
+</code></pre>
+<ul>
+<li>Handles only <code>ZeroDivisionError</code> (and its subclasses).</li>
+<li>Other exceptions are not hidden.</li>
+<li>Change <code>count</code> to <code>4</code>: the operation succeeds and the handler is skipped.</li>
+</ul>
+<p>Change <code>count</code> to <code>&quot;4&quot;</code> in the bare, general and specific versions. The bare handler reports an incorrect cause, the general handler reports a generic failure, and the specific handler leaves the unexpected <code>TypeError</code> visible.</p>
+<p><a href="https://peps.python.org/pep-0008/#programming-recommendations">PEP 8</a> recommends catching specific exceptions whenever possible and keeping the protected code as short as practical.</p>
+<h3 id="doc-3-handling-common-exceptions">Handling common exceptions</h3>
+<p><strong>ValueError — invalid measurement</strong></p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"missing"</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">measurement</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">measurement</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid measurement: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Invalid measurement: missing
+</code></pre>
+<p>Try <code>&quot;12.5&quot;</code>, <code>&quot;-3.0&quot;</code> and <code>&quot; 25 &quot;</code>. Using <code>isdigit()</code> would reject some valid numerical inputs; the conversion function already checks the text.</p>
+<p><strong>KeyError — missing spectral band</strong></p>
+<pre><code class="language-python"><span class="n">bands</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"red"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">:</span> <span class="mf">0.18</span><span class="p">}</span>
+<span class="n">band_name</span> <span class="o">=</span> <span class="s2">"nir"</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bands</span><span class="p">[</span><span class="n">band_name</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing band: </span><span class="si">{</span><span class="n">band_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Missing band: nir
+</code></pre>
+<p>If a missing key should simply return a default value, a shorter solution is <code>get()</code>:</p>
+<pre><code class="language-python"><span class="n">bands</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"red"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">:</span> <span class="mf">0.18</span><span class="p">}</span>
+<span class="n">band_name</span> <span class="o">=</span> <span class="s2">"nir"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">bands</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">band_name</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">None
+</code></pre>
+<p>Try <code>&quot;red&quot;</code> in both examples. <code>get()</code> returns <code>None</code> by default if the key is absent; the handler is useful when a specific response is needed.</p>
+<p><strong>IndexError — measurement index outside a list</strong></p>
+<pre><code class="language-python"><span class="n">measurements</span> <span class="o">=</span> <span class="p">[</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">16.5</span><span class="p">]</span>
+<span class="n">measurement_index</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">measurements</span><span class="p">[</span><span class="n">measurement_index</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid index: </span><span class="si">{</span><span class="n">measurement_index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Invalid index: 5
+</code></pre>
+<p>For an already known list length, an <code>if</code> check is also possible. Valid indices include negative indices from <code>-len(measurements)</code> to <code>-1</code>.</p>
+<p><strong>FileNotFoundError — missing input file</strong></p>
+<p>Assume <code>missing_measurements.txt</code> does not exist in the working directory.</p>
+<pre><code class="language-python"><span class="n">input_file</span> <span class="o">=</span> <span class="s2">"missing_measurements.txt"</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing file: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Missing file: missing_measurements.txt
+</code></pre>
+<ul>
+<li><code>fp</code> refers to the open file object.</li>
+<li><code>with</code> closes the file automatically if it was opened successfully.</li>
+<li>Other problems, such as a permission failure, are not hidden by this handler.</li>
+</ul>
+<p><strong>TypeError and NameError — programming errors</strong></p>
+<p>Run the next two examples separately. They intentionally fail; only the last traceback line is shown.</p>
+<pre><code class="language-python"><span class="n">measurement</span> <span class="o">=</span> <span class="mf">12.5</span>
+<span class="n">correction</span> <span class="o">=</span> <span class="s2">"3.0"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">measurement</span> <span class="o">+</span> <span class="n">correction</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">TypeError: unsupported operand type(s) for +: &#x27;float&#x27; and &#x27;str&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">pixel_size</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pixel_szie</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">NameError: name &#x27;pixel_szie&#x27; is not defined. Did you mean: &#x27;pixel_size&#x27;?
+</code></pre>
+<ul>
+<li>Correct the incompatible types, e.g. convert <code>correction</code> with <code>float()</code> if it represents numeric text.</li>
+<li>Correct the misspelled variable name to <code>pixel_size</code>.</li>
+<li>Do not use <code>try/except</code> just to hide a bug that should be corrected.</li>
+</ul>
+<h3 id="doc-3-accessing-the-exception-message">Accessing the exception message</h3>
+<ul>
+<li><code>ValueError</code> — exception class, identifies the kind of exception.</li>
+<li><code>as error</code> — assigns the particular exception object (instance) to <code>error</code> inside the handler.</li>
+<li><code>as error</code> is optional; use it when the details are needed.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"missing"</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">measurement</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">could not convert string to float: &#x27;missing&#x27;
+</code></pre>
+<h3 id="doc-3-handling-more-than-one-exception">Handling more than one exception</h3>
+<p>Use separate handlers if different failures require different responses.</p>
+<pre><code class="language-python"><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"4"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="mi">100</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid integer"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Division by zero"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Input: 4
+25.0
+Input: 0
+Division by zero
+Input: missing
+Invalid integer
+</code></pre>
+<p>Use a tuple of exception classes if the response is the same.</p>
+<pre><code class="language-python"><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"4"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="mi">100</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ZeroDivisionError</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot calculate the result"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Input: 4
+25.0
+Input: 0
+Cannot calculate the result
+Input: missing
+Cannot calculate the result
+</code></pre>
+<ul>
+<li>Only the first matching handler runs.</li>
+<li>If a broad handler is necessary, place it after specific handlers.</li>
+</ul>
+</section>
+<section id="doc-4">
+<h2 id="doc-4-else-and-finally">Else and finally</h2>
+<h3 id="doc-4-using-else-and-finally">Using else and finally</h3>
+<ul>
+<li><code>else</code> — runs if <code>try</code> finishes normally; use it for code that should run after a successful operation.</li>
+<li><code>finally</code> — runs when leaving the <code>try</code> statement during normal Python execution, even if an exception occurs; typically used for cleanup.</li>
+<li><code>finally</code> does not catch exceptions. For files, use <code>with</code> for automatic closing.</li>
+</ul>
+<pre><code class="language-python"><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"12.5"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">measurement</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid measurement"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Measurement: </span><span class="si">{</span><span class="n">measurement</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Conversion attempt finished"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Input: 12.5
+Measurement: 12.5 m
+Conversion attempt finished
+Input: missing
+Invalid measurement
+Conversion attempt finished
+</code></pre>
+<p>The message in <code>finally</code> demonstrates when the clause runs; it is not needed for this calculation.</p>
+<h3 id="doc-4-requirements-and-recommendations">Requirements and recommendations</h3>
+<table>
+<thead>
+<tr>
+<th>Python syntax</th>
+<th>Programming recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>try</code> requires <code>except</code> or <code>finally</code>.</td>
+<td>Catch only exceptions you can handle.</td>
+</tr>
+<tr>
+<td><code>else</code> requires at least one <code>except</code>.</td>
+<td>Keep <code>try</code> as short as practical.</td>
+</tr>
+<tr>
+<td>Order: <code>try</code>, <code>except</code>, <code>else</code>, <code>finally</code>.</td>
+<td>Use <code>else</code> for subsequent operations when useful.</td>
+</tr>
+<tr>
+<td><code>as error</code>, <code>else</code> and <code>finally</code> are optional in a <code>try/except</code> statement.</td>
+<td>Add them only when needed.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="doc-5">
+<h2 id="doc-5-raising-exceptions">Raising exceptions</h2>
+<ul>
+<li><code>if</code> — checks whether a condition is valid.</li>
+<li><code>raise</code> — signals an exceptional condition to the code that called a function (the caller).</li>
+<li><code>try/except</code> — handles the exception if recovery is possible.</li>
+</ul>
+<h3 id="doc-5-why-raise-an-exception">Why raise an exception?</h3>
+<p>A function calculating an area knows that negative dimensions are invalid, but it does not necessarily know what the caller should do about them.</p>
+<ul>
+<li>Printing an error message alone does not provide a valid numerical result.</li>
+<li>Returning <code>None</code> is possible if it is part of the function's design, but the caller must check for it.</li>
+<li>Raising an exception stops the invalid calculation and allows the caller to choose how to respond: correct the input, skip a record or stop the program.</li>
+<li>Use <code>raise</code> when the function cannot fulfil its contract (provide the promised result). Do not use it for every normal alternative.</li>
+</ul>
+<h3 id="doc-5-validating-function-arguments">Validating function arguments</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Width and height must be positive"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_area</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">20
+</code></pre>
+<p><code>raise ValueError(&quot;...&quot;)</code> creates and raises a <code>ValueError</code> object with a message. The <code>if</code> check and <code>raise</code> work together; they are not alternatives.</p>
+<p><strong>Calling with invalid arguments without handling the exception</strong></p>
+<p>Run this example separately. It intentionally fails; only the last traceback line is shown.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Width and height must be positive"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_area</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">ValueError: Width and height must be positive
+</code></pre>
+<h3 id="doc-5-handling-the-same-invalid-arguments-in-the-caller">Handling the same invalid arguments in the caller</h3>
+<p>The caller is the part of the program that calls a function. In this example, it is the code inside the <code>for</code> loop that calls <code>calculate_area(width, height)</code>.</p>
+<ul>
+<li>The function checks its arguments but does not handle the exception itself.</li>
+<li>The caller uses <code>try/except</code> around the function call to handle invalid arguments.</li>
+<li>If the dimensions are valid, the function returns the area and the <code>else</code> block displays it.</li>
+<li>If the dimensions are invalid, <code>raise</code> stops the function before it returns a result. The exception reaches the caller, which catches it, displays the message and continues with the next pair of dimensions.</li>
+</ul>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">calculate_area</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Width and height must be positive"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+
+
+<span class="n">sizes</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+
+<span class="k">for</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">area</span> <span class="o">=</span> <span class="n">calculate_area</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">: area = </span><span class="si">{</span><span class="n">area</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">4 x 5: area = 20
+4 x -5: Width and height must be positive
+6 x 3: area = 18
+</code></pre>
+<p>The same function can be reused in another part of the program, where the caller may choose a different response to the exception.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>

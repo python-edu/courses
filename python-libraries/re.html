@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regular expressions (re)</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Regular expressions (re)</a>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">First steps and building patterns</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-text-pattern-and-match">Text, pattern and match</a></li>
+<li class="level-3"><a href="#doc-2-raw-strings">Raw strings</a></li>
+<li class="level-3"><a href="#doc-2-pattern-elements">Pattern elements</a></li>
+<li class="level-4"><a href="#doc-2-characters-and-character-classes">Characters and character classes</a></li>
+<li class="level-4"><a href="#doc-2-predefined-character-classes">Predefined character classes</a></li>
+<li class="level-4"><a href="#doc-2-quantifiers">Quantifiers</a></li>
+<li class="level-4"><a href="#doc-2-positions-and-alternatives">Positions and alternatives</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">Finding all matches (findall)</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-finding-digits-and-numbers">Finding digits and numbers</a></li>
+<li class="level-3"><a href="#doc-3-finding-letters-and-words">Finding letters and words</a></li>
+<li class="level-3"><a href="#doc-3-extracting-band-identifiers">Extracting band identifiers</a></li>
+<li class="level-3"><a href="#doc-3-matching-a-literal-dot">Matching a literal dot</a></li>
+<li class="level-3"><a href="#doc-3-optional-characters-and-repetitions">Optional characters and repetitions</a></li>
+<li class="level-3"><a href="#doc-3-word-boundaries-and-alternatives">Word boundaries and alternatives</a></li>
+<li class="level-3"><a href="#doc-3-start-and-end-of-the-text">Start and end of the text</a></li>
+<li class="level-3"><a href="#doc-3-ignoring-letter-case">Ignoring letter case</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-4">Other commonly used functions</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-4-searching-and-matching">Searching and matching</a></li>
+<li class="level-4"><a href="#doc-4-example-1-a-number-inside-the-text">Example 1: a number inside the text</a></li>
+<li class="level-4"><a href="#doc-4-example-2-a-number-at-the-beginning">Example 2: a number at the beginning</a></li>
+<li class="level-4"><a href="#doc-4-example-3-a-complete-match">Example 3: a complete match</a></li>
+<li class="level-3"><a href="#doc-4-working-with-a-match-object">Working with a Match object</a></li>
+<li class="level-3"><a href="#doc-4-validating-input-with-fullmatch">Validating input with fullmatch</a></li>
+<li class="level-3"><a href="#doc-4-replacing-text">Replacing text</a></li>
+<li class="level-3"><a href="#doc-4-splitting-text">Splitting text</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-5">More advanced examples</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-5-groups-and-capturing">Groups and capturing</a></li>
+<li class="level-4"><a href="#doc-5-capturing-groups-with-findall">Capturing groups with findall</a></li>
+<li class="level-3"><a href="#doc-5-extracting-signed-decimal-measurements">Extracting signed decimal measurements</a></li>
+<li class="level-3"><a href="#doc-5-named-groups-and-reusable-patterns">Named groups and reusable patterns</a></li>
+<li class="level-3"><a href="#doc-5-finding-matches-with-their-positions">Finding matches with their positions</a></li>
+<li class="level-3"><a href="#doc-5-greedy-and-non-greedy-matching">Greedy and non-greedy matching</a></li>
+<li class="level-3"><a href="#doc-5-common-mistakes">Common mistakes</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Regular expressions (re)</h1>
+        <section id="doc-1">
+<h2 id="doc-1-regular-expressions-re">Regular expressions (<code>re</code>)</h2>
+<p><a href="https://docs.python.org/3/library/re.html">Python documentation</a> | <a href="https://docs.python.org/3/howto/regex.html">Regular expression HOWTO</a></p>
+<ul>
+<li>module: <code>re</code> (Python standard library),</li>
+<li>regular expression (regex): a pattern describing text to be matched,</li>
+<li>applications:
+<ul>
+<li>finding and extracting information from text,</li>
+<li>checking the format of input data,</li>
+<li>replacing text and splitting strings,</li>
+</ul>
+</li>
+<li>installation: not required.</li>
+</ul>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</code></pre>
+<p>Examples use the Python REPL or IPython:</p>
+<ul>
+<li>execute code blocks in order,</li>
+<li>a single expression displays its result automatically,</li>
+<li>in a script, use <code>print(expression)</code> to display the result,</li>
+<li>modify the pattern or the input text and run the example again.</li>
+</ul>
+<hr />
+</section>
+<section id="doc-2">
+<h2 id="doc-2-first-steps-and-building-patterns">First steps and building patterns</h2>
+<h3 id="doc-2-text-pattern-and-match">Text, pattern and match</h3>
+<ul>
+<li>text: the string in which to search,</li>
+<li>pattern: the string describing what to search for,</li>
+<li>match: a fragment of the text that satisfies the pattern,</li>
+<li>ordinary letters and digits match themselves,</li>
+<li>matching is case-sensitive by default.</li>
+</ul>
+<p><code>re.findall(pattern, text)</code> — find all non-overlapping matches and return them as a list of strings (for patterns without capturing groups, introduced later).</p>
+<p>A pattern does not need to describe the entire text.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Band B04 is red, B08 is NIR; B04 is available."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Band B04 is red, B08 is NIR; B04 is available.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"B04"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04&#x27;, &#x27;B04&#x27;]
+</code></pre>
+<pre><code class="language-text">Band B04 is red, B08 is NIR; B04 is available.
+     ^^^                     ^^^
+</code></pre>
+<ul>
+<li>matches are returned from left to right,</li>
+<li>repeated matches are included,</li>
+<li>after a non-empty match, searching continues after that match.</li>
+</ul>
+<p>Use a string method when the text to find is known exactly. Use a regular expression when several different strings follow the same rule.</p>
+<h3 id="doc-2-raw-strings">Raw strings</h3>
+<p>Two sets of rules are involved:</p>
+<ul>
+<li>Python string syntax: interprets escape sequences in string literals,</li>
+<li>regex syntax: interprets characters in the resulting pattern.</li>
+</ul>
+<p>A raw string (<code>r&quot;...&quot;</code>) preserves backslashes in most situations. For example, <code>\b</code> in an ordinary Python string is a backspace, but in a regex it can describe a word boundary (explained later).</p>
+<pre><code class="language-python"><span class="n">ordinary</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\b</span><span class="s2">"</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\b"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ordinary: </span><span class="si">{</span><span class="n">ordinary</span><span class="si">!r}</span><span class="s2">, length: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ordinary</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Raw:      </span><span class="si">{</span><span class="n">raw</span><span class="si">!r}</span><span class="s2">, length: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Ordinary: &#x27;\x08&#x27;, length: 1
+Raw:      &#x27;\\b&#x27;, length: 2
+</code></pre>
+<ul>
+<li>use raw strings for regex patterns, especially those containing <code>\</code>,</li>
+<li>the <code>r</code> prefix affects Python string construction, not regex interpretation.</li>
+</ul>
+<h3 id="doc-2-pattern-elements">Pattern elements</h3>
+<p>A metacharacter is a character with a special meaning in a pattern.</p>
+<h4 id="doc-2-characters-and-character-classes">Characters and character classes</h4>
+<p>Each of the following elements matches one character:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>literal character <code>a</code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>any character except a newline (by default)</td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td>literal dot</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td><code>a</code>, <code>b</code> or <code>c</code></td>
+</tr>
+<tr>
+<td><code>[A-Z]</code></td>
+<td>uppercase ASCII letter</td>
+</tr>
+<tr>
+<td><code>[a-z]</code></td>
+<td>lowercase ASCII letter</td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>ASCII digit</td>
+</tr>
+<tr>
+<td><code>[A-Za-z]</code></td>
+<td>uppercase or lowercase ASCII letter</td>
+</tr>
+<tr>
+<td><code>[^0-9]</code></td>
+<td>any character other than an ASCII digit</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>[...]</code> defines a character class: select one character from a set,</li>
+<li><code>-</code> between two characters defines a range,</li>
+<li><code>^</code> at the beginning of a character class negates the set,</li>
+<li><code>\</code> before a metacharacter such as <code>.</code> removes its special meaning.</li>
+</ul>
+<h4 id="doc-2-predefined-character-classes">Predefined character classes</h4>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>decimal digit</td>
+</tr>
+<tr>
+<td><code>\D</code></td>
+<td>character other than a decimal digit</td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>word character: alphanumeric character or underscore</td>
+</tr>
+<tr>
+<td><code>\W</code></td>
+<td>character other than a word character</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>whitespace character: e.g. space, tab or newline</td>
+</tr>
+<tr>
+<td><code>\S</code></td>
+<td>character other than whitespace</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>these classes support Unicode by default for <code>str</code> patterns,</li>
+<li><code>\w</code> does not mean letters only: digits and underscores are included,</li>
+<li>use <code>[0-9]</code> if the format specifically requires ASCII digits.</li>
+</ul>
+<h4 id="doc-2-quantifiers">Quantifiers</h4>
+<p>A quantifier specifies how many times the preceding element may occur.</p>
+<table>
+<thead>
+<tr>
+<th>Quantifier</th>
+<th>Number of occurrences</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>?</code></td>
+<td>zero or one</td>
+<td><code>-?</code> — optional minus sign</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>zero or more</td>
+<td><code>\d*</code> — zero or more digits</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>one or more</td>
+<td><code>\d+</code> — one or more digits</td>
+</tr>
+<tr>
+<td><code>{n}</code></td>
+<td>exactly n</td>
+<td><code>\d{2}</code> — two digits</td>
+</tr>
+<tr>
+<td><code>{m,n}</code></td>
+<td>from m to n</td>
+<td><code>\d{2,4}</code> — two to four digits</td>
+</tr>
+<tr>
+<td><code>{m,}</code></td>
+<td>at least m</td>
+<td><code>\d{2,}</code> — at least two digits</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>the quantifier applies only to the immediately preceding element,</li>
+<li><code>ab+</code> means <code>a</code> followed by one or more <code>b</code> characters,</li>
+<li>quantifiers that permit zero occurrences can produce empty matches.</li>
+</ul>
+<h4 id="doc-2-positions-and-alternatives">Positions and alternatives</h4>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>start of the string by default</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>end of the string or before a final newline by default</td>
+</tr>
+<tr>
+<td><code>\b</code></td>
+<td>word boundary</td>
+</tr>
+<tr>
+<td><code>a|b</code></td>
+<td>alternative: <code>a</code> or <code>b</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>a word boundary is a position between a word character and a non-word character, or at the edge of a string next to a word character,</li>
+<li><code>^</code>, <code>$</code> and <code>\b</code> describe positions, not characters,</li>
+<li><code>|</code> separates alternative patterns; alternatives may contain more than one character.</li>
+</ul>
+<hr />
+</section>
+<section id="doc-3">
+<h2 id="doc-3-finding-all-matches-findall">Finding all matches (<code>findall</code>)</h2>
+<p><code>re.findall(pattern, text)</code> is particularly useful for learning regex syntax:</p>
+<ul>
+<li>the complete list of results is visible immediately,</li>
+<li>no match: <code>[]</code>,</li>
+<li>matches are strings, even if they represent numbers,</li>
+<li>capturing groups change the returned values (see the advanced section).</li>
+</ul>
+<p>The following examples use short, single-line texts. In each example, change one pattern element at a time and inspect the results before moving on.</p>
+<h3 id="doc-3-finding-digits-and-numbers">Finding digits and numbers</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Tile 12: 305 pixels, band B04, resolution 10 m."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Tile 12: 305 pixels, band B04, resolution 10 m.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;0&#x27;, &#x27;5&#x27;, &#x27;0&#x27;, &#x27;4&#x27;, &#x27;1&#x27;, &#x27;0&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;, &#x27;04&#x27;, &#x27;10&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;30&#x27;, &#x27;04&#x27;, &#x27;10&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d{2,3}"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;, &#x27;04&#x27;, &#x27;10&#x27;]
+</code></pre>
+<ul>
+<li><code>\d</code> finds individual digits,</li>
+<li><code>\d+</code> finds complete consecutive sequences of digits,</li>
+<li><code>\d{2}</code> can match only part of a longer sequence (<code>30</code> in <code>305</code>),</li>
+<li><code>\d{2,3}</code> allows sequences of two or three digits.</li>
+</ul>
+<p>Convert the extracted strings to integers if required:</p>
+<pre><code class="language-python"><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)]</span>
+</code></pre>
+<pre><code class="language-text">[12, 305, 4, 10]
+</code></pre>
+<p>Try it:</p>
+<ul>
+<li>find only three-digit sequences,</li>
+<li>change <code>305</code> to <code>7</code> and compare the results,</li>
+<li>add another band identifier to the text.</li>
+</ul>
+<h3 id="doc-3-finding-letters-and-words">Finding letters and words</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Site A12, sensor B04, red_edge and NIR at 10 m."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Site A12, sensor B04, red_edge and NIR at 10 m.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Z]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;S&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;NIR&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[a-z]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;ite&#x27;, &#x27;sensor&#x27;, &#x27;red&#x27;, &#x27;edge&#x27;, &#x27;and&#x27;, &#x27;at&#x27;, &#x27;m&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;Site&#x27;, &#x27;A&#x27;, &#x27;sensor&#x27;, &#x27;B&#x27;, &#x27;red&#x27;, &#x27;edge&#x27;, &#x27;and&#x27;, &#x27;NIR&#x27;, &#x27;at&#x27;, &#x27;m&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\w+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;Site&#x27;, &#x27;A12&#x27;, &#x27;sensor&#x27;, &#x27;B04&#x27;, &#x27;red_edge&#x27;, &#x27;and&#x27;, &#x27;NIR&#x27;, &#x27;at&#x27;, &#x27;10&#x27;, &#x27;m&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^\w\s]"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;,&#x27;, &#x27;,&#x27;, &#x27;.&#x27;]
+</code></pre>
+<ul>
+<li><code>[A-Za-z]+</code>: consecutive ASCII letters only,</li>
+<li><code>\w+</code>: consecutive word characters, including digits and underscores,</li>
+<li><code>[^\w\s]</code>: characters that are neither word characters nor whitespace.</li>
+</ul>
+<p>Try it:</p>
+<ul>
+<li>add <code>Łódź</code> and compare <code>[A-Za-z]+</code> with <code>\w+</code>,</li>
+<li>add a hyphen to <code>red_edge</code> and compare the results.</li>
+</ul>
+<h3 id="doc-3-extracting-band-identifiers">Extracting band identifiers</h3>
+<p>Build the pattern gradually:</p>
+<ul>
+<li><code>B</code> — fixed prefix,</li>
+<li><code>B\d</code> — prefix followed by one digit,</li>
+<li><code>B\d+</code> — prefix followed by one or more digits,</li>
+<li><code>B\d{2}</code> — prefix followed by exactly two digits,</li>
+<li><code>\bB\d{2}\b</code> — a complete word containing <code>B</code> and two digits.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Bands: B04, B8, B08, B11, B123 and AB04."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Bands: B04, B8, B08, B11, B123 and AB04.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;B&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B0&#x27;, &#x27;B8&#x27;, &#x27;B0&#x27;, &#x27;B1&#x27;, &#x27;B1&#x27;, &#x27;B0&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04&#x27;, &#x27;B8&#x27;, &#x27;B08&#x27;, &#x27;B11&#x27;, &#x27;B123&#x27;, &#x27;B04&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04&#x27;, &#x27;B08&#x27;, &#x27;B11&#x27;, &#x27;B12&#x27;, &#x27;B04&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bB\d</span><span class="si">{2}</span><span class="s2">\b"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04&#x27;, &#x27;B08&#x27;, &#x27;B11&#x27;]
+</code></pre>
+<ul>
+<li><code>B\d{2}</code> also finds <code>B12</code> inside <code>B123</code> and <code>B04</code> inside <code>AB04</code>,</li>
+<li>word boundaries prevent these partial matches,</li>
+<li>a word boundary does not occur between a letter and an underscore.</li>
+</ul>
+<p>Try it:</p>
+<ul>
+<li>add <code>B05</code> and <code>B05_test</code>,</li>
+<li>change the required number of digits,</li>
+<li>find both one-digit and two-digit band identifiers without partial matches.</li>
+</ul>
+<h3 id="doc-3-matching-a-literal-dot">Matching a literal dot</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Files: B04.tif, B04Xtif, B08.tif and B04.png."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Files: B04.tif, B04Xtif, B08.tif and B04.png.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d</span><span class="si">{2}</span><span class="s2">.tif"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04.tif&#x27;, &#x27;B04Xtif&#x27;, &#x27;B08.tif&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d</span><span class="si">{2}</span><span class="s2">\.tif"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04.tif&#x27;, &#x27;B08.tif&#x27;]
+</code></pre>
+<ul>
+<li><code>.</code> accepts any single non-newline character,</li>
+<li><code>\.</code> requires a literal dot.</li>
+</ul>
+<p>Try it: change the extension to <code>png</code>, then add a filename without a dot.</p>
+<h3 id="doc-3-optional-characters-and-repetitions">Optional characters and repetitions</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Changes: -12, +7, 305; labels: A, A1, A12, A123."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Changes: -12, +7, 305; labels: A, A1, A12, A123.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;7&#x27;, &#x27;305&#x27;, &#x27;1&#x27;, &#x27;12&#x27;, &#x27;123&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[-+]?\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;-12&#x27;, &#x27;+7&#x27;, &#x27;305&#x27;, &#x27;1&#x27;, &#x27;12&#x27;, &#x27;123&#x27;]
+</code></pre>
+<ul>
+<li><code>[-+]</code> — one minus or plus character,</li>
+<li><code>?</code> — the sign is optional,</li>
+<li><code>\d+</code> — one or more digits.</li>
+</ul>
+<p>The pattern also extracts digits from identifiers such as <code>A12</code>. Use more specific patterns when this is not intended.</p>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"A\d?"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;A&#x27;, &#x27;A1&#x27;, &#x27;A1&#x27;, &#x27;A1&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"A\d*"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;A&#x27;, &#x27;A1&#x27;, &#x27;A12&#x27;, &#x27;A123&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"A\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;A1&#x27;, &#x27;A12&#x27;, &#x27;A123&#x27;]
+</code></pre>
+<ul>
+<li><code>?</code> accepts at most one digit after <code>A</code>,</li>
+<li><code>*</code> accepts any number of digits, including zero,</li>
+<li><code>+</code> requires at least one digit.</li>
+</ul>
+<p>Try it: require between two and three digits after <code>A</code>, then add word boundaries.</p>
+<h3 id="doc-3-word-boundaries-and-alternatives">Word boundaries and alternatives</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"red, infrared, red_edge, green, blue and red."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;red, infrared, red_edge, green, blue and red.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;red&#x27;, &#x27;red&#x27;, &#x27;red&#x27;, &#x27;red&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bred\b"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;red&#x27;, &#x27;red&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"red|blue"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;red&#x27;, &#x27;red&#x27;, &#x27;red&#x27;, &#x27;blue&#x27;, &#x27;red&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bred\b|\bblue\b"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;red&#x27;, &#x27;blue&#x27;, &#x27;red&#x27;]
+</code></pre>
+<ul>
+<li><code>red</code> also matches part of <code>infrared</code> and <code>red_edge</code>,</li>
+<li><code>\bred\b</code> requires <code>red</code> to be a complete word,</li>
+<li><code>|</code> combines alternatives.</li>
+</ul>
+<p>Try it: add <code>green</code> to the alternatives and compare the results.</p>
+<h3 id="doc-3-start-and-end-of-the-text">Start and end of the text</h3>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"12 tiles, 305 pixels, last tile 34"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;12 tiles, 305 pixels, last tile 34&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;, &#x27;34&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+$"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;34&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\d+$"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[]
+</code></pre>
+<ul>
+<li><code>^\d+</code>: digits at the start,</li>
+<li><code>\d+$</code>: digits at the end,</li>
+<li><code>^\d+$</code>: digits from the start to the end; no match in this example.</li>
+</ul>
+<p>Try it: replace the text with <code>&quot;305&quot;</code>, then with <code>&quot;305 pixels&quot;</code>.</p>
+<h3 id="doc-3-ignoring-letter-case">Ignoring letter case</h3>
+<p>A flag changes how the regex engine interprets a pattern.</p>
+<ul>
+<li><code>re.IGNORECASE</code> (<code>re.I</code>): ignore letter case,</li>
+<li>pass the flag using the <code>flags</code> argument.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Bands: B04, b04, B08, b11 and B12."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Bands: B04, b04, B08, b11 and B12.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"b\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;b04&#x27;, &#x27;b11&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"b\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04&#x27;, &#x27;b04&#x27;, &#x27;B08&#x27;, &#x27;b11&#x27;, &#x27;B12&#x27;]
+</code></pre>
+<p>Try it: change <code>b</code> in the pattern to <code>B</code> and repeat both calls.</p>
+<hr />
+</section>
+<section id="doc-4">
+<h2 id="doc-4-other-commonly-used-functions">Other commonly used functions</h2>
+<h3 id="doc-4-searching-and-matching">Searching and matching</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it finds</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>findall()</code></td>
+<td>all matches</td>
+<td>list</td>
+</tr>
+<tr>
+<td><code>search()</code></td>
+<td>first match anywhere in the text</td>
+<td><code>Match</code> or <code>None</code></td>
+</tr>
+<tr>
+<td><code>match()</code></td>
+<td>a match starting at the beginning</td>
+<td><code>Match</code> or <code>None</code></td>
+</tr>
+<tr>
+<td><code>fullmatch()</code></td>
+<td>a match covering the entire text</td>
+<td><code>Match</code> or <code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <code>Match</code> object contains the matched fragment and its position. Unlike <code>findall()</code>, the last three functions do not return a list of strings.</p>
+<h4 id="doc-4-example-1-a-number-inside-the-text">Example 1: a number inside the text</h4>
+<p>Use the same text and pattern for all four functions.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Row 12, column 305"</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\d+"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Row 12, column 305&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(4, 6), match=&#x27;12&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">None
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">None
+</code></pre>
+<ul>
+<li><code>findall()</code> finds both numbers,</li>
+<li><code>search()</code> finds the first number (<code>12</code>), starting at index 4,</li>
+<li><code>match()</code> fails because the text starts with a letter,</li>
+<li><code>fullmatch()</code> fails because the text contains more than digits,</li>
+<li><code>print(None)</code> displays <code>None</code>; a bare <code>None</code> result is not displayed by the standard REPL.</li>
+</ul>
+<h4 id="doc-4-example-2-a-number-at-the-beginning">Example 2: a number at the beginning</h4>
+<p>Keep the same pattern and change only the text.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"12 rows, 305 columns"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;12 rows, 305 columns&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(0, 2), match=&#x27;12&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(0, 2), match=&#x27;12&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">None
+</code></pre>
+<p>Both <code>search()</code> and <code>match()</code> find <code>12</code>. The entire text still does not match the pattern.</p>
+<h4 id="doc-4-example-3-a-complete-match">Example 3: a complete match</h4>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"305"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;305&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;305&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(0, 3), match=&#x27;305&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(0, 3), match=&#x27;305&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(0, 3), match=&#x27;305&#x27;&gt;
+</code></pre>
+<p>In this case all three <code>Match</code> objects describe the same fragment, which is the entire text.</p>
+<h3 id="doc-4-working-with-a-match-object">Working with a Match object</h3>
+<p>Methods:</p>
+<ul>
+<li><code>group()</code> or <code>group(0)</code> — complete matched fragment,</li>
+<li><code>start()</code> — index of the first matched character,</li>
+<li><code>end()</code> — index immediately after the last matched character,</li>
+<li><code>span()</code> — tuple <code>(start, end)</code>.</li>
+</ul>
+<p>Use the text from the first example again.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Row 12, column 305"</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="k">match</span>
+</code></pre>
+<pre><code class="language-text">&lt;re.Match object; span=(4, 6), match=&#x27;12&#x27;&gt;
+</code></pre>
+<pre><code class="language-python"><span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Matched text: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Start: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()</span><span class="si">}</span><span class="s2">, end: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Span: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">span</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Text slice: </span><span class="si">{</span><span class="n">text</span><span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">():</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Matched text: &#x27;12&#x27;
+Start: 4, end: 6
+Span: (4, 6)
+Text slice: &#x27;12&#x27;
+</code></pre>
+<pre><code class="language-text">Row 12, column 305
+012345678901234567
+    ^^              matched characters at indices 4 and 5
+</code></pre>
+<ul>
+<li>indices start at zero,</li>
+<li><code>end()</code> is excluded, as in Python slicing,</li>
+<li>check whether the result is <code>None</code> before calling its methods.</li>
+</ul>
+<h3 id="doc-4-validating-input-with-fullmatch">Validating input with fullmatch</h3>
+<p>A practical use of <code>True</code> and <code>False</code>: checking whether filenames have the required format.</p>
+<p>Expected format: <code>tile_12_B04.tif</code>.</p>
+<ul>
+<li><code>tile_</code> — fixed prefix,</li>
+<li><code>[0-9]+</code> — tile number,</li>
+<li><code>_B</code> — band prefix,</li>
+<li><code>[0-9]{2}</code> — two-digit band number,</li>
+<li><code>\.tif</code> — extension.</li>
+</ul>
+<pre><code class="language-python"><span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"tile_[0-9]+_B[0-9]</span><span class="si">{2}</span><span class="s2">\.tif"</span>
+<span class="n">file_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tile_12_B04.tif"</span><span class="p">,</span> <span class="s2">"tile_3_B08.tif"</span><span class="p">,</span> <span class="s2">"tile_3_B8.tif"</span><span class="p">,</span>
+              <span class="s2">"tile_3_B08.tif.bak"</span><span class="p">,</span> <span class="s2">"other.tif"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span><span class="w"> </span><span class="n">file_name</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">tile_12_B04.tif: True
+tile_3_B08.tif: True
+tile_3_B8.tif: False
+tile_3_B08.tif.bak: False
+other.tif: False
+</code></pre>
+<pre><code class="language-python"><span class="n">valid_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">file_names</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span>
+<span class="n">valid_files</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;tile_12_B04.tif&#x27;, &#x27;tile_3_B08.tif&#x27;]
+</code></pre>
+<ul>
+<li>successful matches are truthy; <code>None</code> is falsy,</li>
+<li>use <code>bool()</code> if an explicit Boolean result is needed,</li>
+<li>this checks only the filename format, not the existence of the file or the validity of the band number.</li>
+</ul>
+<h3 id="doc-4-replacing-text">Replacing text</h3>
+<p><code>re.sub(pattern, replacement, text, count=0)</code>:</p>
+<ul>
+<li>replace matching fragments with a string,</li>
+<li><code>count=0</code>: replace all matches (default),</li>
+<li>positive <code>count</code>: maximum number of replacements,</li>
+<li>return a new string; the original string does not change.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Site A12   sensor B04,  resolution 10 m"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Site A12   sensor B04,  resolution 10 m&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">" +"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27; &#x27;, &#x27;   &#x27;, &#x27; &#x27;, &#x27;  &#x27;, &#x27; &#x27;, &#x27; &#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">" +"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Site A12 sensor B04, resolution 10 m&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">" +"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Site A12   sensor B04,  resolution 10 m&#x27;
+</code></pre>
+<h3 id="doc-4-splitting-text">Splitting text</h3>
+<p><code>re.split(pattern, text, maxsplit=0)</code>:</p>
+<ul>
+<li>split a string at matching separators,</li>
+<li><code>maxsplit=0</code>: no limit (default),</li>
+<li>return a list of strings.</li>
+</ul>
+<p>Compare the string method <code>split()</code> with <code>re.split()</code> on the same input.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"12.5, 15.0;18.0  20.0"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;12.5, 15.0;18.0  20.0&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12.5&#x27;, &#x27; 15.0;18.0  20.0&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12.5,&#x27;, &#x27;15.0;18.0&#x27;, &#x27;20.0&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,;\s]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12.5&#x27;, &#x27;15.0&#x27;, &#x27;18.0&#x27;, &#x27;20.0&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,;\s]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)]</span>
+</code></pre>
+<pre><code class="language-text">[12.5, 15.0, 18.0, 20.0]
+</code></pre>
+<ul>
+<li><code>[,;\s]</code>: comma, semicolon or whitespace,</li>
+<li><code>+</code>: consecutive separators form one match,</li>
+<li>for general CSV files use the <code>csv</code> module (quoting and escaping rules).</li>
+</ul>
+<hr />
+</section>
+<section id="doc-5">
+<h2 id="doc-5-more-advanced-examples">More advanced examples</h2>
+<h3 id="doc-5-groups-and-capturing">Groups and capturing</h3>
+<p>Parentheses can group several pattern elements so that a quantifier or alternative applies to them together.</p>
+<ul>
+<li><code>(...)</code>: capturing group — group elements and store the matched fragment,</li>
+<li><code>(?:...)</code>: non-capturing group — group elements without storing the fragment separately.</li>
+</ul>
+<p>Compare the same text using a quantifier on a single character and on a group.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Codes: ab, abbb, abab and ababab."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Codes: ab, abbb, abab and ababab.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"ab+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;ab&#x27;, &#x27;abbb&#x27;, &#x27;ab&#x27;, &#x27;ab&#x27;, &#x27;ab&#x27;, &#x27;ab&#x27;, &#x27;ab&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:ab)+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;ab&#x27;, &#x27;ab&#x27;, &#x27;abab&#x27;, &#x27;ababab&#x27;]
+</code></pre>
+<ul>
+<li><code>ab+</code>: <code>a</code> followed by one or more <code>b</code> characters,</li>
+<li><code>(?:ab)+</code>: one or more occurrences of the complete sequence <code>ab</code>.</li>
+</ul>
+<h4 id="doc-5-capturing-groups-with-findall">Capturing groups with findall</h4>
+<p>The result of <code>findall()</code> depends on the number of capturing groups:</p>
+<ul>
+<li>no capturing groups: list of complete matches,</li>
+<li>one capturing group: list of captured strings,</li>
+<li>several capturing groups: list of tuples of captured strings.</li>
+</ul>
+<p>Use the same input for each pattern.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Bands: B04=12, B08=305, B11=18."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Bands: B04=12, B08=305, B11=18.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d</span><span class="si">{2}</span><span class="s2">=\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04=12&#x27;, &#x27;B08=305&#x27;, &#x27;B11=18&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"B\d</span><span class="si">{2}</span><span class="s2">=(\d+)"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;, &#x27;18&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(B\d</span><span class="si">{2}</span><span class="s2">)=(\d+)"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[(&#x27;B04&#x27;, &#x27;12&#x27;), (&#x27;B08&#x27;, &#x27;305&#x27;), (&#x27;B11&#x27;, &#x27;18&#x27;)]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:B\d</span><span class="si">{2}</span><span class="s2">)=\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;B04=12&#x27;, &#x27;B08=305&#x27;, &#x27;B11=18&#x27;]
+</code></pre>
+<p>The second pattern captures only the numerical values; the third captures the band identifiers and values separately.</p>
+<h3 id="doc-5-extracting-signed-decimal-measurements">Extracting signed decimal measurements</h3>
+<p>Build a pattern for an integer or decimal number with an optional sign:</p>
+<ul>
+<li><code>[-+]?</code> — optional sign,</li>
+<li><code>[0-9]+</code> — integer part,</li>
+<li><code>\.[0-9]+</code> — decimal point and at least one digit,</li>
+<li><code>(?:\.[0-9]+)?</code> — optional decimal part (a non-capturing group),</li>
+<li><code>[-+]?[0-9]+(?:\.[0-9]+)?</code> — complete pattern.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Elevation: 245.7 m; change: -1.25 m; offset: +2 m"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Elevation: 245.7 m; change: -1.25 m; offset: +2 m&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[-+]?[0-9]+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;245&#x27;, &#x27;7&#x27;, &#x27;-1&#x27;, &#x27;25&#x27;, &#x27;+2&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"[-+]?[0-9]+(?:\.[0-9]+)?"</span>
+<span class="n">values</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="n">values</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;245.7&#x27;, &#x27;-1.25&#x27;, &#x27;+2&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-text">[245.7, -1.25, 2.0]
+</code></pre>
+<p>Limitations:</p>
+<ul>
+<li>does not support scientific notation or decimals without an integer part,</li>
+<li><code>findall()</code> may extract parts of malformed values or identifiers,</li>
+<li>use <code>fullmatch()</code> to validate an individual value.</li>
+</ul>
+<h3 id="doc-5-named-groups-and-reusable-patterns">Named groups and reusable patterns</h3>
+<ul>
+<li><code>(?P&lt;name&gt;...)</code>: capture a fragment under a meaningful name,</li>
+<li><code>match.group(&quot;name&quot;)</code>: retrieve a named fragment,</li>
+<li><code>match.groupdict()</code>: return a dictionary of named fragments,</li>
+<li><code>re.compile(pattern)</code>: create a reusable pattern object,</li>
+<li>use methods of the compiled object without passing the pattern again.</li>
+</ul>
+<p>Extract tile and band information from the same filenames used in the validation example.</p>
+<pre><code class="language-python"><span class="n">file_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tile_12_B04.tif"</span><span class="p">,</span> <span class="s2">"tile_3_B08.tif"</span><span class="p">,</span> <span class="s2">"tile_3_B8.tif"</span><span class="p">,</span>
+              <span class="s2">"tile_3_B08.tif.bak"</span><span class="p">,</span> <span class="s2">"other.tif"</span><span class="p">]</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"tile_(?P&lt;tile&gt;[0-9]+)_(?P&lt;band&gt;B[0-9]</span><span class="si">{2}</span><span class="s2">)\.tif"</span><span class="p">)</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">file_names</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">match</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
+</code></pre>
+<pre><code class="language-text">{&#x27;tile&#x27;: &#x27;12&#x27;, &#x27;band&#x27;: &#x27;B04&#x27;}
+</code></pre>
+<pre><code class="language-python"><span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
+        <span class="n">record</span><span class="p">[</span><span class="s2">"tile"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"tile"</span><span class="p">])</span>
+        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+<span class="n">records</span>
+</code></pre>
+<pre><code class="language-text">[{&#x27;tile&#x27;: 12, &#x27;band&#x27;: &#x27;B04&#x27;}, {&#x27;tile&#x27;: 3, &#x27;band&#x27;: &#x27;B08&#x27;}]
+</code></pre>
+<h3 id="doc-5-finding-matches-with-their-positions">Finding matches with their positions</h3>
+<p><code>re.finditer(pattern, text)</code> — return an iterator of <code>Match</code> objects instead of a list of strings.</p>
+<p>Use it when the position or other information about each match is needed. Compare both functions using the same data.</p>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Row 12, column 305"</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\d+"</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Row 12, column 305&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;12&#x27;, &#x27;305&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Value: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span><span class="si">}</span><span class="s2">, span: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">span</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">Value: 12, span: (4, 6)
+Value: 305, span: (15, 18)
+</code></pre>
+<h3 id="doc-5-greedy-and-non-greedy-matching">Greedy and non-greedy matching</h3>
+<ul>
+<li>greedy quantifiers (<code>*</code>, <code>+</code>): match as much text as possible while allowing the rest of the pattern to match,</li>
+<li>non-greedy quantifiers (<code>*?</code>, <code>+?</code>): match as little text as possible while allowing the rest of the pattern to match.</li>
+</ul>
+<p>Find band names enclosed in square brackets:</p>
+<ul>
+<li><code>\[</code> and <code>\]</code> — literal brackets,</li>
+<li><code>.*</code> — zero or more characters other than a newline,</li>
+<li><code>.*?</code> — the non-greedy version of <code>.*</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s2">"Bands: [B04] red, [B08] NIR and [B11] SWIR."</span>
+<span class="n">text</span>
+</code></pre>
+<pre><code class="language-text">&#x27;Bands: [B04] red, [B08] NIR and [B11] SWIR.&#x27;
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[.*\]"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;[B04] red, [B08] NIR and [B11]&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[.*?\]"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;[B04]&#x27;, &#x27;[B08]&#x27;, &#x27;[B11]&#x27;]
+</code></pre>
+<pre><code class="language-python"><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[[^\]]+\]"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">[&#x27;[B04]&#x27;, &#x27;[B08]&#x27;, &#x27;[B11]&#x27;]
+</code></pre>
+<ul>
+<li>greedy: one long match from the first <code>[</code> to the last <code>]</code>,</li>
+<li>non-greedy: three separate matches,</li>
+<li><code>[^\]]+</code>: one or more characters other than <code>]</code>; a more specific pattern for non-empty bracket contents without nested brackets.</li>
+</ul>
+<p>Try it: add an empty pair of brackets and compare the three patterns.</p>
+<h3 id="doc-5-common-mistakes">Common mistakes</h3>
+<ul>
+<li>using <code>.</code> instead of <code>\.</code> for a literal dot,</li>
+<li>confusing <code>[ab]</code> (one character) with <code>ab</code> (two consecutive characters),</li>
+<li>applying a quantifier to a single character instead of a group,</li>
+<li>forgetting that capturing groups change <code>findall()</code> results,</li>
+<li>expecting numbers instead of strings in extracted results,</li>
+<li>using <code>match()</code> when <code>search()</code> or <code>fullmatch()</code> is required,</li>
+<li>calling <code>group()</code> without checking for <code>None</code>,</li>
+<li>assuming a valid text format guarantees valid numerical values.</li>
+</ul>
+<p>Develop patterns gradually:</p>
+<ul>
+<li>start with representative input,</li>
+<li>add one pattern element at a time,</li>
+<li>inspect the matching fragments using <code>findall()</code>,</li>
+<li>test input that should match and input that should not match.</li>
+</ul>
+<p>For further study: <code>re.MULTILINE</code>, <code>re.DOTALL</code>, <code>re.VERBOSE</code>, <code>re.escape()</code>, lookahead and lookbehind.</p>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>
