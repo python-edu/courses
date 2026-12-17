@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Strings</title>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f8f8f8; }
+pre code .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #008000; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #9C6500 } /* Comment.Preproc */
+pre code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #E40000 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #008400 } /* Generic.Inserted */
+pre code .go { color: #717171 } /* Generic.Output */
+pre code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #008000 } /* Keyword.Pseudo */
+pre code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #B00040 } /* Keyword.Type */
+pre code .m { color: #666 } /* Literal.Number */
+pre code .s { color: #BA2121 } /* Literal.String */
+pre code .na { color: #687822 } /* Name.Attribute */
+pre code .nb { color: #008000 } /* Name.Builtin */
+pre code .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre code .no { color: #800 } /* Name.Constant */
+pre code .nd { color: #A2F } /* Name.Decorator */
+pre code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre code .nf { color: #00F } /* Name.Function */
+pre code .nl { color: #767600 } /* Name.Label */
+pre code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #19177C } /* Name.Variable */
+pre code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #666 } /* Literal.Number.Bin */
+pre code .mf { color: #666 } /* Literal.Number.Float */
+pre code .mh { color: #666 } /* Literal.Number.Hex */
+pre code .mi { color: #666 } /* Literal.Number.Integer */
+pre code .mo { color: #666 } /* Literal.Number.Oct */
+pre code .sa { color: #BA2121 } /* Literal.String.Affix */
+pre code .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre code .sc { color: #BA2121 } /* Literal.String.Char */
+pre code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #BA2121 } /* Literal.String.Double */
+pre code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre code .sx { color: #008000 } /* Literal.String.Other */
+pre code .sr { color: #A45A77 } /* Literal.String.Regex */
+pre code .s1 { color: #BA2121 } /* Literal.String.Single */
+pre code .ss { color: #19177C } /* Literal.String.Symbol */
+pre code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #00F } /* Name.Function.Magic */
+pre code .vc { color: #19177C } /* Name.Variable.Class */
+pre code .vg { color: #19177C } /* Name.Variable.Global */
+pre code .vi { color: #19177C } /* Name.Variable.Instance */
+pre code .vm { color: #19177C } /* Name.Variable.Magic */
+pre code .il { color: #666 } /* Literal.Number.Integer.Long */
+/* Ready-to-use course styles. No external resources. */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #24292f;
+    --sidebar: #f5f6f8;
+    --muted: #59636e;
+    --border: #d7dce2;
+    --code: #f6f8fa;
+    --code-fg: #24292f;
+    --inline-bg: #eaeef2;
+    --inline-fg: #24292f;
+    --heading: #1f2328;
+    --link: #0969da;
+    --hover: #e4e9ef;
+    --accent: #2867a0;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --sidebar: #161b22;
+    --muted: #b1bac4;
+    --border: #3d444d;
+    --code: #161b22;
+    --code-fg: #e6edf3;
+    --inline-bg: #30363d;
+    --inline-fg: #f0f6fc;
+    --heading: #f0f6fc;
+    --link: #58a6ff;
+    --hover: #30363d;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+.layout { display: flex; align-items: flex-start; }
+nav { width: 20rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 1rem; background: var(--sidebar); border-right: 1px solid var(--border); }
+nav ul { padding: 0; margin: 0; list-style: none; }
+nav a { display: block; text-decoration: none; color: var(--fg); border-radius: 4px; padding: .2rem .4rem; overflow-wrap: anywhere; }
+nav a:hover, nav a:focus-visible { background: var(--hover); color: var(--link); text-decoration: none; }
+.toc-title { font-size: 1rem; margin: 1.15rem 0 .65rem; }
+.toc-document { border-top: 1px solid var(--border); padding: .7rem 0; }
+.toc-document-title { color: var(--heading); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+nav .toc-topics { margin: .35rem 0 .1rem .5rem; border-left: 1px solid var(--border); padding-left: .55rem; font-size: .86rem; line-height: 1.4; }
+.toc-topics a { color: var(--muted); }
+nav .level-4 { padding-left: .75rem; }
+nav .level-5 { padding-left: 1.5rem; }
+nav .level-6 { padding-left: 2.25rem; }
+.toc-additional { margin-top: 1.1rem; border-top: 2px solid var(--accent); padding-top: .6rem; font-weight: 700; }
+main { min-width: 0; max-width: 76rem; width: 100%; padding: 1.5rem 2.5rem; }
+main h1, main h2, main h3, main h4, main h5, main h6 { color: var(--heading); }
+main h1 { font-size: 2.25rem; line-height: 1.2; margin: .25rem 0 2rem; }
+main h2 { font-size: 1.75rem; line-height: 1.3; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; margin: 0 0 1.2rem; }
+main h3 { font-size: 1.3rem; margin: 1.4rem 0 .65rem; }
+main h4 { font-size: 1.1rem; margin: 1.2rem 0 .5rem; }
+main h5, main h6 { font-size: 1rem; }
+main section { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
+main #additional-materials > h2 { font-size: 2rem; }
+main #additional-materials > section > h2 { font-size: 1.5rem; }
+main [id] { scroll-margin-top: 1rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+pre { line-height: 1.55; color: var(--code-fg); background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1rem; overflow-x: auto; }
+code { font-family: ui-monospace, monospace; }
+/* Override the background emitted by Pygments, including plain text fences. */
+pre > code { background: transparent; color: inherit; padding: 0; border: 0; }
+:not(pre) > code { background: var(--inline-bg); color: var(--inline-fg); padding: .12em .35em; border: 1px solid var(--border); border-radius: 4px; font-size: .92em; }
+a > code { color: var(--link); }
+blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--border); }
+th { background: var(--sidebar); }
+button { cursor: pointer; color: var(--fg); background: var(--sidebar); border: 1px solid var(--border); border-radius: 5px; padding: .35rem .7rem; font: inherit; }
+button:hover { background: var(--hover); }
+#theme-toggle { width: 100%; text-align: left; font-size: .9rem; }
+button.copy { font-size: .82rem; }
+/* GitHub Dark-inspired syntax colors. Override light Pygments rules. */
+[data-theme="dark"] pre code span { color: var(--code-fg); background: transparent; }
+[data-theme="dark"] pre code :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow,.nt) { color: #ff7b72; }
+[data-theme="dark"] pre code :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss) { color: #a5d6ff; }
+[data-theme="dark"] pre code :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.no) { color: #79c0ff; }
+[data-theme="dark"] pre code :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs,.go) { color: #b1bac4; }
+[data-theme="dark"] pre code :is(.nf,.fm,.nc,.nd,.nn) { color: #d2a8ff; }
+[data-theme="dark"] pre code :is(.nb,.bp,.na,.nv,.vc,.vg,.vi,.vm) { color: #ffa657; }
+[data-theme="dark"] pre code :is(.err,.gr,.gd,.ne) { color: #ffa198; border: 0; }
+[data-theme="dark"] pre code .gi { color: #7ee787; }
+[data-theme="dark"] pre code .hll { background: #30363d; }
+@media (max-width: 750px) {
+    .layout { display: block; }
+    nav { position: static; width: auto; height: auto; max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 1rem; }
+}
+@media print {
+    :root[data-theme="dark"], :root { color-scheme: light; --bg: white; --fg: black; --heading: black; --code: #f5f5f5; --code-fg: black; --inline-bg: #eee; --inline-fg: black; --border: #ccc; --sidebar: white; --link: black; --accent: #555; }
+    nav, button.copy { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+    [data-theme="dark"] pre code, [data-theme="dark"] pre code span { color: black !important; }
+}
+
+/* Collapsible document groups in the table of contents. */
+.toc-document-row { display: flex; align-items: flex-start; gap: .15rem; }
+.toc-document-row .toc-document-title { flex: 1; min-width: 0; }
+button.toc-toggle { flex: 0 0 1.65rem; width: 1.65rem; padding: .2rem 0; border: 0; background: transparent; color: var(--link); font-size: 1.1rem; line-height: 1.25; }
+button.toc-toggle:hover, button.toc-toggle:focus-visible { background: var(--hover); }
+nav .toc-topics[hidden] { display: none; }
+
+/* Named groups contain independently collapsible source documents. */
+nav .toc-group-members > .toc-document { border-top: 0; padding: .2rem 0; }
+nav .toc-group-members .toc-document-title { font-size: .9rem; font-weight: 600; }
+main .course-group > section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav aria-label="Contents">
+<button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+<h2 class="toc-title">Contents</h2>
+<ul class="toc">
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-1">Strings</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-1-what-is-a-string">What is a string?</a></li>
+<li class="level-3"><a href="#doc-1-creating-strings">Creating strings</a></li>
+<li class="level-4"><a href="#doc-1-string-literals-and-quotation-marks">String literals and quotation marks</a></li>
+<li class="level-4"><a href="#doc-1-triple-quotes-and-multi-line-strings">Triple quotes and multi-line strings</a></li>
+<li class="level-4"><a href="#doc-1-converting-other-values-to-strings">Converting other values to strings</a></li>
+<li class="level-3"><a href="#doc-1-immutability">Immutability</a></li>
+<li class="level-3"><a href="#doc-1-escape-sequences">Escape sequences</a></li>
+<li class="level-4"><a href="#doc-1-line-endings-linux-macos-and-windows">Line endings – Linux, macOS and Windows</a></li>
+<li class="level-3"><a href="#doc-1-raw-string-literals">Raw string literals</a></li>
+<li class="level-3"><a href="#doc-1-operators">Operators</a></li>
+<li class="level-3"><a href="#doc-1-membership-operators">Membership operators</a></li>
+<li class="level-3"><a href="#doc-1-indexing-and-slicing">Indexing and slicing</a></li>
+<li class="level-3"><a href="#doc-1-string-methods">String methods</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-2">Strings and lists</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-2-splitting-text">Splitting text</a></li>
+<li class="level-3"><a href="#doc-2-joining-strings">Joining strings</a></li>
+<li class="level-3"><a href="#doc-2-processing-file-names-and-labels">Processing file names and labels</a></li>
+</ul>
+</li>
+<li class="toc-document">
+<a class="toc-document-title" href="#doc-3">String formatting</a>
+<ul class="toc-topics">
+<li class="level-3"><a href="#doc-3-what-is-string-formatting">What is string formatting?</a></li>
+<li class="level-3"><a href="#doc-3-formatting-methods">Formatting methods</a></li>
+<li class="level-3"><a href="#doc-3-format-specification-mini-language">Format specification mini-language</a></li>
+<li class="level-4"><a href="#doc-3-general-syntax">General syntax</a></li>
+<li class="level-4"><a href="#doc-3-how-to-read-a-format-specification">How to read a format specification</a></li>
+<li class="level-4"><a href="#doc-3-examples-from-a-complete-to-an-empty-specification">Examples: from a complete to an empty specification</a></li>
+<li class="level-3"><a href="#doc-3-format-options">Format options</a></li>
+<li class="level-4"><a href="#doc-3-fill-and-alignment">Fill and alignment</a></li>
+<li class="level-4"><a href="#doc-3-sign">Sign</a></li>
+<li class="level-4"><a href="#doc-3-alternate-form-">Alternate form (#)</a></li>
+<li class="level-4"><a href="#doc-3-zero-padding">Zero padding</a></li>
+<li class="level-4"><a href="#doc-3-width">Width</a></li>
+<li class="level-4"><a href="#doc-3-grouping">Grouping</a></li>
+<li class="level-4"><a href="#doc-3-precision">Precision</a></li>
+<li class="level-4"><a href="#doc-3-presentation-type">Presentation type</a></li>
+<li class="level-3"><a href="#doc-3-f-strings-formatted-string-literals">F-strings (formatted string literals)</a></li>
+<li class="level-3"><a href="#doc-3-strformat">str.format()</a></li>
+<li class="level-3"><a href="#doc-3-format">format()</a></li>
+<li class="level-3"><a href="#doc-3-other-formatting-methods">Other formatting methods</a></li>
+<li class="level-4"><a href="#doc-3-percent-operator">Percent operator</a></li>
+<li class="level-4"><a href="#doc-3-stringtemplate">string.Template</a></li>
+<li class="level-4"><a href="#doc-3-manual-formatting">Manual formatting</a></li>
+<li class="level-3"><a href="#doc-3-practical-examples">Practical examples</a></li>
+<li class="level-4"><a href="#doc-3-file-names-and-identifiers">File names and identifiers</a></li>
+<li class="level-4"><a href="#doc-3-numeric-results-and-units">Numeric results and units</a></li>
+<li class="level-4"><a href="#doc-3-aligned-columns">Aligned columns</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+    <main>
+        <h1>Strings</h1>
+        <section id="doc-1">
+<h2 id="doc-1-strings">Strings</h2>
+<p>Strings represent text. This guide introduces string literals, escape sequences, indexing, slicing and common string operations.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/reference/lexical_analysis.html#string-and-bytes-literals">Python documentation – String literals, escape sequences and raw strings</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str">Python documentation – Text sequence type (str)</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python documentation – Common sequence operations</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#membership-test-operations">Python documentation – Membership test operations</a></li>
+<li><a href="https://docs.python.org/3.10/library/functions.html#open">Python documentation – Line endings in text files</a></li>
+</ul>
+<hr />
+<h3 id="doc-1-what-is-a-string">What is a string?</h3>
+<p>A string is an ordered sequence of characters that represents text, for example a label, a file name or a message. In Python, the type of a string is <code>str</code>.</p>
+<ul>
+<li>A string is a sequence and an iterable: it provides its characters one at a time, in their original order. In this sense it can be treated as an ordered collection of characters, although its main purpose is representing text.</li>
+<li>A string literal is written between matching single quotes (<code>'...'</code>), double quotes (<code>&quot;...&quot;</code>), triple single quotes (<code>'''...'''</code>) or triple double quotes (<code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>). The delimiters are not part of the value. Triple quotes also permit line breaks.</li>
+<li>A string may contain letters, digits, spaces, punctuation and special characters.</li>
+<li>A string may be empty or contain just one character. Python has no separate character type.</li>
+<li>A string containing digits is still text, not a number.</li>
+<li>Strings are immutable: their contents cannot be changed after creation.</li>
+</ul>
+<pre><code class="language-python"><span class="s1">''</span>
+<span class="s1">''</span>
+
+<span class="s2">""</span>
+<span class="s1">''</span>
+
+<span class="s1">'Red'</span>
+<span class="s1">'Red'</span>
+
+<span class="s2">"Red"</span>
+<span class="s1">'Red'</span>
+
+<span class="sd">'''Red'''</span>
+<span class="s1">'Red'</span>
+
+<span class="sd">"""Red"""</span>
+<span class="s1">'Red'</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="s1">'10'</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">int</span><span class="s1">'&gt;</span>
+
+<span class="s1">'A'</span>
+<span class="s1">'A'</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-creating-strings">Creating strings</h3>
+<p>Strings can be written as literals or constructed by converting other values to text.</p>
+<h4 id="doc-1-string-literals-and-quotation-marks">String literals and quotation marks</h4>
+<p>A string literal is text written directly in Python code, enclosed in quotation marks.</p>
+<ul>
+<li>Single quotes (<code>'...'</code>) and double quotes (<code>&quot;...&quot;</code>) have the same meaning. Choose one style consistently.</li>
+<li>The opening and closing quotation marks must match. They are not part of the string itself.</li>
+<li>Use the other type of quotation mark when the text contains a quote or an apostrophe.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+
+<span class="n">label</span> <span class="o">=</span> <span class="s2">"Red band"</span>
+
+<span class="s1">'Sentinel-2'</span> <span class="o">==</span> <span class="s2">"Sentinel-2"</span>
+<span class="kc">True</span>
+
+<span class="s2">"It's a clear image"</span>
+<span class="s2">"It's a clear image"</span>
+
+<span class="s1">'The label is "Red"'</span>
+<span class="s1">'The label is "Red"'</span>
+</code></pre>
+<h4 id="doc-1-triple-quotes-and-multi-line-strings">Triple quotes and multi-line strings</h4>
+<p>Triple single quotes (<code>'''...'''</code>) or triple double quotes (<code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>) allow a string literal to extend across multiple lines. Line breaks and spaces inside the literal become part of the string.</p>
+<pre><code class="language-python"><span class="n">message</span> <span class="o">=</span> <span class="s2">"""Sensor: Sentinel-2</span>
+<span class="s2">Band: Red</span>
+<span class="s2">Resolution: 10 m"""</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="n">Sensor</span><span class="p">:</span> <span class="n">Sentinel</span><span class="o">-</span><span class="mi">2</span>
+<span class="n">Band</span><span class="p">:</span> <span class="n">Red</span>
+<span class="n">Resolution</span><span class="p">:</span> <span class="mi">10</span> <span class="n">m</span>
+</code></pre>
+<h4 id="doc-1-converting-other-values-to-strings">Converting other values to strings</h4>
+<p>Use <code>str(value)</code> to create a string from another value.</p>
+<pre><code class="language-python"><span class="nb">str</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="s1">'10'</span>
+
+<span class="nb">str</span><span class="p">(</span><span class="mf">10.5</span><span class="p">)</span>
+<span class="s1">'10.5'</span>
+
+<span class="nb">str</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="s1">'True'</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-immutability">Immutability</h3>
+<p>Strings are immutable: assigning to an individual character is not allowed. The following assignment raises <code>TypeError</code>.</p>
+<pre><code class="language-python"><span class="n">label</span> <span class="o">=</span> <span class="s1">'Red'</span>
+
+<span class="n">label</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'B'</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="s1">'str'</span> <span class="nb">object</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">item</span> <span class="n">assignment</span>
+</code></pre>
+<p>Operations and methods return new strings instead of changing the original string. Assigning a result to the same name changes the object that the name refers to, not the original string.</p>
+<pre><code class="language-python"><span class="n">label</span>
+<span class="s1">'Red'</span>
+
+<span class="n">upper_label</span> <span class="o">=</span> <span class="n">label</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="n">upper_label</span>
+<span class="s1">'RED'</span>
+
+<span class="n">label</span>
+<span class="s1">'Red'</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-escape-sequences">Escape sequences</h3>
+<p>Some characters are difficult to type directly in a string literal. An escape sequence starts with a backslash (<code>\</code>) and tells Python how to interpret the following character or characters.</p>
+<table>
+<thead>
+<tr>
+<th>Escape sequence</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>Line feed (LF)</td>
+<td>Starts a new line in displayed text.</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Horizontal tab (TAB)</td>
+<td>Moves to the next tab stop. Useful for separating or aligning text.</td>
+</tr>
+<tr>
+<td><code>\r</code></td>
+<td>Carriage return (CR)</td>
+<td>Moves the cursor back to the beginning of the same line in a terminal, without starting a new line.</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>Backslash</td>
+<td>Inserts one actual backslash, rather than starting an escape sequence.</td>
+</tr>
+<tr>
+<td><code>\'</code></td>
+<td>Single quote</td>
+<td>Inserts an apostrophe or single quote, even inside a single-quoted string.</td>
+</tr>
+<tr>
+<td><code>\&quot;</code></td>
+<td>Double quote</td>
+<td>Inserts a double quote, even inside a double-quoted string.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s1">'Red</span><span class="se">\n</span><span class="s1">Green</span><span class="se">\n</span><span class="s1">Blue'</span><span class="p">)</span>
+<span class="n">Red</span>
+<span class="n">Green</span>
+<span class="n">Blue</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Band</span><span class="se">\t</span><span class="s1">Value'</span><span class="p">)</span>
+<span class="n">Band</span>	<span class="n">Value</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'It</span><span class="se">\'</span><span class="s1">s a clear image'</span><span class="p">)</span>
+<span class="n">It</span><span class="s1">'s a clear image</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The label is </span><span class="se">\"</span><span class="s2">Red</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">The</span> <span class="n">label</span> <span class="ow">is</span> <span class="s2">"Red"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'C:</span><span class="se">\\</span><span class="s1">data</span><span class="se">\\</span><span class="s1">new</span><span class="se">\\</span><span class="s1">image.tif'</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">data</span>\<span class="n">new</span>\<span class="n">image</span><span class="o">.</span><span class="n">tif</span>
+</code></pre>
+<ul>
+<li><code>\n</code> and <code>\t</code> each represent one character, not two. A tab moves to the next tab stop; the number of displayed spaces depends on the output environment.</li>
+<li>The interpreter normally shows a string's representation (including escape sequences); <code>print()</code> displays the actual text.</li>
+</ul>
+<pre><code class="language-python"><span class="n">text</span> <span class="o">=</span> <span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="n">text</span>
+<span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">A</span>
+<span class="n">B</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="mi">3</span>
+</code></pre>
+<h4 id="doc-1-line-endings-linux-macos-and-windows">Line endings – Linux, macOS and Windows</h4>
+<p>Text files use special characters to mark the end of each line (EOL, end of line).</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Line ending</th>
+<th>Python notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux / modern macOS</td>
+<td>LF (line feed)</td>
+<td><code>\n</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>CRLF (carriage return + line feed)</td>
+<td><code>\r\n</code></td>
+</tr>
+<tr>
+<td>Classic Mac OS (before Mac OS X)</td>
+<td>CR (carriage return)</td>
+<td><code>\r</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>LF and CR are different characters. CR traditionally moves the cursor to the beginning of the current line; LF moves it to the next line.</li>
+<li>CRLF consists of two characters.</li>
+<li>These are conventional text-file line endings, not restrictions: a file on any system can contain any of them.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">len</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="mi">1</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="s1">'</span><span class="se">\r\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="mi">2</span>
+</code></pre>
+<blockquote>
+<p>Use <code>\n</code> for new lines in Python code on all platforms. By default, when Python reads text files, it converts LF, CRLF and CR to <code>\n</code>. When writing text files, it translates <code>\n</code> to the operating system's default line ending (CRLF on Windows, LF on Linux and macOS).</p>
+</blockquote>
+<hr />
+<h3 id="doc-1-raw-string-literals">Raw string literals</h3>
+<p>A raw string literal starts with <code>r</code> before its opening quote. In an ordinary string literal, Python interprets sequences such as <code>\n</code> and <code>\t</code>. In a raw string literal, those sequences remain as two characters: a backslash followed by a letter.</p>
+<pre><code class="language-text">r&#x27;text&#x27;
+
+r&quot;text&quot;
+</code></pre>
+<p>Raw strings are useful for Windows paths and regular expressions.</p>
+<pre><code class="language-python"><span class="n">ordinary</span> <span class="o">=</span> <span class="s1">'A</span><span class="se">\n</span><span class="s1">B'</span>
+
+<span class="n">raw</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'A\nB'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ordinary</span><span class="p">)</span>
+<span class="n">A</span>
+<span class="n">B</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="n">A</span>\<span class="n">nB</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">ordinary</span><span class="p">)</span>
+<span class="mi">3</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="mi">4</span>
+
+<span class="n">ordinary</span> <span class="o">==</span> <span class="n">raw</span>
+<span class="kc">False</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">str</span><span class="s1">'&gt;</span>
+</code></pre>
+<p>A Windows path can contain sequences such as <code>\n</code> and <code>\t</code>, which have a special meaning in an ordinary string literal.</p>
+<pre><code class="language-python"><span class="n">incorrect_path</span> <span class="o">=</span> <span class="s1">'C:</span><span class="se">\n</span><span class="s1">ew</span><span class="se">\t</span><span class="s1">est.tif'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">incorrect_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>
+<span class="n">ew</span>	<span class="n">est</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="n">escaped_path</span> <span class="o">=</span> <span class="s1">'C:</span><span class="se">\\</span><span class="s1">new</span><span class="se">\\</span><span class="s1">test.tif'</span>
+
+<span class="n">raw_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'C:\new\test.tif'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">escaped_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\<span class="n">test</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">raw_path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\<span class="n">test</span><span class="o">.</span><span class="n">tif</span>
+
+<span class="n">escaped_path</span> <span class="o">==</span> <span class="n">raw_path</span>
+<span class="kc">True</span>
+
+<span class="n">incorrect_path</span> <span class="o">==</span> <span class="n">raw_path</span>
+<span class="kc">False</span>
+</code></pre>
+<p>In the first path, <code>\n</code> and <code>\t</code> are interpreted as a newline and a tab. The other two literals create the same correct path. A raw string is not a separate data type; its type is still <code>str</code>.</p>
+<ul>
+<li>A raw string literal cannot end with an odd number of backslashes because a backslash can escape a closing quote in the source code.</li>
+<li>To create a path ending in a single backslash, use an ordinary literal with escaped backslashes or concatenate a raw string with a backslash.</li>
+</ul>
+<pre><code class="language-python"><span class="n">path</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'C:\new'</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">new</span>\
+</code></pre>
+<hr />
+<h3 id="doc-1-operators">Operators</h3>
+<p>Use <code>+</code> to concatenate strings and <code>*</code> to repeat them.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Concatenation</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Repetition</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="s1">'Sentinel'</span> <span class="o">+</span> <span class="s1">'-2'</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="s1">'-'</span> <span class="o">*</span> <span class="mi">5</span>
+<span class="s1">'-----'</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-membership-operators">Membership operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning for strings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>The substring occurs in the string</td>
+</tr>
+<tr>
+<td><code>not in</code></td>
+<td>The substring does not occur in the string</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both operators return a Boolean value.</li>
+<li>Membership tests in strings are case-sensitive.</li>
+<li>Use <code>substring in string</code> to test for a character or a sequence of characters.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="s1">'2'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+
+<span class="s1">'Sentinel'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+
+<span class="s1">'sentinel'</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">False</span>
+
+<span class="s1">'Landsat'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sensor</span>
+<span class="kc">True</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-indexing-and-slicing">Indexing and slicing</h3>
+<ul>
+<li>Indexing starts at zero.</li>
+<li>Negative indices count from the end.</li>
+<li><code>len()</code> returns the number of Unicode code points in a string (characters in these examples).</li>
+<li>In <code>text[start:stop:step]</code>, the stop index is excluded.</li>
+</ul>
+<pre><code class="language-text">text[index]
+
+text[start:stop:step]
+</code></pre>
+<ul>
+<li><code>index</code> – position of one character.</li>
+<li><code>start</code> – first position; <code>stop</code> – excluded boundary; <code>step</code> – distance between positions.</li>
+<li>The slice parameters are optional. A negative step reads backwards.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="s1">'S'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'2'</span>
+
+<span class="n">sensor</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span>
+<span class="s1">'Sentinel'</span>
+
+<span class="n">sensor</span><span class="p">[</span><span class="mi">9</span><span class="p">:]</span>
+<span class="s1">'2'</span>
+
+<span class="n">sensor</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="s1">'2-lenitneS'</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">sensor</span><span class="p">)</span>
+<span class="mi">10</span>
+</code></pre>
+<hr />
+<h3 id="doc-1-string-methods">String methods</h3>
+<ul>
+<li>Call methods using dot notation: <code>object.method()</code> (see Objects and methods).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.lower()</code></td>
+<td>Convert to lowercase</td>
+</tr>
+<tr>
+<td><code>.upper()</code></td>
+<td>Convert to uppercase</td>
+</tr>
+<tr>
+<td><code>.strip()</code></td>
+<td>Remove leading and trailing whitespace</td>
+</tr>
+<tr>
+<td><code>.replace(old, new)</code></td>
+<td>Replace text</td>
+</tr>
+<tr>
+<td><code>.startswith(prefix)</code></td>
+<td>Test the beginning</td>
+</tr>
+<tr>
+<td><code>.endswith(suffix)</code></td>
+<td>Test the end</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="s1">' RED '</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="s1">'red'</span>
+
+<span class="s1">'image.tif'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.tif'</span><span class="p">,</span> <span class="s1">'.png'</span><span class="p">)</span>
+<span class="s1">'image.png'</span>
+
+<span class="s1">'image.tif'</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.tif'</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre>
+<ul>
+<li>String methods do not modify the original string.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="s1">'sentinel-2'</span>
+
+<span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+</code></pre>
+</section>
+<section id="doc-2">
+<h2 id="doc-2-strings-and-lists">Strings and lists</h2>
+<p>Text can be split into a list of parts, and a collection of strings can be joined into one string. These operations are useful for processing labels and file names.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#string-methods">Python documentation – String methods</a></li>
+</ul>
+<hr />
+<h3 id="doc-2-splitting-text">Splitting text</h3>
+<p>Use <code>.split()</code> to create a list of strings from a single string.</p>
+<pre><code class="language-text">text.split(sep=None, maxsplit=-1)
+</code></pre>
+<ul>
+<li><code>sep</code> – separator; omitted or <code>None</code> splits on runs of whitespace.</li>
+<li><code>maxsplit</code> – maximum number of splits; <code>-1</code> means no limit.</li>
+<li>An explicit separator preserves empty fields between adjacent separators.</li>
+</ul>
+<pre><code class="language-python"><span class="s1">'B02,B03,B04'</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">]</span>
+
+<span class="s1">'  Red   Green Blue '</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="p">[</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'Green'</span><span class="p">,</span> <span class="s1">'Blue'</span><span class="p">]</span>
+
+<span class="s1">'B02,,B04'</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">]</span>
+
+<span class="s1">'2026-11-25'</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="p">[</span><span class="s1">'2026'</span><span class="p">,</span> <span class="s1">'11-25'</span><span class="p">]</span>
+</code></pre>
+<p>Use <code>.splitlines()</code> to split text at line boundaries.</p>
+<pre><code class="language-python"><span class="s1">'B02</span><span class="se">\n</span><span class="s1">B03</span><span class="se">\n</span><span class="s1">B04'</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">]</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-joining-strings">Joining strings</h3>
+<p>Use <code>.join()</code> to combine strings with a separator. Call it on the separator, not on the list.</p>
+<pre><code class="language-text">separator.join(iterable_of_strings)
+</code></pre>
+<pre><code class="language-python"><span class="n">bands</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'B02'</span><span class="p">,</span> <span class="s1">'B03'</span><span class="p">,</span> <span class="s1">'B04'</span><span class="p">]</span>
+
+<span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span>
+<span class="s1">'B02,B03,B04'</span>
+
+<span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span>
+<span class="s1">'B02 B03 B04'</span>
+
+<span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span>
+<span class="s1">'B02B03B04'</span>
+</code></pre>
+<p>All items must be strings. Convert numbers to strings before joining them.</p>
+<pre><code class="language-python"><span class="s1">'-'</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="mi">20</span><span class="p">)])</span>
+<span class="s1">'10-20'</span>
+</code></pre>
+<hr />
+<h3 id="doc-2-processing-file-names-and-labels">Processing file names and labels</h3>
+<p>Split a simple file name, unpack the parts, and join the selected fields.</p>
+<pre><code class="language-python"><span class="n">filename</span> <span class="o">=</span> <span class="s1">'S2_B04_10m.tif'</span>
+
+<span class="n">stem</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s1">'.tif'</span><span class="p">)</span>
+
+<span class="n">sensor</span><span class="p">,</span> <span class="n">band</span><span class="p">,</span> <span class="n">resolution</span> <span class="o">=</span> <span class="n">stem</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span>
+
+<span class="n">band</span>
+<span class="s1">'B04'</span>
+
+<span class="s1">'_'</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">sensor</span><span class="p">,</span> <span class="n">band</span><span class="p">])</span>
+<span class="s1">'S2_B04'</span>
+</code></pre>
+<p>This works for file names with the specified structure. It does not validate arbitrary file names.</p>
+</section>
+<section id="doc-3">
+<h2 id="doc-3-string-formatting">String formatting</h2>
+<p>String formatting combines text with values and controls their presentation. This guide covers f-strings, <code>str.format()</code>, <code>format()</code> and the format specification mini-language.</p>
+<ul>
+<li><a href="https://docs.python.org/3.10/tutorial/inputoutput.html#fancier-output-formatting">Python tutorial – Fancier output formatting</a></li>
+<li><a href="https://docs.python.org/3.10/library/string.html#format-specification-mini-language">Python documentation – Format specification mini-language</a></li>
+<li><a href="https://docs.python.org/3.10/library/string.html#format-string-syntax">Python documentation – Format string syntax</a></li>
+<li><a href="https://docs.python.org/3.10/library/functions.html#format">Python documentation – Built-in format()</a></li>
+<li><a href="https://docs.python.org/3.10/library/stdtypes.html#printf-style-string-formatting">Python documentation – printf-style string formatting</a></li>
+</ul>
+<hr />
+<h3 id="doc-3-what-is-string-formatting">What is string formatting?</h3>
+<p>String formatting is the process of representing values as text in a specified form, often as part of a larger string.</p>
+<ul>
+<li><strong>String interpolation</strong> – inserting values into text.</li>
+<li><strong>Format specification</strong> – controlling how a value is represented, e.g. decimal places, width or alignment.</li>
+<li>Formatting produces a string; it does not change the original value or its type.</li>
+</ul>
+<pre><code class="language-python"><span class="n">accuracy</span> <span class="o">=</span> <span class="mf">0.94638</span>
+
+<span class="nb">str</span><span class="p">(</span><span class="n">accuracy</span><span class="p">)</span>
+<span class="s1">'0.94638'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">,</span> <span class="s1">'.2f'</span><span class="p">)</span>
+<span class="s1">'0.95'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">,</span> <span class="s1">'.2%'</span><span class="p">)</span>
+<span class="s1">'94.64%'</span>
+
+<span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-formatting-methods">Formatting methods</h3>
+<p>Python offers several ways to construct formatted strings. The first three methods are the focus of this guide.</p>
+<table>
+<thead>
+<tr>
+<th>Method or approach</th>
+<th>Usage</th>
+<th>Mini-language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#doc-3-f-strings-formatted-string-literals">F-strings</a></td>
+<td>Common; preferred for new code</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#doc-3-strformat">str.format()</a></td>
+<td>Common; useful for reusable templates</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#doc-3-format">format()</a></td>
+<td>Less common; useful for single values</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#doc-3-percent-operator">% operator</a></td>
+<td>Older style; still common in existing code and logging</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#doc-3-stringtemplate">string.Template</a></td>
+<td>Less common; simple substitution</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#doc-3-manual-formatting">Manual formatting</a></td>
+<td>Common for simple operations</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Focus on the first three methods: f-strings, <code>str.format()</code> and <code>format()</code>.</li>
+<li>Usage indicates practical learning priorities, not measured popularity.</li>
+<li>The older <code>%</code> style is still supported; it is not deprecated.</li>
+</ul>
+<hr />
+<h3 id="doc-3-format-specification-mini-language">Format specification mini-language</h3>
+<p>Python uses a dedicated mini-language to control the textual representation of values. It is shared by f-strings, <code>str.format()</code> and <code>format()</code> for standard types such as <code>int</code>, <code>float</code> and <code>str</code>.</p>
+<h4 id="doc-3-general-syntax">General syntax</h4>
+<p>Full standard format specification (Python 3.10):</p>
+<pre><code class="language-text">[[fill]align][sign][#][0][width][grouping_option][.precision][type]
+</code></pre>
+<p>Common options (without the less common <code>#</code> option):</p>
+<pre><code class="language-text">[[fill]align][sign][0][width][grouping][.precision][type]
+</code></pre>
+<ul>
+<li>Square brackets mark optional parts; do not type the brackets.</li>
+<li>Write the selected options in the specified order, from left to right.</li>
+<li>Omit any unused option completely: no placeholder or separator is needed.</li>
+<li>Python uses default settings for omitted options, depending on the value's type.</li>
+<li>Not all combinations are valid for every data type.</li>
+</ul>
+<h4 id="doc-3-how-to-read-a-format-specification">How to read a format specification</h4>
+<p>Python recognises each option by its syntax and position in the sequence. The options do not all have the same form.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How to recognise it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fill</code></td>
+<td>One character immediately before an alignment symbol</td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td>One of <code>&lt;</code>, <code>&gt;</code>, <code>^</code>, <code>=</code></td>
+<td><code>&gt;</code></td>
+</tr>
+<tr>
+<td><code>sign</code></td>
+<td><code>+</code>, <code>-</code> or a space</td>
+<td><code>+</code></td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>The alternate-form flag</td>
+<td><code>#</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>A zero-padding flag before the width</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>An integer (minimum total number of characters)</td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>,</code> or <code>_</code> (digit separator)</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td><code>.precision</code></td>
+<td>A dot followed by an integer</td>
+<td><code>.2</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>A presentation code at the end</td>
+<td><code>f</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, in <code>08.2f</code>:</p>
+<ul>
+<li><code>0</code> is the zero-padding flag.</li>
+<li><code>8</code> is the width; it ends where the dot begins.</li>
+<li><code>.2</code> is the precision; the dot marks its beginning.</li>
+<li><code>f</code> is the presentation type.</li>
+</ul>
+<p>In <code>8.2f</code>, the zero-padding flag is omitted. In <code>.2f</code>, both zero padding and width are omitted. Their absence does not change the meaning of the remaining options.</p>
+<p>Position matters: in <code>0&gt;8</code>, the first <code>0</code> is a fill character because it is followed by <code>&gt;</code>, not a zero-padding flag. Changing the required order, e.g. <code>f8.2</code>, produces a <code>ValueError</code>.</p>
+<h4 id="doc-3-examples-from-a-complete-to-an-empty-specification">Examples: from a complete to an empty specification</h4>
+<p>Use <code>format(value, format_spec)</code> to explore the mini-language independently of string interpolation.</p>
+<pre><code class="language-python"><span class="n">value</span> <span class="o">=</span> <span class="mf">1234.5678</span>
+</code></pre>
+<p>Each example removes one option from the preceding example.</p>
+<ul>
+<li>The option names are aligned above their values; <code>·</code> marks an omitted option in the diagram only.</li>
+<li>Join the selected characters without spaces or omission markers. Keep the dot in <code>.precision</code>.</li>
+</ul>
+<pre><code class="language-text"> fill  align  sign  #  zero  width  grouping  precision  type
+-------------------------------------------------------------
+  *      &gt;     +    #   0      14      ,          .2      f
+format(value, &#x27;*&gt;+#014,.2f&#x27;)
+&#x27;*****+1,234.57&#x27;
+
+  *      &gt;     +    #   ·      14      ,          .2      f
+format(value, &#x27;*&gt;+#14,.2f&#x27;)
+&#x27;*****+1,234.57&#x27;
+
+  *      &gt;     +    ·   ·      14      ,          .2      f
+format(value, &#x27;*&gt;+14,.2f&#x27;)
+&#x27;*****+1,234.57&#x27;
+
+  ·      &gt;     +    ·   ·      14      ,          .2      f
+format(value, &#x27;&gt;+14,.2f&#x27;)
+&#x27;     +1,234.57&#x27;
+
+  ·      ·     +    ·   ·      14      ,          .2      f
+format(value, &#x27;+14,.2f&#x27;)
+&#x27;     +1,234.57&#x27;
+
+  ·      ·     ·    ·   ·      14      ,          .2      f
+format(value, &#x27;14,.2f&#x27;)
+&#x27;      1,234.57&#x27;
+
+  ·      ·     ·    ·   ·      ·       ,          .2      f
+format(value, &#x27;,.2f&#x27;)
+&#x27;1,234.57&#x27;
+
+  ·      ·     ·    ·   ·      ·       ·          .2      f
+format(value, &#x27;.2f&#x27;)
+&#x27;1234.57&#x27;
+
+  ·      ·     ·    ·   ·      ·       ·          ·       f
+format(value, &#x27;f&#x27;)
+&#x27;1234.567800&#x27;
+
+  ·      ·     ·    ·   ·      ·       ·          ·       ·
+format(value, &#x27;&#x27;)
+&#x27;1234.5678&#x27;
+</code></pre>
+<ul>
+<li>In the first example, <code>0</code> has no effect because <code>*</code> is the explicit fill character. The <code>#</code> flag also has no visible effect with <code>.2f</code>.</li>
+<li>Removing <code>&gt;</code> does not change the output: numbers are right-aligned by default.</li>
+<li>Removing <code>.2</code> gives the default precision of <code>f</code> (six decimal places).</li>
+<li>An empty specification uses the default string representation for this value.</li>
+</ul>
+<hr />
+<h3 id="doc-3-format-options">Format options</h3>
+<p>A format specification controls individual aspects of the resulting text, such as width, alignment and precision.</p>
+<h4 id="doc-3-fill-and-alignment">Fill and alignment</h4>
+<ul>
+<li><code>fill</code> – padding character (space by default); must be followed by an alignment symbol.</li>
+<li><code>align</code> – <code>&lt;</code> left, <code>&gt;</code> right, <code>^</code> centre, <code>=</code> between the sign and digits (numbers only).</li>
+<li>Strings are left-aligned and numbers are right-aligned by default. Padding is added only if the specified width exceeds the length of the formatted value.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'&lt;8'</span><span class="p">)</span>
+<span class="s1">'Red     '</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'&gt;8'</span><span class="p">)</span>
+<span class="s1">'     Red'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'^8'</span><span class="p">)</span>
+<span class="s1">'  Red   '</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="s1">'Red'</span><span class="p">,</span> <span class="s1">'-^8'</span><span class="p">)</span>
+<span class="s1">'--Red---'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="o">-</span><span class="mi">42</span><span class="p">,</span> <span class="s1">'*=8'</span><span class="p">)</span>
+<span class="s1">'-*****42'</span>
+</code></pre>
+<h4 id="doc-3-sign">Sign</h4>
+<ul>
+<li><code>+</code> – always show the sign; <code>-</code> – show the sign only for negative numbers (default); space – add a leading space to non-negative numbers.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="s1">'+'</span><span class="p">)</span>
+<span class="s1">'+42'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="o">-</span><span class="mi">42</span><span class="p">,</span> <span class="s1">'+'</span><span class="p">)</span>
+<span class="s1">'-42'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">)</span>
+<span class="s1">'42'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="s1">' '</span><span class="p">)</span>
+<span class="s1">' 42'</span>
+</code></pre>
+<h4 id="doc-3-alternate-form-">Alternate form (<code>#</code>)</h4>
+<p>A less common option: retain the decimal point in fixed-point notation or add a base prefix to binary or hexadecimal integers.</p>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mf">12.0</span><span class="p">,</span> <span class="s1">'#.0f'</span><span class="p">)</span>
+<span class="s1">'12.'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="s1">'#x'</span><span class="p">)</span>
+<span class="s1">'0xff'</span>
+</code></pre>
+<h4 id="doc-3-zero-padding">Zero padding</h4>
+<p>Use <code>0</code> before the width to pad numbers with zeros (after the sign, if present, when no explicit alignment is specified).</p>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s1">'04d'</span><span class="p">)</span>
+<span class="s1">'0007'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="s1">'04d'</span><span class="p">)</span>
+<span class="s1">'-007'</span>
+</code></pre>
+<h4 id="doc-3-width">Width</h4>
+<p>Width is the minimum total number of characters, including signs, decimal points and separators. Longer values are not truncated.</p>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">)</span>
+<span class="s1">'      42'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">12345</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">)</span>
+<span class="s1">'12345'</span>
+</code></pre>
+<h4 id="doc-3-grouping">Grouping</h4>
+<ul>
+<li><code>,</code> – comma separator; <code>_</code> – underscore separator; omitted – no grouping.</li>
+<li>For decimal numbers, digits before the decimal point are grouped in threes, starting from the right. Grouping changes only the text representation, not the numeric value.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mi">1234567</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+<span class="s1">'1,234,567'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">1234567</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)</span>
+<span class="s1">'1_234_567'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mf">1234567.89</span><span class="p">,</span> <span class="s1">',.2f'</span><span class="p">)</span>
+<span class="s1">'1,234,567.89'</span>
+</code></pre>
+<h4 id="doc-3-precision">Precision</h4>
+<p>The meaning of <code>.precision</code> depends on the presentation type:</p>
+<ul>
+<li><code>f</code>, <code>e</code>, <code>%</code> – number of decimal places in the displayed number.</li>
+<li><code>g</code> – number of significant digits.</li>
+<li><code>s</code> – maximum number of characters.</li>
+<li>Integer presentation types (<code>d</code>, <code>b</code>, <code>x</code>) do not support precision.</li>
+</ul>
+<pre><code class="language-python"><span class="nb">format</span><span class="p">(</span><span class="mf">3.14159</span><span class="p">,</span> <span class="s1">'.2f'</span><span class="p">)</span>
+<span class="s1">'3.14'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">12345</span><span class="p">,</span> <span class="s1">'.3g'</span><span class="p">)</span>
+<span class="s1">'1.23e+04'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="s1">'Sentinel-2'</span><span class="p">,</span> <span class="s1">'.8s'</span><span class="p">)</span>
+<span class="s1">'Sentinel'</span>
+</code></pre>
+<h4 id="doc-3-presentation-type">Presentation type</h4>
+<p>The table shows the value, the format specification and the resulting string, e.g. <code>format(42, 'd')</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Value</th>
+<th>Specification</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d</code></td>
+<td>Decimal integer</td>
+<td><code>42</code></td>
+<td><code>d</code></td>
+<td><code>'42'</code></td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td>Fixed-point notation</td>
+<td><code>3.14159</code></td>
+<td><code>.2f</code></td>
+<td><code>'3.14'</code></td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Scientific notation</td>
+<td><code>12345</code></td>
+<td><code>.2e</code></td>
+<td><code>'1.23e+04'</code></td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>General notation</td>
+<td><code>12345</code></td>
+<td><code>.3g</code></td>
+<td><code>'1.23e+04'</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Multiply by 100 and add <code>%</code></td>
+<td><code>0.94638</code></td>
+<td><code>.2%</code></td>
+<td><code>'94.64%'</code></td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>String</td>
+<td><code>'Red'</code></td>
+<td><code>s</code></td>
+<td><code>'Red'</code></td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Binary integer</td>
+<td><code>10</code></td>
+<td><code>b</code></td>
+<td><code>'1010'</code></td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Hexadecimal integer</td>
+<td><code>255</code></td>
+<td><code>x</code></td>
+<td><code>'ff'</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>For <code>float</code> values, <code>f</code>, <code>e</code> and <code>%</code> use six decimal places by default.</li>
+<li><code>g</code> selects fixed-point or scientific notation according to the magnitude and precision.</li>
+<li>If the type is omitted, Python uses the default presentation for the value's data type.</li>
+</ul>
+<hr />
+<h3 id="doc-3-f-strings-formatted-string-literals">F-strings (formatted string literals)</h3>
+<p>An f-string evaluates expressions embedded in braces and inserts their formatted values into a string.</p>
+<pre><code class="language-text">f&#x27;{expression}&#x27;
+
+f&#x27;{expression:format_spec}&#x27;
+</code></pre>
+<ul>
+<li>Prefix a string literal with <code>f</code>.</li>
+<li>Use <code>{expression}</code> to insert the value of an expression.</li>
+<li>Use <code>{expression:format_spec}</code> to control its presentation.</li>
+<li>Prefer f-strings for most new code when the values are available at the point of formatting.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span> <span class="o">=</span> <span class="s1">'Sentinel-2'</span>
+
+<span class="n">accuracy</span> <span class="o">=</span> <span class="mf">0.94638</span>
+
+<span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sensor</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+<span class="s1">'Sentinel-2: 94.64%'</span>
+
+<span class="sa">f</span><span class="s1">'Error: </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">accuracy</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+<span class="s1">'Error: 5.36%'</span>
+
+<span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">accuracy</span><span class="si">=:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span>
+<span class="s1">'accuracy=0.946'</span>
+
+<span class="sa">f</span><span class="s1">'</span><span class="se">{{</span><span class="si">{</span><span class="n">sensor</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span>
+<span class="s1">'{Sentinel-2}'</span>
+</code></pre>
+<ul>
+<li><code>=</code> after an expression includes the expression itself and its value (useful for debugging).</li>
+<li>Use <code>{{</code> and <code>}}</code> to include literal braces.</li>
+</ul>
+<hr />
+<h3 id="doc-3-strformat">str.format()</h3>
+<p>The string method <code>str.format()</code> uses replacement fields <code>{}</code> with optional argument positions or names. Arguments are supplied separately to the method.</p>
+<pre><code class="language-text">&#x27;{field:format_spec}&#x27;.format(arguments)
+</code></pre>
+<ul>
+<li><code>field</code> – an argument position or name; may be empty for automatic numbering.</li>
+<li><code>format_spec</code> – optional format specification, introduced by <code>:</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+
+<span class="s1">'</span><span class="si">{}</span><span class="s1">: </span><span class="si">{:.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">sensor</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">)</span>
+<span class="s1">'Sentinel-2: 94.64%'</span>
+
+<span class="s1">'</span><span class="si">{1}</span><span class="s1">: </span><span class="si">{0:.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">,</span> <span class="n">sensor</span><span class="p">)</span>
+<span class="s1">'Sentinel-2: 94.64%'</span>
+
+<span class="s1">'</span><span class="si">{name}</span><span class="s1">: </span><span class="si">{oa:.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sensor</span><span class="p">,</span> <span class="n">oa</span><span class="o">=</span><span class="n">accuracy</span><span class="p">)</span>
+<span class="s1">'Sentinel-2: 94.64%'</span>
+</code></pre>
+<blockquote>
+<p><strong>F-strings vs <code>str.format()</code></strong></p>
+<ul>
+<li>An f-string is evaluated immediately. The variables used in its expressions must already exist. The result is a completed string, not a template for later use.</li>
+<li>With <code>str.format()</code>, an ordinary string containing replacement fields can be created before the values are available. The values are supplied later, when <code>.format()</code> is called. The same template can be reused without changing it.</li>
+<li>F-strings allow Python expressions inside the braces, e.g. <code>{1 - accuracy:.2%}</code>. In <code>str.format()</code>, fields refer to arguments rather than arbitrary expressions: calculate the expression before passing it to <code>.format()</code>.</li>
+</ul>
+</blockquote>
+<p>The following examples are independent. Start with no variable named <code>oa</code>.</p>
+<pre><code class="language-python"><span class="sa">f</span><span class="s1">'Accuracy: </span><span class="si">{</span><span class="n">oa</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+<span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+    <span class="o">...</span>
+<span class="ne">NameError</span><span class="p">:</span> <span class="n">name</span> <span class="s1">'oa'</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">defined</span>
+</code></pre>
+<p>With <code>str.format()</code>, define the template first and supply values later:</p>
+<pre><code class="language-python"><span class="n">template</span> <span class="o">=</span> <span class="s1">'Accuracy: </span><span class="si">{oa:.2%}</span><span class="s1">'</span>
+
+<span class="n">template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">oa</span><span class="o">=</span><span class="mf">0.94638</span><span class="p">)</span>
+<span class="s1">'Accuracy: 94.64%'</span>
+
+<span class="n">template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">oa</span><span class="o">=</span><span class="mf">0.91234</span><span class="p">)</span>
+<span class="s1">'Accuracy: 91.23%'</span>
+
+<span class="n">template</span>
+<span class="s1">'Accuracy: </span><span class="si">{oa:.2%}</span><span class="s1">'</span>
+</code></pre>
+<p>An f-string works once the value is available, but the resulting string does not change when the variable is reassigned:</p>
+<pre><code class="language-python"><span class="n">oa</span> <span class="o">=</span> <span class="mf">0.94638</span>
+
+<span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Accuracy: </span><span class="si">{</span><span class="n">oa</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+
+<span class="n">oa</span> <span class="o">=</span> <span class="mf">0.91234</span>
+
+<span class="n">message</span>
+<span class="s1">'Accuracy: 94.64%'</span>
+
+<span class="sa">f</span><span class="s1">'Accuracy: </span><span class="si">{</span><span class="n">oa</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+<span class="s1">'Accuracy: 91.23%'</span>
+</code></pre>
+<p>An expression inside an f-string and the equivalent expression passed as an argument to <code>str.format()</code>:</p>
+<pre><code class="language-python"><span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+
+<span class="sa">f</span><span class="s1">'Error: </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">accuracy</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span>
+<span class="s1">'Error: 5.36%'</span>
+
+<span class="s1">'Error: </span><span class="si">{:.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span>
+<span class="s1">'Error: 5.36%'</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-format">format()</h3>
+<p>Use <code>format(value, format_spec)</code> to format a single value without surrounding text. Unlike f-strings and <code>str.format()</code>, it requires neither braces nor a colon.</p>
+<pre><code class="language-python"><span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">,</span> <span class="s1">'.2%'</span><span class="p">)</span>
+<span class="s1">'94.64%'</span>
+
+<span class="nb">format</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s1">'04d'</span><span class="p">)</span>
+<span class="s1">'0007'</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-other-formatting-methods">Other formatting methods</h3>
+<p>The following alternatives are useful when reading existing code or working with simple templates.</p>
+<h4 id="doc-3-percent-operator">Percent operator</h4>
+<p>Older printf-style formatting, still supported and used in existing code and logging. Uses its own placeholders (<code>%s</code>, <code>%d</code>, <code>%.2f</code>, etc.), not the mini-language. The pair of values in the example is a tuple, covered in Tuples.</p>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+
+<span class="s1">'</span><span class="si">%s</span><span class="s1">: </span><span class="si">%.2f%%</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">sensor</span><span class="p">,</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+<span class="s1">'Sentinel-2: 94.64%'</span>
+</code></pre>
+<h4 id="doc-3-stringtemplate">string.Template</h4>
+<p><a href="https://docs.python.org/3.10/library/string.html#template-strings"><code>string.Template</code></a> uses <code>$name</code> placeholders for simple substitution, without format specifications. This example previews importing a standard-library object; the focus here is the placeholder syntax.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">string</span><span class="w"> </span><span class="kn">import</span> <span class="n">Template</span>
+
+<span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">Template</span><span class="p">(</span><span class="s1">'Sensor: $name'</span><span class="p">)</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sensor</span><span class="p">)</span>
+<span class="s1">'Sensor: Sentinel-2'</span>
+</code></pre>
+<h4 id="doc-3-manual-formatting">Manual formatting</h4>
+<p>Use string concatenation (<code>+</code> with <code>str()</code>) or padding methods (<code>.ljust()</code>, <code>.rjust()</code>, <code>.center()</code>, <code>.zfill()</code>) for simple operations without the mini-language.</p>
+<pre><code class="language-python"><span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="s1">'Sensor: '</span> <span class="o">+</span> <span class="n">sensor</span>
+<span class="s1">'Sensor: Sentinel-2'</span>
+</code></pre>
+<hr />
+<h3 id="doc-3-practical-examples">Practical examples</h3>
+<p>Combine formatting options to produce consistent identifiers, numeric reports and aligned output.</p>
+<h4 id="doc-3-file-names-and-identifiers">File names and identifiers</h4>
+<p>Use zero padding when numeric identifiers need a consistent width.</p>
+<pre><code class="language-python"><span class="n">band</span> <span class="o">=</span> <span class="mi">4</span>
+
+<span class="sa">f</span><span class="s1">'band_</span><span class="si">{</span><span class="n">band</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">.tif'</span>
+<span class="s1">'band_04.tif'</span>
+</code></pre>
+<h4 id="doc-3-numeric-results-and-units">Numeric results and units</h4>
+<p>Use a precision specification to control the displayed number of decimal places.</p>
+<pre><code class="language-python"><span class="n">gsd</span> <span class="o">=</span> <span class="mf">10.1234</span>
+
+<span class="sa">f</span><span class="s1">'GSD: </span><span class="si">{</span><span class="n">gsd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> m'</span>
+<span class="s1">'GSD: 10.12 m'</span>
+</code></pre>
+<h4 id="doc-3-aligned-columns">Aligned columns</h4>
+<p>Use a field width and alignment to place text and numeric values in columns.</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="s2">"Sensor"</span><span class="si">:</span><span class="s1">&lt;12</span><span class="si">}{</span><span class="s2">"Accuracy"</span><span class="si">:</span><span class="s1">&gt;10</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">Sensor</span>        <span class="n">Accuracy</span>
+
+<span class="n">sensor</span>
+<span class="s1">'Sentinel-2'</span>
+
+<span class="n">accuracy</span>
+<span class="mf">0.94638</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sensor</span><span class="si">:</span><span class="s1">&lt;12</span><span class="si">}{</span><span class="n">accuracy</span><span class="si">:</span><span class="s1">&gt;10.2%</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">Sentinel</span><span class="o">-</span><span class="mi">2</span>      <span class="mf">94.64</span><span class="o">%</span>
+</code></pre>
+<ul>
+<li>Formatting and displaying are separate operations. Formatting returns a string; <code>print()</code> displays it.</li>
+</ul>
+</section>
+    </main>
+</div>
+<script>// Switch between light and GitHub-inspired dark mode.
+const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
+let theme = "light";
+try {
+    if (localStorage.getItem("course-builder-theme") === "dark") {
+        theme = "dark";
+    }
+} catch (error) {
+    // Storage may be disabled for local HTML files.
+}
+function applyTheme() {
+    root.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+if (themeButton) {
+    applyTheme();
+    themeButton.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+            localStorage.setItem("course-builder-theme", theme);
+        } catch (error) {
+            // Theme switching still works without persistent storage.
+        }
+    });
+}
+
+const codeBlocks = document.querySelectorAll("main pre > code");
+for (const code of codeBlocks) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy code";
+    code.parentElement.before(button);
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+        } catch (error) {
+            // Some browsers restrict clipboard access for local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected — copy manually";
+        }
+    });
+}
+
+// Collapse each document's topics without changing its navigation link.
+const tocDocuments = document.querySelectorAll(".toc-document");
+for (const [index, item] of tocDocuments.entries()) {
+    const title = item.querySelector(":scope > .toc-document-title");
+    const topics = item.querySelector(":scope > .toc-topics");
+    if (!title || !topics) {
+        continue;
+    }
+
+    const row = document.createElement("div");
+    row.className = "toc-document-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    topics.id = `toc-topics-${index + 1}`;
+    toggle.setAttribute("aria-controls", topics.id);
+
+    function setExpanded(expanded) {
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${title.textContent}`);
+        toggle.textContent = expanded ? "▾" : "▸";
+    }
+
+    title.before(row);
+    row.append(toggle, title);
+    setExpanded(false);
+    toggle.addEventListener("click", function () {
+        setExpanded(topics.hidden);
+    });
+}
+</script>
+</body>
+</html>
